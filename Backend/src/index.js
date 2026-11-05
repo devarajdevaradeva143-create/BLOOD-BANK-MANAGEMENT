@@ -1,5 +1,5 @@
 // --- Boot (local / Render persistent server): connect DB, then listen ---
-// Vercel serverless uses backend/api/index.js instead (no listen).
+// Vercel serverless uses Backend/api/index.js instead (no listen).
 import app from './app.js';
 import { config } from './config/env.js';
 import connectDB from './config/db.js';

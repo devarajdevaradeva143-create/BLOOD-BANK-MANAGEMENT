@@ -2,7 +2,7 @@
 // Mounted to /docker-entrypoint-initdb.d/ by docker-compose.
 // Re-runnable: uses createCollection (ignored if exists) + createIndexes.
 //
-// Mirrors backend/src/models/*.js:
+// Mirrors Backend/src/models/*.js:
 //   users: staffId unique
 //   donors: mobile unique + bloodGroup_1_district_1
 //   bloodRequests: requestId unique + districtId+bloodGroup+status

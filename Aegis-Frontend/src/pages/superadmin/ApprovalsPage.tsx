@@ -186,7 +186,7 @@ export default function ApprovalsPage() {
     setActingId(hospital.id);
     try {
       // Backend has no PATCH /api/hospitals/:id/status
-      // (verified in backend/src/routes/hospitals.routes.js) — try once,
+      // (verified in Backend/src/routes/hospitals.routes.js) — try once,
       // then fall back to local state + toast with backend-pending note.
       const updated = await updateHospitalStatusApi(hospital.id, next);
       setHospitals((prev) => prev.map((h) => (h.id === hospital.id ? updated : h)));

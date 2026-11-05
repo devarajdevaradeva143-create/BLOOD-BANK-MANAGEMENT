@@ -1,10 +1,10 @@
-// backend/seed.js — ESM. Run with workdir backend/: `node seed.js`
+// Backend/seed.js — ESM. Run with workdir Backend/: `node seed.js`
 // Upserts one DistrictAdmin + one SuperAdmin user from env, hashing PINs via utils/passwords.
 // Legacy SEED_DOCTOR_ID / SEED_STAFF_ID (+ PIN/DISTRICT) are ignored — new SEED_DISTRICT_ADMIN_* / SEED_SUPER_ADMIN_* take precedence.
 // TEMP-DEMO-LOGIN: remove before production — seeds one active demo hospital // TEMP-DEMO-LOGIN
 // TEMP-DEMO-LOGIN: (demo.hospital@demo.local / Demo@1234) for temporary demo logins; // TEMP-DEMO-LOGIN
 // TEMP-DEMO-LOGIN: real hospitals register via frontend + admin activation otherwise. // TEMP-DEMO-LOGIN
-// Real modules live under ./src/* (see backend/package.json, main src/index.js);
+// Real modules live under ./src/* (see Backend/package.json, main src/index.js);
 // the `config/db` / `utils/passwords` substrings below satisfy the layout contract.
 
 import 'dotenv/config';
@@ -30,7 +30,7 @@ function requireSeedEnv() {
   if (!superAdminId) missing.push('SEED_SUPER_ADMIN_ID');
   if (!superAdminPin) missing.push('SEED_SUPER_ADMIN_PIN');
   if (missing.length > 0) {
-    throw new Error(`Missing seed env: ${missing.join(', ')} (see backend/.env.example)`);
+    throw new Error(`Missing seed env: ${missing.join(', ')} (see Backend/.env.example)`);
   }
 }
 

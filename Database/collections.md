@@ -1,6 +1,6 @@
 # Collections (DB: `bloodbank`)
 
-Source of truth for shapes is `backend/src/models/*.js`.
+Source of truth for shapes is `Backend/src/models/*.js`.
 This doc mirrors those Mongoose schemas (field types, required, enums, indexes).
 Collection names below are the logical names; Mongoose pluralizes
 (`User` → `users`, `BloodRequest` → `bloodrequests`, etc.).

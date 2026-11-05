@@ -1,11 +1,11 @@
-// backend/test-smoke.js — ESM, zero deps. Run with workdir backend/: `node test-smoke.js`
+// Backend/test-smoke.js — ESM, zero deps. Run with workdir Backend/: `node test-smoke.js`
 // Checks expected backend files exist. Tolerates missing files: reports FAIL,
 // never throws — exit code is 1 if anything is missing, 0 if all present.
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = dirname(fileURLToPath(import.meta.url)); // backend/
+const ROOT = dirname(fileURLToPath(import.meta.url)); // Backend/
 
 const FILES = [
   // index

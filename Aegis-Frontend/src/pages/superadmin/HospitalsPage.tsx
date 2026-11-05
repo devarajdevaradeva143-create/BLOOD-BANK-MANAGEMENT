@@ -110,7 +110,7 @@ export default function HospitalsPage() {
 
   const handleToggle = (hospital: DistrictHospital) => {
     // No backend PATCH /api/hospitals/:id/status (verified in
-    // backend/src/routes/hospitals.routes.js) — local-only flip + toast.
+    // Backend/src/routes/hospitals.routes.js) — local-only flip + toast.
     const next = hospital.status.trim().toLowerCase() === 'approved' ? 'rejected' : 'approved';
     setHospitals((prev) => prev.map((h) => (h.id === hospital.id ? { ...h, status: next } : h)));
     toast.success(t('common.success'));
@@ -142,7 +142,7 @@ export default function HospitalsPage() {
       <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40">
         <p className="text-xs font-medium text-amber-800 dark:text-amber-200">
           Hospital editing is disabled — backend PATCH /api/hospitals/:id/status is not available
-          (see backend/src/routes/hospitals.routes.js). Status toggles update local state only.
+          (see Backend/src/routes/hospitals.routes.js). Status toggles update local state only.
         </p>
       </Card>
 

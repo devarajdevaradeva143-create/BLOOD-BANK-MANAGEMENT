@@ -1,6 +1,6 @@
 # Life Saver Blood Bank Management — Blood Request
 
-A Tamil Nadu blood request and district-wise blood availability frontend, backed by the Express + MongoDB API in `backend/`. Built with React 19, Vite, and Tailwind CSS v4. Hospitals sign in with a real registered account (register → admin approval → login); there is no demo account.
+A Tamil Nadu blood request and district-wise blood availability frontend, backed by the Express + MongoDB API in `Backend/`. Built with React 19, Vite, and Tailwind CSS v4. Hospitals sign in with a real registered account (register → admin approval → login); there is no demo account.
 
 ## Features
 

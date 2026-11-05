@@ -5,7 +5,7 @@ Express + Mongoose backend for the Blood Bank Management System. ESM (`"type": "
 ## Setup
 
 ```bash
-cd backend
+cd Backend
 cp .env.example .env   # fill in secrets
 npm install
 npm run dev            # nodemon src/index.js

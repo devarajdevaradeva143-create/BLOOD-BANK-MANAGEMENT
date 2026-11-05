@@ -1,4 +1,4 @@
-// backend/api/index.js — Vercel serverless entry (10s Hobby limit safe).
+// Backend/api/index.js — Vercel serverless entry (10s Hobby limit safe).
 // No app.listen here. Vercel calls the exported handler per request.
 // DB connection is cached via src/config/db.js (readyState check).
 import app from '../src/app.js';

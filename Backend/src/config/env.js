@@ -7,8 +7,8 @@ const missing = required.filter((k) => !process.env[k] || String(process.env[k])
 
 if (missing.length > 0) {
   // Throw early so Render / local dev fails fast with a clear message.
-  // Copy backend/.env.example -> backend/.env and fill values.
-  throw new Error(`Missing required env vars: ${missing.join(', ')}. See backend/.env.example`);
+  // Copy Backend/.env.example -> Backend/.env and fill values.
+  throw new Error(`Missing required env vars: ${missing.join(', ')}. See Backend/.env.example`);
 }
 
 const parseCsv = (v) =>

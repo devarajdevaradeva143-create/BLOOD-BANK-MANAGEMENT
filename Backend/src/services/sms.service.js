@@ -1,4 +1,4 @@
-// backend/src/services/sms.service.js
+// Backend/src/services/sms.service.js
 // OTP SMS sender — log only (free, no paid gateway).
 // Backend console-la `[SMS:log] <target> -> <message>` varum.
 // Real SMS thevaipatta apram provider add pannalam — ippo selave illa.

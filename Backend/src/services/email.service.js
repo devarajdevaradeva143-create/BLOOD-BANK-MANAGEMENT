@@ -1,4 +1,4 @@
-// backend/src/services/email.service.js
+// Backend/src/services/email.service.js
 // Free Email OTP via Gmail SMTP (Nodemailer) — donor forgot + register ku.
 // Env (Render dashboard / local .env — never commit secrets):
 //   EMAIL_USER=you@gmail.com (Gmail address, 2-step ON)

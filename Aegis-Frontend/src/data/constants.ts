@@ -69,7 +69,7 @@ export const UNIT_STATUSES = [
 
 export const EXPIRY_STATUSES = ['Safe', 'ExpiringSoon', 'Expired'] as const;
 
-// Staff accounts are seeded via backend/seed.js (`npm run seed`).
+// Staff accounts are seeded via Backend/seed.js (`npm run seed`).
 // Login always hits the backend — no demo/offline accounts.
 
 

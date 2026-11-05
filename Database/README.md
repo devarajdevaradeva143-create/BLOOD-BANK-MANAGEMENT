@@ -3,7 +3,7 @@
 Canonical database name: **`bloodbank`**
 
 > Local docker parity also uses `bloodbank` (see `mongo-init/init.js`).
-> NOTE: `backend/.env.example` historically shows `mongodb://127.0.0.1:27017/blood-bank`
+> NOTE: `Backend/.env.example` historically shows `mongodb://127.0.0.1:27017/blood-bank`
 > (hyphenated). For consistency with Atlas, prefer `.../bloodbank` everywhere and
 > update that example when convenient.
 
@@ -68,7 +68,7 @@ Example (do NOT commit real credentials):
 mongodb+srv://bloodbank_app:REPLACE_ME@bloodbank-m0.abc12.mongodb.net/bloodbank?retryWrites=true&w=majority
 ```
 
-Backend usage (`backend/.env`):
+Backend usage (`Backend/.env`):
 
 ```
 MONGO_URI=mongodb+srv://bloodbank_app:REPLACE_ME@bloodbank-m0.abc12.mongodb.net/bloodbank?retryWrites=true&w=majority

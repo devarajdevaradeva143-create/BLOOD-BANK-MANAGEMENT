@@ -1,4 +1,4 @@
-// backend/src/services/supabase-verify.service.js
+// Backend/src/services/supabase-verify.service.js
 // Supabase-only OTP verification (donor flow, Option A: JWT stays).
 // Frontend does signInWithOtp({ email }) + verifyOtp({ email, token, type:'email' })
 // via publishable key, then sends the session access_token here.
