@@ -44,11 +44,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Clip stray horizontal overflow at the page level instead of allowing
+       sideways page scroll. `clip` (unlike `hidden`) does not create a scroll
+       container, so fixed/sticky positioning keeps working. */
+    overflow-x: clip;
   }
 
   body {
     @apply font-sans antialiased;
     text-rendering: optimizeLegibility;
+    /* Long unbreakable words (Tamil compounds, URLs, emails) wrap instead of
+       pushing the layout wider than the viewport. Inherited by all content. */
+    overflow-wrap: break-word;
+    overflow-x: clip;
+    /* Keep page content above the system bars (edge-to-edge WebView). */
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   :lang(ta) {
@@ -74,11 +85,11 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-red-600 to-red-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition duration-200 hover:from-red-500 hover:to-red-600 hover:shadow-red-500/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:from-red-600 dark:to-red-700 dark:shadow-red-900/30 dark:hover:from-red-500 dark:hover:to-red-600;
+    @apply inline-flex max-w-full items-center justify-center gap-2 break-words rounded-xl bg-gradient-to-b from-red-600 to-red-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition duration-200 hover:from-red-500 hover:to-red-600 hover:shadow-red-500/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:from-red-600 dark:to-red-700 dark:shadow-red-900/30 dark:hover:from-red-500 dark:hover:to-red-600;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition duration-200 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800;
+    @apply inline-flex max-w-full items-center justify-center gap-2 break-words rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition duration-200 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800;
   }
 
   .card {
@@ -86,7 +97,7 @@
   }
 
   .label-base {
-    @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
+    @apply mb-1.5 block break-words text-sm font-medium text-slate-700 dark:text-slate-300;
   }
 
   .accordion-panel {

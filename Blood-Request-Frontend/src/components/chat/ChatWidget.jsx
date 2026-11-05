@@ -120,9 +120,9 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5">
       {open && (
-        <div className="card flex h-[min(72vh,620px)] w-[min(94vw,450px)] flex-col overflow-hidden shadow-2xl animate-scale-in">
+        <div className="card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden rounded-none border-0 border-t shadow-2xl animate-scale-in sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border">
           <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 text-white">
             <div>
               <p className="text-base font-bold">{s.title}</p>
@@ -169,7 +169,7 @@ export default function ChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-slate-200/80 px-3 pt-2 dark:border-slate-800">
+          <div className="border-t border-slate-200/80 px-3 pt-2 pb-[env(safe-area-inset-bottom)] dark:border-slate-800">
             <div className="flex flex-wrap gap-1.5 pb-2">
               {quickReplies.map((q) => (
                 <button
@@ -222,7 +222,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? s.close : s.open}
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95"
+        className="m-2 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0"
       >
         {open ? <X className="h-7 w-7" /> : <MessageCircle className="h-7 w-7" />}
       </button>

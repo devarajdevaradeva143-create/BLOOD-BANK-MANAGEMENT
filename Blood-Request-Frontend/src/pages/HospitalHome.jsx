@@ -204,14 +204,14 @@ function StatCard({ icon: Icon, label, value, tone }) {
   }
   return (
     <div
-      className={`group flex items-center gap-4 rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg transition duration-200 hover:-translate-y-0.5 ${tones[tone]}`}
+      className={`group flex min-w-0 items-center gap-4 rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg transition duration-200 hover:-translate-y-0.5 ${tones[tone]}`}
     >
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-2 ring-white/25 transition group-hover:scale-105">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </span>
-      <div>
+      <div className="min-w-0">
         <p className="text-2xl font-bold leading-none">{value}</p>
-        <p className="mt-1.5 text-xs font-medium text-white/85">{label}</p>
+        <p className="mt-1.5 break-words text-xs font-medium text-white/85">{label}</p>
       </div>
     </div>
   )
@@ -219,7 +219,7 @@ function StatCard({ icon: Icon, label, value, tone }) {
 
 function ActionCard({ icon: Icon, label, hint, to, onClick }) {
   const className =
-    'group flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-white px-4 py-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900'
+    'group flex min-w-0 items-center gap-3.5 rounded-2xl border border-slate-200 bg-white px-4 py-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900'
   const inner = (
     <>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white dark:bg-red-950/60 dark:text-red-400">
@@ -384,11 +384,11 @@ export default function HospitalHome({ onLogout }) {
       <div className="card animate-fade-in-up overflow-hidden">
         <div className="bg-gradient-to-r from-red-600 via-red-600 to-red-700 px-5 py-6 text-white sm:px-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
+            <div className="flex min-w-0 items-center gap-4">
               <LogoAvatar logo={display.logo} name={display.hospitalName} t={t} />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl font-bold sm:text-2xl">
+                  <h1 className="min-w-0 break-words text-xl font-bold sm:text-2xl">
                     {display.hospitalName || t('profile.title')}
                   </h1>
                   <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold ring-1 ring-white/25">
@@ -409,7 +409,7 @@ export default function HospitalHome({ onLogout }) {
               </div>
             </div>
 
-            <div className="flex flex-col items-start gap-2 sm:items-end">
+            <div className="flex min-w-0 flex-col items-start gap-2 sm:items-end">
               <span className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25">
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                 {new Date().toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-IN', {
@@ -443,17 +443,17 @@ export default function HospitalHome({ onLogout }) {
         </div>
 
         <div className="grid gap-3 px-5 py-4 sm:grid-cols-3 sm:px-7">
-          <div className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+          <div className="flex min-w-0 items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <span className="truncate">{t('profile.regNo')}: {display.registrationNumber || '—'}</span>
+            <span className="min-w-0 truncate">{t('profile.regNo')}: {display.registrationNumber || '—'}</span>
           </div>
-          <div className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+          <div className="flex min-w-0 items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
             <Phone className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
-            <span className="truncate">{display.phone || t('profile.noPhone')}</span>
+            <span className="min-w-0 truncate">{display.phone || t('profile.noPhone')}</span>
           </div>
-          <div className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+          <div className="flex min-w-0 items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
             <Mail className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
-            <span className="truncate">{display.email || t('profile.noEmail')}</span>
+            <span className="min-w-0 truncate">{display.email || t('profile.noEmail')}</span>
           </div>
         </div>
       </div>
@@ -461,20 +461,20 @@ export default function HospitalHome({ onLogout }) {
       {editing ? (
         /* ============ EDIT PROFILE ============ */
         <form onSubmit={handleSave} noValidate className="card animate-fade-in-up p-5 sm:p-7">
-          <div className="mb-5 flex items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                 <Edit3 className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
-              <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('profile.edit')}</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{t('profile.editDesc')}</p>
+              <div className="min-w-0">
+                <h2 className="break-words text-base font-bold text-slate-900 dark:text-white">{t('profile.edit')}</h2>
+                <p className="break-words text-xs text-slate-500 dark:text-slate-400">{t('profile.editDesc')}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-red-300 hover:text-red-600 dark:border-slate-700"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-red-300 hover:text-red-600 dark:border-slate-700"
               aria-label={t('profile.cancelEditing')}
             >
               <X className="h-4 w-4" />
@@ -707,11 +707,11 @@ export default function HospitalHome({ onLogout }) {
             {/* ============ HOSPITAL INFORMATION ============ */}
             <div className="card animate-fade-in-up p-5 sm:p-7">
               <div className="mb-4 flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-800">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                   <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
-                <div>
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                     {t('profile.hospitalInfo')}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{t('profile.hospitalInfoDesc')}</p>
@@ -753,11 +753,11 @@ export default function HospitalHome({ onLogout }) {
               {/* ============ CONTACT INFORMATION ============ */}
               <div className="card animate-fade-in-up p-5 sm:p-7">
                 <div className="mb-4 flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-800">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                     <Phone className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
-                  <div>
-                    <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
+                  <div className="min-w-0">
+                    <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                       {t('profile.contactInfo')}
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{t('profile.contactInfoDesc')}</p>
@@ -778,11 +778,11 @@ export default function HospitalHome({ onLogout }) {
               {/* ============ AUTHORIZED OFFICER ============ */}
               <div className="card animate-fade-in-up p-5 sm:p-7">
                 <div className="mb-4 flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-800">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                     <UserRound className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
-                  <div>
-                    <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
+                  <div className="min-w-0">
+                    <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                       {t('profile.authorizedOfficer')}
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -802,12 +802,12 @@ export default function HospitalHome({ onLogout }) {
           {/* ============ RECENT REQUESTS ============ */}
           <div className="card animate-fade-in-up p-5 sm:p-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                   <FileClock className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
-                <div>
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                     {t('profile.recentRequests')}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{t('profile.recentRequestsDesc')}</p>

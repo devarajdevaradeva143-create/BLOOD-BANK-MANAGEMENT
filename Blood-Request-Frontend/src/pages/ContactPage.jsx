@@ -228,7 +228,7 @@ export default function ContactPage() {
                     <p className="text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
                       {row.label}
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    <p className="mt-0.5 break-words text-sm font-semibold text-slate-900 dark:text-white">
                       {row.content}
                     </p>
                   </div>
@@ -237,7 +237,7 @@ export default function ContactPage() {
             </div>
           </section>
           <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-700">
-            <div className="flex items-center justify-between gap-2 bg-slate-50 px-4 py-3 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 dark:bg-slate-900">
               <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                 <MapPin className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
                 <span className="truncate">{t('contact.mapTitle')}</span>
@@ -306,7 +306,7 @@ export default function ContactPage() {
 
       {isFullscreen ? (
         <div className="fixed inset-0 z-[200] flex flex-col bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 shadow-lg dark:bg-slate-900">
+          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 shadow-lg dark:bg-slate-900">
             <p className="flex min-w-0 items-center gap-2 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
               <MapPin className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
               <span className="truncate">{t('contact.mapTitle')}</span>

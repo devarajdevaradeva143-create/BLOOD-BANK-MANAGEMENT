@@ -46,9 +46,9 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        <Link to="/" className="flex h-9 items-center gap-2.5" onClick={() => setOpen(false)}>
+    <nav className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 lg:px-8">
+        <Link to="/" className="flex h-9 min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/30">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
@@ -56,7 +56,7 @@ export default function Navbar() {
             <p className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
               {t('app.name')}
             </p>
-            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400 sm:text-xs">
+            <p className="hidden truncate text-[11px] text-slate-500 min-[430px]:block dark:text-slate-400 sm:text-xs">
               {t('app.tagline')}
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex h-10 items-center gap-2 sm:gap-3">
+        <div className="flex h-10 shrink-0 items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
           <NotificationBell />

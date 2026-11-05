@@ -1,7 +1,8 @@
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import RequireAuth, { GuestOnly } from './components/RequireAuth'
 import ScrollToTop from './components/ScrollToTop'
+import AndroidBackButton from './components/AndroidBackButton'
 import ThemedToaster from './components/ThemedToaster'
 import { LanguageProvider } from './context/LanguageProvider'
 import { ThemeProvider } from './context/ThemeProvider'
@@ -51,8 +52,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <BrowserRouter>
+        <HashRouter>
           <ScrollToTop />
+          <AndroidBackButton />
           <ThemedToaster />
           <Routes>
             <Route path="/hospital/login" element={<GuestOnly><HospitalLoginRoute /></GuestOnly>} />
@@ -76,7 +78,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
-        </BrowserRouter>
+        </HashRouter>
       </LanguageProvider>
     </ThemeProvider>
   )

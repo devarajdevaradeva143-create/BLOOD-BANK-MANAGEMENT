@@ -124,10 +124,10 @@ function Section({ id, step, icon: Icon, title, description, badge, children }) 
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 sm:text-base dark:text-white">
+          <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 sm:text-base dark:text-white">
             {title}
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm dark:text-slate-400">{description}</p>
+          <p className="mt-0.5 break-words text-xs text-slate-500 sm:text-sm dark:text-slate-400">{description}</p>
         </div>
         {badge}
       </div>
@@ -146,7 +146,7 @@ function InfoTile({ icon: Icon, label, value }) {
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {label}
         </p>
-        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{value}</p>
+        <p className="break-words text-sm font-semibold text-slate-800 dark:text-slate-100">{value}</p>
       </div>
     </div>
   )
@@ -716,13 +716,13 @@ export default function HospitalRequestForm() {
       <div className="card animate-fade-in-up overflow-hidden">
         <div className="bg-gradient-to-r from-red-600 via-red-600 to-red-700 px-5 py-6 text-white sm:px-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-4">
+            <div className="flex min-w-0 items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-2 ring-white/25">
                 <Droplets className="h-6 w-6" aria-hidden="true" />
               </span>
-              <div>
-                <h1 className="text-xl font-bold sm:text-2xl">{s.title}</h1>
-                <p className="mt-1 text-sm text-red-100">{s.subtitle}</p>
+              <div className="min-w-0">
+                <h1 className="break-words text-xl font-bold sm:text-2xl">{s.title}</h1>
+                <p className="mt-1 break-words text-sm text-red-100">{s.subtitle}</p>
               </div>
             </div>
             <div className="flex flex-col items-start gap-2 sm:items-end">
@@ -913,8 +913,8 @@ export default function HospitalRequestForm() {
               key={patient.key}
               className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 transition duration-200 sm:p-5 dark:border-slate-700 dark:bg-slate-900/40"
             >
-              <div className="mb-4 flex items-center justify-between gap-3 border-b border-dashed border-slate-300 pb-3 dark:border-slate-700">
-                <div className="flex items-center gap-2.5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-slate-300 pb-3 dark:border-slate-700">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-2.5">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-600 text-xs font-bold text-white shadow-sm shadow-red-600/30">
                     {index + 1}
                   </span>
@@ -929,7 +929,7 @@ export default function HospitalRequestForm() {
                   onClick={() => removePatient(index)}
                   disabled={patients.length === 1}
                   aria-label={s.removePatient.replace('{index}', index + 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -1318,21 +1318,21 @@ export default function HospitalRequestForm() {
           )}
 
           <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-900/60">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
                 <Flame className="h-5 w-5" aria-hidden="true" />
               </span>
-              <div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="min-w-0">
+                <p className="break-words text-sm font-bold text-slate-900 dark:text-white">
                   {s.unitsForPatients.replace('{units}', totalUnits).replace('{patients}', patients.length).replace('{s}', totalUnits === 1 ? '' : 's')}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="break-words text-xs text-slate-500 dark:text-slate-400">
                   {s.priorityLabel.replace('{type}', form.requestType.toUpperCase()).replace('{priority}', form.priority.toUpperCase())}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
               <button type="button" onClick={handleSaveDraft} className="btn-secondary">
                 <Save className="h-4 w-4" aria-hidden="true" />
                 {s.saveDraft}
@@ -1352,7 +1352,7 @@ export default function HospitalRequestForm() {
         </div>
       </Section>
 
-      <p className="pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+      <p className="break-words pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
         <UserRound className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
         {s.requestedBy.replace('{doctor}', patients[0]?.doctorName || '—').replace('{hospital}', hospital?.hospitalName || 'Hospital')}
       </p>

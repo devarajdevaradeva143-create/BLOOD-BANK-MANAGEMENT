@@ -14,7 +14,7 @@ export default function LanguageToggle() {
       className="flex h-10 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
     >
       <Languages className="h-4 w-4" aria-hidden="true" />
-      {lang === 'en' ? 'Tamil' : 'EN'}
+      <span className="hidden min-[430px]:inline">{lang === 'en' ? 'Tamil' : 'EN'}</span>
     </button>
   )
 }

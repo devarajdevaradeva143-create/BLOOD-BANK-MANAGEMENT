@@ -138,7 +138,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
+    <div className="flex min-h-dvh bg-slate-100 pb-[env(safe-area-inset-bottom)] dark:bg-slate-950">
       <AuthSidePanel
         eyebrow="District Admin Portal"
         orgName={t('app.name')}
@@ -179,7 +179,7 @@ export default function LoginPage() {
         />
 
         {/* utility bar: brand / trust */}
-        <div className="relative z-10 flex shrink-0 items-center gap-3 px-6 pt-5 sm:px-10">
+        <div className="relative z-10 flex shrink-0 items-center gap-3 px-6 pt-3 sm:px-10 sm:pt-5">
           <div className="flex items-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 shadow-md shadow-red-600/25">
               <Droplet className="h-4 w-4 text-white" fill="currentColor" />
@@ -201,9 +201,9 @@ export default function LoginPage() {
         </div>
 
         {/* form — normal outer page scroll */}
-        <main className="relative z-10 flex flex-1 items-center justify-center px-6 py-14 sm:px-10 lg:px-12">
+        <main className="relative z-10 flex flex-1 items-start justify-center px-6 py-6 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14">
           <div className="w-full max-w-[560px] animate-slide-up py-2">
-            <div className="rounded-[28px] border border-slate-200/80 bg-white/95 p-8 shadow-2xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur sm:p-12 lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
+            <div className="rounded-[28px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur sm:p-10 lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
               <div className="flex items-start gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20">
                   <Droplet className="h-7 w-7 text-white" fill="currentColor" />
@@ -221,9 +221,9 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="my-10 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-slate-800" aria-hidden="true" />
+              <div className="my-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent sm:my-10 dark:via-slate-800" aria-hidden="true" />
 
-              <form onSubmit={handleSubmit} className="space-y-7" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-7" noValidate>
                 <div className="space-y-2">
                   <label
                     htmlFor="staffId"

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Life Saver Blood Request</string>
+    <string name="title_activity_main">Life Saver Blood Request</string>
+    <string name="package_name">com.lifesaver.request</string>
+    <string name="custom_url_scheme">com.lifesaver.request</string>
+</resources>

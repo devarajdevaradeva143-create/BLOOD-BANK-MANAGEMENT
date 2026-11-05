@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { HashRouter, Navigate, Route, Routes } from 'react-router';
 import { ThemeProvider } from './context/ThemeContext';
 import { I18nProvider } from './i18n/I18nContext';
 import { AuthProvider } from './context/AuthContext';
@@ -46,7 +46,7 @@ export default function App() {
       <I18nProvider>
         <AuthProvider>
           <UnitProvider>
-            <BrowserRouter>
+            <HashRouter>
               <AppToaster />
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
@@ -91,7 +91,7 @@ export default function App() {
                 </Route>
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
-            </BrowserRouter>
+            </HashRouter>
           </UnitProvider>
         </AuthProvider>
       </I18nProvider>
