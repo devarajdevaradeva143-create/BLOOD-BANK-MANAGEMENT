@@ -7,6 +7,12 @@
   "nav.benefits": { en: "Benefits", ta: "நன்மைகள்" },
   "nav.faq": { en: "FAQ", ta: "கேள்விகள்" },
   "nav.contact": { en: "Contact", ta: "தொடர்பு" },
+  "nav.brand": { en: "Life Saver Blood Bank", ta: "லைஃப் சேவர் இரத்த வங்கி" },
+  "nav.brandShort": { en: "Life Saver", ta: "லைஃப் சேவர்" },
+  "nav.brandSub": {
+    en: "Blood Bank Management",
+    ta: "இரத்த வங்கி மேலாண்மை",
+  },
   "nav.tagline": {
     en: "Blood Bank Management in Tamil Nadu",
     ta: "தமிழ்நாட்டில் இரத்த வங்கி மேலாண்மை",
@@ -49,7 +55,7 @@
   },
   "footer.copyright": {
     en: "© 2026 Life Saver Blood Bank Management in Tamil Nadu. All rights reserved.",
-    ta: "© 2026 Life Saver Blood Bank Management in Tamil Nadu. அனைத்து உரிமைகளும் இருக்கின்றன.",
+    ta: "© 2026 லைஃப் சேவர் இரத்த வங்கி மேலாண்மை, தமிழ்நாடு. அனைத்து உரிமைகளும் இருக்கின்றன.",
   },
 
   "notfound.title": { en: "Page not found", ta: "பக்கம் கிடைக்கவில்லை" },

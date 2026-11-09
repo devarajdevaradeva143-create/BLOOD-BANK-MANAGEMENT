@@ -85,9 +85,9 @@ export default function ChatWidget() {
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5">
       {open && (
-        <div className="flex h-[min(72vh,620px)] w-[min(94vw,450px)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 animate-fade-in">
+        <div className="flex h-[min(88vh,720px)] w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 animate-fade-in">
           <div className="flex items-center justify-between bg-brand-600 px-4 py-3 text-white">
             <div>
               <p className="text-base font-bold">{t("chat.title")}</p>
@@ -200,3 +200,4 @@ export default function ChatWidget() {
     </div>
   );
 }
+

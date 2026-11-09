@@ -1,7 +1,7 @@
 export default {
   "home.hero.badge": {
     en: "Life Saver Blood Bank · Tamil Nadu",
-    ta: "Life Saver Blood Bank · தமிழ்நாடு",
+    ta: "லைஃப் சேவர் இரத்த வங்கி · தமிழ்நாடு",
   },
   "home.hero.title": {
     en: "Become a Blood Donor,",
@@ -13,7 +13,7 @@ export default {
   },
   "home.hero.subtext": {
     en: "Life Saver Blood Bank Management in Tamil Nadu keeps safe, tested blood ready for emergencies, surgeries, and thalassaemia care. One voluntary donation can mean the difference between loss and a second chance — join our trusted donor community today.",
-    ta: "Life Saver Blood Bank Management in Tamil Nadu அவசரநிலை, அறுவை சிகிச்சை மற்றும் தலசீமியா சிகிச்சைக்காக பாதுகாப்பான, பரிசோதிக்கப்பட்ட இரத்தத்தை தயாராக வைத்திருக்கிறது. ஒரு விருப்பப்பாடான தானம் இழப்பிற்கும் இரண்டாவது வாய்ப்பிற்கும் இடையே வேறுபாடாக அமையலாம் — இன்றே எங்கள் நம்பகமான தானமளிப்போர் சமூகத்தில் இணையுங்கள்.",
+    ta: "லைஃப் சேவர் இரத்த வங்கி மேலாண்மை, தமிழ்நாடு அவசரநிலை, அறுவை சிகிச்சை மற்றும் தலசீமியா சிகிச்சைக்காக பாதுகாப்பான, பரிசோதிக்கப்பட்ட இரத்தத்தை தயாராக வைத்திருக்கிறது. ஒரு விருப்பப்பாடான தானம் இழப்பிற்கும் இரண்டாவது வாய்ப்பிற்கும் இடையே வேறுபாடாக அமையலாம் — இன்றே எங்கள் நம்பகமான தானமளிப்போர் சமூகத்தில் இணையுங்கள்.",
   },
   "home.hero.donateNow": {
     en: "Donate Now",

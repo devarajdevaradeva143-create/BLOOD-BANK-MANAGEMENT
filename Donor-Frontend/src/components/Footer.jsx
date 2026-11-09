@@ -15,7 +15,7 @@ export default function Footer() {
                 <Droplet className="h-5 w-5 text-white" aria-hidden="true" />
               </span>
               <span className="text-lg font-bold text-white">
-                Life Saver Blood Bank Management in Tamil Nadu
+                {t("nav.brand")}
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">

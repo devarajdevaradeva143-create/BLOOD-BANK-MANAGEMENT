@@ -304,8 +304,8 @@ function DonorRegisterForm() {
             <HeartHandshake size={28} />
           </div>
           <div>
-            <h1>Life Saver</h1>
-            <p>Blood Bank Management</p>
+            <h1>{t("nav.brandShort")}</h1>
+            <p>{t("nav.brandSub")}</p>
           </div>
         </div>
 
