@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleCheck, CircleX, Droplets, LoaderCircle, Search, TriangleAlert } from 'lucide-react'
+import { CircleCheck, CircleX, LoaderCircle, Search, TriangleAlert } from 'lucide-react'
 import { toast } from 'react-hot-toast'
 import { useLanguage } from '../context/useLanguage'
 import { districts, getDistrictName } from '../data/districts'
@@ -104,19 +104,7 @@ export default function AvailabilityChecker() {
 
   return (
     <section id="availability" className="scroll-mt-24 animate-fade-in">
-      <div className="mb-4 flex items-start gap-3 sm:gap-4">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 p-2 text-red-600 dark:bg-red-950/60 dark:text-red-400">
-          <Droplets className="h-full w-full" aria-hidden="true" />
-        </div>
-        <div className="min-w-0">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {t('section.availability')}
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-            {t('section.availabilityDesc')}
-          </p>
-        </div>
-      </div>
+      <h2 className="sr-only">{t('section.availability')}</h2>
 
       <div className="card p-5 sm:p-7 animate-fade-in-up">
         <div className="grid gap-4 sm:grid-cols-3">

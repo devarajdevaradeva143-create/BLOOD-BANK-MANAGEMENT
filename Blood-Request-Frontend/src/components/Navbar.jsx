@@ -53,7 +53,10 @@ export default function Navbar() {
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            <p className="truncate text-base font-bold tracking-tight text-slate-900 sm:hidden dark:text-white">
+              {t('app.shortName')}
+            </p>
+            <p className="hidden truncate text-base font-bold tracking-tight text-slate-900 sm:block dark:text-white">
               {t('app.name')}
             </p>
             <p className="hidden truncate text-[11px] text-slate-500 min-[430px]:block dark:text-slate-400 sm:text-xs">
@@ -117,8 +120,8 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 lg:hidden dark:border-slate-800 dark:bg-slate-950">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
             {links.map((link) => (
               <NavLink
                 key={link.to}

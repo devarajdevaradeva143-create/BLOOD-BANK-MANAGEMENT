@@ -9,6 +9,7 @@ export default function ThemedToaster() {
     <Toaster
       position="top-center"
       gutter={12}
+      containerStyle={{ top: 'calc(env(safe-area-inset-top, 0px) + 4.25rem)' }}
       toastOptions={{
         style: {
           background: dark ? '#0f172a' : '#ffffff',

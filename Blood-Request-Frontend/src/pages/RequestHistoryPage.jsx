@@ -397,7 +397,7 @@ export default function RequestHistoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-10">
+    <div className="mx-auto max-w-6xl space-y-6">
       <div className="animate-fade-in-up rounded-2xl bg-gradient-to-r from-red-600 via-red-600 to-red-700 p-5 text-white shadow-lg shadow-red-600/25 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">

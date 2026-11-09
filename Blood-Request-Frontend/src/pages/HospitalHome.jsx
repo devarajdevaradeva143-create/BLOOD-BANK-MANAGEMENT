@@ -204,14 +204,16 @@ function StatCard({ icon: Icon, label, value, tone }) {
   }
   return (
     <div
-      className={`group flex min-w-0 items-center gap-4 rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg transition duration-200 hover:-translate-y-0.5 ${tones[tone]}`}
+      className={`group flex min-w-0 items-center gap-3 rounded-2xl bg-gradient-to-br p-4 text-white shadow-lg transition duration-200 hover:-translate-y-0.5 sm:gap-4 sm:p-5 ${tones[tone]}`}
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-2 ring-white/25 transition group-hover:scale-105">
-        <Icon className="h-6 w-6" aria-hidden="true" />
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-2 ring-white/25 transition group-hover:scale-105 sm:h-12 sm:w-12">
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="text-2xl font-bold leading-none">{value}</p>
-        <p className="mt-1.5 break-words text-xs font-medium text-white/85">{label}</p>
+        <p className="text-xl font-bold leading-none sm:text-2xl">{value}</p>
+        <p className="mt-1 break-words text-[11px] font-medium leading-tight text-white/85 sm:mt-1.5 sm:text-xs">
+          {label}
+        </p>
       </div>
     </div>
   )
@@ -219,15 +221,15 @@ function StatCard({ icon: Icon, label, value, tone }) {
 
 function ActionCard({ icon: Icon, label, hint, to, onClick }) {
   const className =
-    'group flex min-w-0 items-center gap-3.5 rounded-2xl border border-slate-200 bg-white px-4 py-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900'
+    'group flex min-w-0 flex-col items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md sm:flex-row sm:items-center sm:gap-3.5 sm:p-4 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900'
   const inner = (
     <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white dark:bg-red-950/60 dark:text-red-400">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white sm:h-11 sm:w-11 dark:bg-red-950/60 dark:text-red-400">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0">
         <span className="block text-sm font-bold text-slate-900 dark:text-white">{label}</span>
-        <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{hint}</span>
+        <span className="mt-0.5 line-clamp-2 block text-xs text-slate-500 dark:text-slate-400">{hint}</span>
       </span>
     </>
   )
@@ -379,7 +381,7 @@ export default function HospitalHome({ onLogout }) {
   ]
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-10 lg:ml-[15%]">
+    <div className="mx-auto max-w-6xl space-y-6">
       {/* ============ HEADER ============ */}
       <div className="card animate-fade-in-up overflow-hidden">
         <div className="bg-gradient-to-r from-red-600 via-red-600 to-red-700 px-5 py-6 text-white sm:px-7">
@@ -658,7 +660,7 @@ export default function HospitalHome({ onLogout }) {
       ) : (
         <>
           {/* ============ STATS ============ */}
-          <div className="grid gap-4 animate-fade-in-up sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid animate-fade-in-up grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {statsList.map((s) => (
               <StatCard
                 key={s.key}
@@ -675,7 +677,7 @@ export default function HospitalHome({ onLogout }) {
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t('profile.quickActions')}
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ActionCard
                 icon={Plus}
                 label={t('profile.newRequest')}

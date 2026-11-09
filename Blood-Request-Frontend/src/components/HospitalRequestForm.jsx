@@ -115,23 +115,27 @@ function readDraft() {
 
 function Section({ id, step, icon: Icon, title, description, badge, children }) {
   return (
-    <section id={id} className="card animate-fade-in-up scroll-mt-24 overflow-hidden">
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200/80 bg-slate-50/70 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60 sm:px-7">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600 text-sm font-bold text-white shadow-sm shadow-red-600/30">
-          {step}
-        </span>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm dark:bg-slate-800 dark:text-red-400">
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="break-words text-sm font-bold uppercase tracking-wide text-slate-900 sm:text-base dark:text-white">
-            {title}
-          </h2>
-          <p className="mt-0.5 break-words text-xs text-slate-500 sm:text-sm dark:text-slate-400">{description}</p>
+    <section id={id} className="card animate-fade-in-up scroll-mt-20 overflow-hidden">
+      <div className="border-b border-slate-200/80 bg-slate-50/70 px-4 py-4 dark:border-slate-800 dark:bg-slate-900/60 sm:px-7">
+        <div className="flex items-start gap-2.5 sm:gap-3">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-600 text-xs font-bold text-white shadow-sm shadow-red-600/30 sm:h-8 sm:w-8 sm:text-sm">
+            {step}
+          </span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm dark:bg-slate-800 dark:text-red-400 sm:h-9 sm:w-9">
+            <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+              <h2 className="min-w-0 flex-1 break-words text-sm font-bold uppercase tracking-wide text-slate-900 sm:text-base dark:text-white">
+                {title}
+              </h2>
+              {badge}
+            </div>
+            <p className="mt-0.5 break-words text-xs text-slate-500 sm:text-sm dark:text-slate-400">{description}</p>
+          </div>
         </div>
-        {badge}
       </div>
-      <div className="p-5 sm:p-7">{children}</div>
+      <div className="p-4 sm:p-7">{children}</div>
     </section>
   )
 }
@@ -351,10 +355,9 @@ export default function HospitalRequestForm() {
     { id: 'sec-1', label: s.hospitalDetails },
     { id: 'sec-2', label: s.requestInfo },
     { id: 'sec-3', label: s.patientRequirement },
-    { id: 'sec-4', label: s.doctorDetails },
-    { id: 'sec-5', label: s.summary },
-    { id: 'sec-6', label: s.supportingDocs },
-    { id: 'sec-7', label: s.finalConfirmation },
+    { id: 'sec-4', label: s.summary },
+    { id: 'sec-5', label: s.supportingDocs },
+    { id: 'sec-6', label: s.finalConfirmation },
   ]
 
   const [draft] = useState(readDraft)
@@ -425,13 +428,14 @@ export default function HospitalRequestForm() {
 
   const totalUnits = summary.reduce((sum, row) => sum + row.units, 0)
 
-  const dateLabel = now.toLocaleDateString('en-IN', {
+  const locale = lang === 'ta' ? 'ta-IN' : 'en-IN'
+  const dateLabel = now.toLocaleDateString(locale, {
     weekday: 'short',
     day: '2-digit',
     month: 'short',
     year: 'numeric',
   })
-  const timeLabel = now.toLocaleTimeString('en-IN', {
+  const timeLabel = now.toLocaleTimeString(locale, {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
@@ -903,7 +907,7 @@ export default function HospitalRequestForm() {
         description={s.patientRequirementDesc}
         badge={
           <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-            {patients.length} patient{patients.length > 1 ? 's' : ''}
+            {s.patientCount.replace('{count}', patients.length)}
           </span>
         }
       >
@@ -1132,8 +1136,8 @@ export default function HospitalRequestForm() {
       </Section>
 
       <Section
-        id="sec-5"
-        step="5"
+        id="sec-4"
+        step="4"
         icon={Table2}
         title={s.summary}
         description={s.summaryDesc}
@@ -1193,8 +1197,8 @@ export default function HospitalRequestForm() {
       </Section>
 
       <Section
-        id="sec-6"
-        step="6"
+        id="sec-5"
+        step="5"
         icon={FileUp}
         title={s.supportingDocs}
         description={s.supportingDocsDesc}
@@ -1273,8 +1277,8 @@ export default function HospitalRequestForm() {
       </Section>
 
       <Section
-        id="sec-7"
-        step="7"
+        id="sec-6"
+        step="6"
         icon={BadgeCheck}
         title={s.finalConfirmation}
         description={s.finalConfirmationDesc}

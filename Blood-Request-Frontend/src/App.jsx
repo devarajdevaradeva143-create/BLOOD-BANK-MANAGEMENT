@@ -69,12 +69,12 @@ export default function App() {
                 <Route path="faq" element={<FaqPage />} />
                 <Route path="contact" element={<ContactPage />} />
                 <Route path="notifications" element={<NotificationsPage />} />
+                <Route path="hospital/home" element={<HospitalHomeRoute />} />
+                <Route path="hospital/history" element={<RequestHistoryPage />} />
+                <Route path="hospital/profile" element={<Navigate to="/hospital/home" replace />} />
               </Route>
 
               <Route path="/hospital" element={<Navigate to="/hospital/home" replace />} />
-              <Route path="/hospital/home" element={<HospitalHomeRoute />} />
-              <Route path="/hospital/history" element={<RequestHistoryPage />} />
-              <Route path="/hospital/profile" element={<Navigate to="/hospital/home" replace />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>

@@ -1,6 +1,7 @@
 export const translations = {
   en: {
     'app.name': 'Life Saver Blood Bank',
+    'app.shortName': 'Life Saver',
     'app.tagline': 'Blood Request Management System',
     'app.langLabel': 'Language',
     'app.switchToTamil': 'Switch to Tamil',
@@ -138,6 +139,13 @@ export const translations = {
     'nav.logout': 'Logout',
     'nav.profile': 'Profile',
     'nav.notifications': 'Notifications',
+
+    'tab.home': 'Home',
+    'tab.request': 'Request',
+    'tab.availability': 'Stock',
+    'tab.alerts': 'Alerts',
+    'tab.account': 'Account',
+    'tab.navLabel': 'Main navigation',
 
     'map.title': 'Donor Map',
     'map.subtitle': 'Donor homes in your district — fullscreen when needed',
@@ -580,6 +588,7 @@ export const translations = {
 
   ta: {
     'app.name': 'லைஃப் சேவர் இரத்த வங்கி',
+    'app.shortName': 'லைஃப் சேவர்',
     'app.tagline': 'இரத்த கோரிக்கை மேலாண்மை அமைப்பு',
     'app.langLabel': 'மொழி',
     'app.switchToTamil': 'தமிழுக்கு மாற்று',
@@ -714,6 +723,13 @@ export const translations = {
     'nav.logout': 'வெளியேறு',
     'nav.profile': 'சுயவிவரம்',
     'nav.notifications': 'அறிவிப்புகள்',
+
+    'tab.home': 'முகப்பு',
+    'tab.request': 'கோரிக்கை',
+    'tab.availability': 'இருப்பு',
+    'tab.alerts': 'அறிவிப்பு',
+    'tab.account': 'கணக்கு',
+    'tab.navLabel': 'முதன்மை வழிசெலுத்தல்',
 
     'map.title': 'டோனர் மேப்',
     'map.subtitle': 'உங்கள் மாவட்ட நன்கொடையாளர் வீடுகள் — தேவைப்பட்டால் முழு திரை',
