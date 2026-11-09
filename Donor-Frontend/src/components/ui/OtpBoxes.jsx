@@ -107,12 +107,12 @@ export default function OtpBoxes({
   };
 
   const boxClass = (filled) =>
-    `flex h-11 w-9 items-center justify-center rounded-lg border bg-white text-center text-base font-bold text-gray-900 shadow-sm outline-none transition-colors focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-100 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800 sm:h-12 sm:w-11 sm:text-lg ${
+    `flex h-11 w-9 items-center justify-center rounded-xl border bg-white text-center text-base font-bold text-slate-900 shadow-sm outline-none transition-colors focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800 sm:h-12 sm:w-11 sm:text-lg ${
       error
-        ? "border-red-400 focus:border-red-500 focus:ring-red-200 dark:border-red-500 dark:focus:ring-red-900/60"
+        ? "border-red-400 focus:border-red-500 focus:ring-red-500/30 dark:border-red-500/70 dark:focus:ring-red-500/25"
         : filled
-          ? "border-red-500 focus:border-red-500 focus:ring-red-200 dark:border-brand-500 dark:focus:ring-brand-900/60"
-          : "border-gray-300 focus:border-red-500 focus:ring-red-200 dark:border-slate-700 dark:focus:border-brand-500 dark:focus:ring-brand-900/60"
+          ? "border-red-500 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500 dark:focus:ring-red-500/25"
+          : "border-slate-300 focus:border-red-500 focus:ring-red-500/20 dark:border-slate-700 dark:focus:border-red-400 dark:focus:ring-red-500/25"
     }`;
 
   return (

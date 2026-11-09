@@ -91,7 +91,7 @@ export default function Certificate({ data, onClose }) {
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+            className="btn-primary px-4 py-2"
           >
             {downloading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -105,7 +105,7 @@ export default function Certificate({ data, onClose }) {
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+            className="btn-secondary px-4 py-2"
           >
             <Printer className="h-4 w-4" />
             {t("donate.certificate.print")}
@@ -114,7 +114,7 @@ export default function Certificate({ data, onClose }) {
             type="button"
             onClick={onClose}
             aria-label={t("donate.certificate.close")}
-            className="rounded-lg bg-white p-2 text-gray-600 hover:bg-gray-100"
+            className="rounded-xl bg-white p-2 text-slate-600 hover:bg-slate-100"
           >
             <X className="h-4 w-4" />
           </button>

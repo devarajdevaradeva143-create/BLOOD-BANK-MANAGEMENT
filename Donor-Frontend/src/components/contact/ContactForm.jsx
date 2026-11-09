@@ -91,12 +91,12 @@ export default function ContactForm() {
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8"
+      className="card p-6 md:p-8"
     >
-      <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
         {t("contact.form.title")}
       </h2>
-      <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
         {t("contact.form.subtitle")}
       </p>
 
@@ -143,10 +143,7 @@ export default function ContactForm() {
           required
         />
         <div className="sm:col-span-2">
-          <label
-            htmlFor="message"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300"
-          >
+          <label htmlFor="message" className="label-base">
             {t("contact.form.message")}
             <span className="ml-0.5 text-red-600" aria-hidden="true">
               *
@@ -162,11 +159,7 @@ export default function ContactForm() {
             required
             aria-invalid={errors.message ? "true" : undefined}
             aria-describedby={errors.message ? "message-error" : undefined}
-            className={`block w-full rounded-lg border px-3.5 py-3 text-sm text-gray-900 placeholder-gray-400 shadow-sm outline-none transition-colors focus:ring-2 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 ${
-              errors.message
-                ? "border-red-400 focus:border-red-500 focus:ring-red-200 dark:border-red-500 dark:focus:border-red-400 dark:focus:ring-red-900/60"
-                : "border-gray-300 focus:border-red-500 focus:ring-red-200 dark:border-slate-700 dark:focus:border-brand-500 dark:focus:ring-brand-900/60"
-            }`}
+            className={`input-base py-3 ${errors.message ? "input-error" : ""}`}
           />
           {errors.message && (
             <p
@@ -181,7 +174,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-6 flex items-center justify-between gap-4">
-        <p className="text-xs text-gray-500 dark:text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-slate-500">
           {t("contact.form.requiredNote")}
         </p>
         <Button type="submit">

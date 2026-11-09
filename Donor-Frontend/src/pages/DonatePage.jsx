@@ -196,22 +196,22 @@ export default function DonatePage() {
             <>
               {/* CHECK ELIGIBILITY BANNER */}
               {!checking && (
-                <div className="mb-6 flex flex-col items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:p-6">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/40 dark:text-brand-400">
+                <div className="card mb-6 flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-900/40 dark:text-red-400">
                     <ShieldCheck className="h-6 w-6" />
                   </span>
                   <div className="flex-1">
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       {t("donate.eligibility.title")}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                       {t("donate.eligibility.desc")}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setChecking(true)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:w-auto"
+                    className="btn-primary w-full px-5 py-2.5 sm:w-auto"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     {t("donate.eligibility.button")}
@@ -233,7 +233,7 @@ export default function DonatePage() {
                 <button
                   type="button"
                   onClick={goToForm}
-                  className="text-sm font-semibold text-gray-500 underline transition-colors hover:text-brand-600 dark:text-slate-400"
+                  className="text-sm font-semibold text-slate-500 underline transition-colors hover:text-red-600 dark:text-slate-400"
                 >
                   {t("donate.eligibility.skip")} →
                 </button>

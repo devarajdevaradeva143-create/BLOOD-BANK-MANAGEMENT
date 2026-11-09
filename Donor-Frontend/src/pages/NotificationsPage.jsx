@@ -153,11 +153,9 @@ export default function NotificationsPage() {
   const visible = filtered.slice(0, visibleCount);
 
   const tabClass = (active) =>
-    `rounded-xl px-4 py-2 text-sm font-semibold transition ${
-      active
-        ? "bg-red-600 text-white shadow-sm shadow-red-600/30"
-        : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-    } border border-slate-200 dark:border-slate-800`;
+    active
+      ? "btn-primary px-4 py-2"
+      : "btn-secondary px-4 py-2 border-slate-200 dark:border-slate-800";
 
   return (
     <div>
@@ -206,7 +204,7 @@ export default function NotificationsPage() {
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="animate-pulse rounded-2xl border border-gray-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                  className="card animate-pulse p-5"
                 >
                   <div className="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-700" />
                   <div className="mt-3 h-3 w-full rounded bg-slate-100 dark:bg-slate-800" />
@@ -215,11 +213,11 @@ export default function NotificationsPage() {
               ))}
             </div>
           ) : visible.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="card p-10 text-center">
               <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
                 <Bell className="h-6 w-6" aria-hidden="true" />
               </span>
-              <p className="mt-4 text-base font-bold text-gray-900 dark:text-white">
+              <p className="mt-4 text-base font-bold text-slate-900 dark:text-white">
                 {t("nav.notificationsEmpty")}
               </p>
             </div>
@@ -231,7 +229,7 @@ export default function NotificationsPage() {
                 return (
                   <article
                     key={key}
-                    className={`rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${
+                    className={`card p-5 transition hover:shadow-md ${
                       n?.read ? "" : "border-red-200 dark:border-red-900"
                     }`}
                   >
@@ -246,7 +244,7 @@ export default function NotificationsPage() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2">
-                            <span className="truncate text-sm font-bold text-gray-900 sm:text-base dark:text-white">
+                            <span className="truncate text-sm font-bold text-slate-900 sm:text-base dark:text-white">
                               {n?.title || ""}
                             </span>
                             {!n?.read && (
@@ -257,12 +255,12 @@ export default function NotificationsPage() {
                             )}
                           </span>
                           {n?.body && (
-                            <span className="mt-1 block text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                            <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                               {n.body}
                             </span>
                           )}
                           {n?.createdAt && (
-                            <span className="mt-2 block text-xs text-gray-400 dark:text-slate-500">
+                            <span className="mt-2 block text-xs text-slate-400 dark:text-slate-500">
                               {formatTime(n.createdAt)}
                             </span>
                           )}
@@ -276,7 +274,7 @@ export default function NotificationsPage() {
                         }}
                         aria-label={t("nav.deleteNotification")}
                         title={t("nav.deleteNotification")}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-100 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/60 dark:hover:text-red-400"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-red-100 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/60 dark:hover:text-red-400"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -292,7 +290,7 @@ export default function NotificationsPage() {
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="btn-secondary px-5 py-2.5"
               >
                 {t("nav.loadMore")}
               </button>

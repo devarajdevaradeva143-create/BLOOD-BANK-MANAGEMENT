@@ -87,8 +87,8 @@ export default function ChatWidget() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5">
       {open && (
-        <div className="flex h-[min(88vh,720px)] w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 animate-fade-in">
-          <div className="flex items-center justify-between bg-brand-600 px-4 py-3 text-white">
+        <div className="card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in">
+          <div className="flex items-center justify-between bg-gradient-to-b from-red-600 to-red-700 px-4 py-3 text-white">
             <div>
               <p className="text-base font-bold">{t("chat.title")}</p>
               <p className="text-xs text-red-100">{t("chat.subtitle")}</p>
@@ -98,14 +98,14 @@ export default function ChatWidget() {
                 onClick={handleClear}
                 aria-label={t("chat.clear")}
                 title={t("chat.clear")}
-                className="rounded-lg p-1.5 hover:bg-white/20"
+                className="rounded-xl p-1.5 hover:bg-white/20"
               >
                 <Trash2 className="h-5 w-5" />
               </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label={t("chat.close")}
-                className="rounded-lg p-1.5 hover:bg-white/20"
+                className="rounded-xl p-1.5 hover:bg-white/20"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -118,8 +118,8 @@ export default function ChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                     m.role === "user"
-                      ? "bg-brand-600 text-white rounded-br-md"
-                      : "bg-gray-100 text-gray-800 dark:bg-slate-800 dark:text-slate-100 rounded-bl-md"
+                      ? "bg-gradient-to-b from-red-600 to-red-700 text-white rounded-br-md"
+                      : "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100 rounded-bl-md"
                   }`}
                 >
                   {m.content}
@@ -131,7 +131,7 @@ export default function ChatWidget() {
             ))}
             {sending && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2 rounded-2xl bg-gray-100 px-3 py-2 text-sm dark:bg-slate-800">
+                <div className="flex items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2 text-sm dark:bg-slate-800">
                   <Loader2 className="h-4 w-4 animate-spin" /> …
                 </div>
               </div>
@@ -139,14 +139,14 @@ export default function ChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-gray-100 px-3 pt-2 dark:border-slate-800">
+          <div className="border-t border-slate-100 px-3 pt-2 dark:border-slate-800">
             <div className="flex flex-wrap gap-1.5 pb-2">
               {quickReplies.map((q) => (
                 <button
                   key={q.label}
                   onClick={() => send(q.text)}
                   disabled={sending}
-                  className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-50 dark:border-brand-900 dark:bg-brand-950/40 dark:text-brand-300"
+                  className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100 disabled:opacity-50 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
                 >
                   {q.label}
                 </button>
@@ -164,25 +164,25 @@ export default function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("chat.placeholder")}
                 maxLength={2000}
-                className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="input-base flex-1 px-3 py-2 text-base"
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
                 aria-label="Send"
-                className="rounded-xl bg-brand-600 p-2.5 text-white hover:bg-brand-700 disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-b from-red-600 to-red-700 p-2.5 text-white shadow-lg shadow-red-600/25 hover:from-red-500 hover:to-red-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
               </button>
             </form>
-            <p className="pb-2 text-center text-[11px] text-gray-400">
-              <Link to="/faq" className="underline hover:text-brand-600">FAQ</Link>
+            <p className="pb-2 text-center text-[11px] text-slate-400">
+              <Link to="/faq" className="underline hover:text-red-600">FAQ</Link>
               {" · "}
-              <Link to="/eligibility" className="underline hover:text-brand-600">
+              <Link to="/eligibility" className="underline hover:text-red-600">
                 {lang === "ta" ? "தகுதி" : "Eligibility"}
               </Link>
               {" · "}
-              <Link to="/process" className="underline hover:text-brand-600">
+              <Link to="/process" className="underline hover:text-red-600">
                 {lang === "ta" ? "செயல்முறை" : "Process"}
               </Link>
             </p>
@@ -193,7 +193,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t("chat.close") : t("chat.open")}
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-600 text-white shadow-xl shadow-brand-600/30 transition hover:bg-brand-700 active:scale-95"
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95"
       >
         {open ? <X className="h-7 w-7" /> : <MessageCircle className="h-7 w-7" />}
       </button>

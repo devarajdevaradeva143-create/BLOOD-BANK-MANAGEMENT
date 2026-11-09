@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MessageCircle, X, Send, Loader2, Trash2 } from 'lucide-react'
+import { MessageCircle, X, Send, Loader2 } from 'lucide-react'
 import { useLanguage } from '../../context/useLanguage'
 import { sendChatMessage } from '../../lib/chat'
 
@@ -130,16 +130,11 @@ export default function ChatWidget() {
             </div>
             <div className="flex items-center gap-1">
               <button
-                onClick={clearChat}
-                disabled={sending || messages.length <= 1}
-                aria-label={s.clear}
-                title={s.clear}
-                className="rounded-lg p-1.5 text-red-100 hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent"
+                onClick={() => setOpen(false)}
+                aria-label={s.close}
+                className="flex h-12 w-12 items-center justify-center rounded-xl p-2 hover:bg-white/20"
               >
-                <Trash2 className="h-5 w-5" />
-              </button>
-              <button onClick={() => setOpen(false)} aria-label={s.close} className="rounded-lg p-1.5 hover:bg-white/20">
-                <X className="h-5 w-5" />
+                <X className="h-7 w-7" />
               </button>
             </div>
           </div>

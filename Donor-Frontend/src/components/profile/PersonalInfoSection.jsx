@@ -21,12 +21,12 @@ export default function PersonalInfoSection({
   const safe = (v) => v ?? "";
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-        <User className="h-5 w-5 text-brand-600" />
+    <div className="card p-6">
+      <h3 className="mb-1 text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <User className="h-5 w-5 text-red-600" />
         {t("profile.section.personalInfo")}
       </h3>
-      <p className="mb-6 text-xs text-gray-500 dark:text-slate-400">
+      <p className="mb-6 text-xs text-slate-500 dark:text-slate-400">
         {t("profile.section.personalDesc")}
       </p>
       <div className="grid gap-5 sm:grid-cols-2">

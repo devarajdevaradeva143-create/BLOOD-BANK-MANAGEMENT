@@ -1,6 +1,6 @@
 export default function PageHeader({ title, subtitle, icon }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-600 to-brand-800 px-4 py-14 text-white md:py-20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-red-600 to-red-800 px-4 py-14 text-white md:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10"
@@ -24,7 +24,7 @@ export default function PageHeader({ title, subtitle, icon }) {
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-3 max-w-2xl text-brand-100">{subtitle}</p>
+            <p className="mt-3 max-w-2xl text-red-100">{subtitle}</p>
           )}
         </div>
       </div>

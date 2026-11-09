@@ -313,10 +313,10 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           {t("profile.page.title")}
         </h1>
-        <p className="mt-2 text-base text-gray-600 dark:text-slate-400">
+        <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
           {t("profile.page.subtitle")}
         </p>
       </div>
@@ -383,13 +383,13 @@ export default function ProfilePage() {
       </div>
 
       {/* Donation history + certificate download */}
-      <div className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
-          <Award className="h-5 w-5 text-brand-600" />
+      <div className="card mb-8 p-6">
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+          <Award className="h-5 w-5 text-red-600" />
           {t("profile.cert.title")}
         </h3>
         {history.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {t("profile.cert.empty")}
           </p>
         ) : (
@@ -402,24 +402,24 @@ export default function ProfilePage() {
                 return (
                   <div
                     key={h.requestId || i}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-slate-800 dark:bg-slate-950"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950"
                   >
                     <div>
-                      <p className="text-sm font-bold text-gray-900 dark:text-white">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white">
                         {h.date || "—"} {h.time ? `· ${h.time}` : ""} —{" "}
                         {h.bloodGroup || donor.bloodGroup || ""}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {h.requestId || ""} · {h.center || ""}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {t("profile.cert.district")}: {district}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => openCertificate(h)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                      className="btn-primary px-4 py-2"
                     >
                       <Download className="h-4 w-4" />
                       {t("profile.cert.button")}

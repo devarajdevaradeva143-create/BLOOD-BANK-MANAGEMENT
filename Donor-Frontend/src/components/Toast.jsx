@@ -28,20 +28,20 @@ export default function Toast() {
           <div
             key={toast.id}
             role="status"
-            className="animate-toast-in flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+            className="card animate-toast-in flex items-start gap-3 p-4 shadow-lg"
           >
             <Icon
               className={`mt-0.5 h-5 w-5 shrink-0 ${styles[toast.type]}`}
               aria-hidden="true"
             />
-            <p className="flex-1 text-sm font-medium text-gray-800 dark:text-slate-100">
+            <p className="flex-1 text-sm font-medium text-slate-800 dark:text-slate-100">
               {toast.message}
             </p>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="rounded-xl p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

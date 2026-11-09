@@ -42,17 +42,17 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+      <div className="card p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-brand-50 p-2 dark:bg-brand-900/40">
-              <ClipboardCheck className="h-5 w-5 text-brand-600 dark:text-brand-400" />
+            <div className="rounded-xl bg-red-50 p-2 dark:bg-red-900/40">
+              <ClipboardCheck className="h-5 w-5 text-red-600 dark:text-red-400" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 {t("eligibility.heading")}
               </h2>
-              <p className="text-sm text-gray-500 dark:text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {t("eligibility.intro")}
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="btn-secondary px-4 py-2"
             >
               <RotateCcw className="h-4 w-4" />
               {t("eligibility.reset")}
@@ -71,22 +71,22 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
 
         <div className="mt-6">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-gray-700 dark:text-slate-300">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
               {t("eligibility.progress", { answered: answeredCount, total })}
             </span>
-            <span className="font-semibold text-brand-600 dark:text-brand-400">
+            <span className="font-semibold text-red-600 dark:text-red-400">
               {progressPercent}%
             </span>
           </div>
           <div
-            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-slate-800"
+            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
             role="progressbar"
             aria-valuenow={answeredCount}
             aria-valuemin={0}
             aria-valuemax={total}
           >
             <div
-              className="h-full rounded-full bg-brand-600 transition-all duration-500"
+              className="h-full rounded-full bg-red-600 transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -96,13 +96,13 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
           {ELIGIBILITY_QUESTIONS.map((q, index) => (
             <li
               key={q.id}
-              className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-800"
+              className="card p-5 transition-shadow hover:shadow-md"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-xs font-bold text-white shadow-lg shadow-red-600/25">
                   {index + 1}
                 </span>
-                <p className="text-sm font-medium leading-relaxed text-gray-800 dark:text-slate-200 sm:text-base">
+                <p className="text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200 sm:text-base">
                   {t(`eligibility.q.${q.id}`)}
                 </p>
               </div>
@@ -111,11 +111,11 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
                   type="button"
                   aria-pressed={answers[q.id] === true}
                   onClick={() => handleAnswer(q.id, true)}
-                  className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={
                     answers[q.id] === true
-                      ? "border-brand-600 bg-brand-600 text-white shadow-sm"
-                      : "border-gray-300 bg-white text-gray-700 hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-brand-700 dark:hover:bg-brand-900/30"
-                  }`}
+                      ? "btn-primary flex-1 px-4 py-2.5"
+                      : "btn-secondary flex-1 px-4 py-2.5 hover:border-red-300 hover:bg-red-50 dark:hover:border-red-700 dark:hover:bg-red-900/30"
+                  }
                 >
                   {t("eligibility.yes")}
                 </button>
@@ -123,11 +123,11 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
                   type="button"
                   aria-pressed={answers[q.id] === false}
                   onClick={() => handleAnswer(q.id, false)}
-                  className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={
                     answers[q.id] === false
-                      ? "border-brand-600 bg-brand-600 text-white shadow-sm"
-                      : "border-gray-300 bg-white text-gray-700 hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-brand-700 dark:hover:bg-brand-900/30"
-                  }`}
+                      ? "btn-primary flex-1 px-4 py-2.5"
+                      : "btn-secondary flex-1 px-4 py-2.5 hover:border-red-300 hover:bg-red-50 dark:hover:border-red-700 dark:hover:bg-red-900/30"
+                  }
                 >
                   {t("eligibility.no")}
                 </button>
@@ -138,7 +138,7 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
       </div>
 
       {!complete && (
-        <p className="text-center text-sm text-gray-500 dark:text-slate-400">
+        <p className="text-center text-sm text-slate-500 dark:text-slate-400">
           {t("eligibility.answerAll", { total })}
         </p>
       )}
@@ -159,16 +159,13 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
                   <button
                     type="button"
                     onClick={onProceed}
-                    className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
+                    className="btn-primary px-5 py-2.5"
                   >
                     {proceedLabel ?? t("eligibility.eligible.proceed")}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
-                  <Link
-                    to="/register"
-                    className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
-                  >
+                  <Link to="/register" className="btn-primary px-5 py-2.5">
                     {t("eligibility.eligible.proceed")}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -214,17 +211,14 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
                 {t("eligibility.notEligible.retryText")}
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
-                >
+                <Link to="/contact" className="btn-primary px-5 py-2.5">
                   {t("eligibility.notEligible.contact")}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-2 rounded-xl border border-red-300 bg-white px-5 py-2.5 text-sm font-semibold text-red-800 transition-colors hover:bg-red-100 dark:border-red-700 dark:bg-slate-900 dark:text-red-300 dark:hover:bg-red-950/60"
+                  className="btn-secondary px-5 py-2.5 text-red-800 hover:bg-red-100 dark:text-red-300 dark:hover:bg-red-950/60"
                 >
                   <RotateCcw className="h-4 w-4" />
                   {t("eligibility.notEligible.tryAgain")}
@@ -235,9 +229,9 @@ export default function EligibilityChecker({ onProceed, proceedLabel }) {
         </div>
       )}
 
-      <div className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-gray-400 dark:text-slate-500" />
-        <p className="text-sm leading-relaxed text-gray-500 dark:text-slate-400">
+      <div className="card flex items-start gap-3 p-5">
+        <Info className="mt-0.5 h-5 w-5 shrink-0 text-slate-400 dark:text-slate-500" />
+        <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
           {t("eligibility.medicalNote")}
         </p>
       </div>

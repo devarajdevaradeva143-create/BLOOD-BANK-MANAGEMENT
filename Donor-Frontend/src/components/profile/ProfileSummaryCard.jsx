@@ -42,7 +42,7 @@ export default function ProfileSummaryCard({
   });
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="card p-6">
       <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
         <div className="flex items-center gap-4">
           <ProfileAvatar
@@ -52,10 +52,10 @@ export default function ProfileSummaryCard({
             onPhotoChange={onPhotoChange}
           />
           <div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
               {displayName}
             </h3>
-            <p className="text-sm text-gray-500 dark:text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               {t("profile.donorId")}: {donorId}
             </p>
             {/* Total donation count — eppovum theriyura mari */}
@@ -76,14 +76,14 @@ export default function ProfileSummaryCard({
             <BadgeCheck className="h-4 w-4" />
             {showStatusTranslated ? statusLabel : status || t("profile.notSet")}
           </span>
-          <span className="rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+          <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">
             {bloodGroup}
           </span>
-          <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 dark:border-slate-700 dark:bg-slate-800">
-            <Clock className="h-4 w-4 text-brand-600 dark:text-brand-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 dark:border-slate-700 dark:bg-slate-800">
+            <Clock className="h-4 w-4 text-red-600 dark:text-red-400" />
             <div className="text-right">
-              <p className="text-xs font-semibold text-gray-900 dark:text-white">{dateStr}</p>
-              <p className="text-[11px] font-medium text-gray-500 dark:text-slate-400">{timeStr}</p>
+              <p className="text-xs font-semibold text-slate-900 dark:text-white">{dateStr}</p>
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{timeStr}</p>
             </div>
           </div>
         </div>

@@ -45,7 +45,7 @@ export default function Navbar() {
   ];
 
   function linkClassName({ isActive }) {
-    return `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    return `rounded-xl px-3 py-2 text-sm font-medium transition ${
       isActive
         ? "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300"
         : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -56,7 +56,7 @@ export default function Navbar() {
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
         <Link to="/" className="flex h-9 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/30">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -83,7 +83,7 @@ export default function Navbar() {
             onClick={toggleLang}
             aria-label={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
             title={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
-            className="flex h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-bold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             {lang === "en" ? "Tamil" : "EN"}
@@ -93,7 +93,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={t("nav.toggleTheme")}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {theme === "dark" ? (
               <Sun className="h-5 w-5" aria-hidden="true" />
@@ -106,7 +106,7 @@ export default function Navbar() {
             <>
               <Link
                 to="/profile"
-                className="hidden h-10 items-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50 lg:flex dark:border-red-900 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                className="btn-secondary hidden h-10 px-4 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 lg:inline-flex"
               >
                 <User size={16} aria-hidden="true" />
                 {t("nav.profile")}
@@ -114,17 +114,14 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="hidden h-10 items-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50 lg:flex dark:border-red-900 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                className="btn-secondary hidden h-10 px-4 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 lg:inline-flex"
               >
                 <LogOut size={16} aria-hidden="true" />
                 {t("nav.logout")}
               </button>
             </>
           ) : (
-            <Link
-              to="/login"
-              className="hidden h-10 items-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white shadow-sm shadow-red-600/30 transition hover:bg-red-700 lg:flex dark:bg-red-600 dark:hover:bg-red-700"
-            >
+            <Link to="/login" className="btn-primary hidden h-10 px-4 py-0 lg:inline-flex">
               {t("nav.login")}
             </Link>
           )}
@@ -172,7 +169,7 @@ export default function Navbar() {
               <>
                 <Link
                   to="/profile"
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:bg-slate-900 dark:text-red-400"
+                  className="btn-secondary mt-1 w-full px-4 py-2.5 text-red-600 hover:bg-red-50 dark:text-red-400"
                   onClick={() => setOpen(false)}
                 >
                   <User size={16} aria-hidden="true" />
@@ -181,7 +178,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:bg-slate-900 dark:text-red-400"
+                  className="btn-secondary mt-1 w-full px-4 py-2.5 text-red-600 hover:bg-red-50 dark:text-red-400"
                 >
                   <LogOut size={16} aria-hidden="true" />
                   {t("nav.logout")}
@@ -190,7 +187,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="mt-1 block w-full rounded-lg bg-red-600 px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-red-700"
+                className="btn-primary mt-1 w-full px-4 py-2.5"
                 onClick={() => setOpen(false)}
               >
                 {t("nav.login")}

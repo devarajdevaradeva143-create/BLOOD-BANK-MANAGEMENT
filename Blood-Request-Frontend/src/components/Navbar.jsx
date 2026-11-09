@@ -1,11 +1,10 @@
-import { Bell, Droplet, LogOut, Menu, UserRound, X } from 'lucide-react'
+import { Droplet, LogOut, Menu, UserRound, X } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn, logoutUser } from '../lib/auth'
 import LanguageToggle from './LanguageToggle'
-import NotificationBell from './NotificationBell'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
@@ -76,7 +75,6 @@ export default function Navbar() {
         <div className="flex h-10 shrink-0 items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <NotificationBell />
           {authed ? (
             <>
               <Link
@@ -137,14 +135,6 @@ export default function Navbar() {
             ))}
             {authed ? (
               <>
-                <Link
-                  to="/notifications"
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                  onClick={() => setOpen(false)}
-                >
-                  <Bell size={16} aria-hidden="true" />
-                  {t('nav.notifications')}
-                </Link>
                 <Link
                   to="/hospital/home"
                   className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:bg-slate-900 dark:text-red-400"

@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 shadow-lg shadow-red-600/25">
                 <Droplet className="h-5 w-5 text-white" aria-hidden="true" />
               </span>
               <span className="text-lg font-bold text-white">
@@ -32,7 +32,7 @@ export default function Footer() {
             </p>
             <a
               href="tel:104"
-              className="mt-2 inline-flex items-center gap-2 text-3xl font-extrabold text-brand-500 transition-colors hover:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded"
+              className="mt-2 inline-flex items-center gap-2 rounded-xl text-3xl font-extrabold text-red-500 transition-colors hover:text-red-400"
             >
               <Phone className="h-6 w-6" aria-hidden="true" />
               {CONTACT_INFO.emergency}
@@ -49,10 +49,10 @@ export default function Footer() {
             {String(CONTACT_INFO.email || "").trim() ? (
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="mt-4 inline-flex items-center gap-2 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl text-sm text-slate-300 transition-colors hover:text-white"
               >
                 <Mail
-                  className="h-4 w-4 shrink-0 text-brand-500"
+                  className="h-4 w-4 shrink-0 text-red-500"
                   aria-hidden="true"
                 />
                 {CONTACT_INFO.email}
