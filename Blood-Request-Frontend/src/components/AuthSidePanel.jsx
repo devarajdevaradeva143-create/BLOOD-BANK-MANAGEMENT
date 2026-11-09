@@ -45,9 +45,9 @@ export default function AuthSidePanel() {
               <HeartPulse size={26} className="text-white" />
             </div>
             <div>
-              <p className="text-lg font-bold leading-tight">Life Saver</p>
+              <p className="text-lg font-bold leading-tight">{t('app.shortName')}</p>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-200">
-                Blood Bank Management
+                {t('app.brandSub')}
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@ export const translations = {
   en: {
     'app.name': 'Life Saver Blood Bank',
     'app.shortName': 'Life Saver',
+    'app.brandSub': 'Blood Bank Management',
     'app.tagline': 'Blood Request Management System',
     'app.langLabel': 'Language',
     'app.switchToTamil': 'Switch to Tamil',
@@ -600,6 +601,7 @@ export const translations = {
   ta: {
     'app.name': 'லைஃப் சேவர் இரத்த வங்கி',
     'app.shortName': 'லைஃப் சேவர்',
+    'app.brandSub': 'இரத்த வங்கி மேலாண்மை',
     'app.tagline': 'இரத்த கோரிக்கை மேலாண்மை அமைப்பு',
     'app.langLabel': 'மொழி',
     'app.switchToTamil': 'தமிழுக்கு மாற்று',
