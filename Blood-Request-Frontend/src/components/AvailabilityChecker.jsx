@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CircleCheck, CircleX, LoaderCircle, Search, TriangleAlert } from 'lucide-react'
 import { toast } from 'react-hot-toast'
 import { useLanguage } from '../context/useLanguage'
 import { districts, getDistrictName } from '../data/districts'
 import { BLOOD_GROUPS, MAX_UNITS, MIN_UNITS } from '../data/constants'
 import { fetchAvailability } from '../lib/api.js'
+import { AVAIL_PREFILL_KEY } from './GoogleSearchBar'
 import FormField from './FormField'
 
 export default function AvailabilityChecker() {
@@ -15,6 +16,25 @@ export default function AvailabilityChecker() {
   const [result, setResult] = useState(null)
   const [errors, setErrors] = useState({})
   const [checking, setChecking] = useState(false)
+
+  // GoogleSearchBar-la irundhu vandha prefill (blood group / district)
+  useEffect(() => {
+    let prefill = null
+    try {
+      prefill = JSON.parse(sessionStorage.getItem(AVAIL_PREFILL_KEY) || 'null')
+    } catch {
+      prefill = null
+    }
+    if (!prefill) return
+    try {
+      sessionStorage.removeItem(AVAIL_PREFILL_KEY)
+    } catch {
+      // ignore — one-shot prefill
+    }
+    if (prefill.districtId) setDistrictId(prefill.districtId)
+    if (prefill.bloodGroup) setBloodGroup(prefill.bloodGroup)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const clearError = (field) =>
     setErrors((prev) => {

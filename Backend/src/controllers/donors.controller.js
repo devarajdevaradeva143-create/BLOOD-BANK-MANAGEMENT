@@ -317,6 +317,17 @@ export const requestRegisterOtp = asyncHandler(async (req, res) => {
     await sendRegisterOtpEmail(email, code);
   } catch (err) {
     console.error('Register OTP email failed:', err?.message || err);
+    if (config.env !== 'production') {
+      // Dev fallback: the OTP doc is already created and logged above
+      // (`[OTP:register] <target> -> <code>`). Email delivery is misconfigured
+      // (wrong Gmail App Password → 535 BadCredentials), but blocking the UI
+      // with 502 prevents registration. Return success so the OTP dialog
+      // opens; the code comes from the backend console.
+      return res.status(200).json({
+        message: 'OTP generated — email delivery failed in dev, check backend console for the OTP code',
+        dev: true,
+      });
+    }
     return res.status(502).json({ message: 'OTP send failed, please retry' });
   }
   logAudit(null, 'donor.request_register_otp', 'Donor', email, req);

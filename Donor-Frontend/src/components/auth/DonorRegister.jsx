@@ -204,7 +204,12 @@ function DonorRegisterForm() {
     // Backend Gmail OTP (primary — SUPABASE-PENDING: supabase block below kept for resume).
     try {
       const emailNorm = form.email.trim().toLowerCase();
-      await requestRegisterOtp(emailNorm);
+      const otpRes = await requestRegisterOtp(emailNorm);
+      if (otpRes?.dev) {
+        // Email delivery failed in dev (wrong Gmail App Password); OTP is in the
+        // backend terminal as [OTP:register] ... -> <code>.
+        console.info(`[DonorRegister] ${otpRes.message}`);
+      }
       setOtpError("");
       setError("");
       setOtpOpen(true);
@@ -263,7 +268,10 @@ function DonorRegisterForm() {
     try {
       // Backend resend (primary). Cooldown 60s enforced server-side.
       // SUPABASE-PENDING: supabase resend kept below.
-      await requestRegisterOtp(form.email.trim().toLowerCase());
+      const otpRes = await requestRegisterOtp(form.email.trim().toLowerCase());
+      if (otpRes?.dev) {
+        console.info(`[DonorRegister] ${otpRes.message}`);
+      }
     } catch (err) {
       setOtpError(backendOtpError(err));
     } finally {

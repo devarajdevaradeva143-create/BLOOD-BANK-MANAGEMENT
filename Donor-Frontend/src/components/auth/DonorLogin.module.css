@@ -9,6 +9,13 @@
   font-family: Inter, Arial, Helvetica, sans-serif;
   /* full-page joint scroll — left blood-bank panel + right form serthu scroll aagum
      (mobile maari; body overflow-hidden-a irukkurathala page-level scroll inga) */
+  /* Invisible scrollbar — scroll work aagum, bar theriyaadhu */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.login-page::-webkit-scrollbar {
+  display: none;
 }
 
 :global(.dark) .login-page {

@@ -22,9 +22,10 @@ const TITLE_KEYS: Record<string, TranslationKey> = {
 
 interface HeaderProps {
   onMenuClick: () => void;
+  collapsed?: boolean;
 }
 
-export function Header({ onMenuClick }: HeaderProps) {
+export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
   const { t, locale, setLocale } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
@@ -44,13 +45,19 @@ export function Header({ onMenuClick }: HeaderProps) {
       <button
         type="button"
         onClick={onMenuClick}
-        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+        className={`rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
+          collapsed ? 'hidden' : 'lg:hidden'
+        }`}
         aria-label="Open menu"
       >
         <Menu className="h-5 w-5" />
       </button>
 
-      <Link to="/dashboard" className="flex items-center gap-2 lg:hidden" aria-label={t('app.name')}>
+      <Link
+        to="/dashboard"
+        className={`items-center gap-2 ${collapsed ? 'hidden' : 'flex lg:hidden'}`}
+        aria-label={t('app.name')}
+      >
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600">
           <Droplet className="h-4 w-4 text-white" fill="currentColor" />
         </div>

@@ -39,10 +39,10 @@ export function Layout() {
       />
       <div
         className={`transition-[padding] duration-200 ${
-          collapsed ? 'lg:pl-16' : 'lg:pl-64'
+          collapsed ? 'pl-16' : 'lg:pl-64'
         }`}
       >
-        <Header onMenuClick={() => setMobileOpen(true)} />
+        <Header onMenuClick={() => setMobileOpen(true)} collapsed={collapsed} />
         <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
           <Outlet />
         </main>

@@ -6,6 +6,13 @@
   overflow-y: auto;
   overflow-x: hidden;
   /* left blood-bank panel (login-info) + right form serthu page-oda scroll aagum */
+  /* Invisible scrollbar — scroll work aagum, bar theriyaadhu */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.register-page::-webkit-scrollbar {
+  display: none;
 }
 
 /* ============ RIGHT ============ */

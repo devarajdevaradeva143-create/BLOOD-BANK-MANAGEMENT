@@ -100,20 +100,33 @@ export async function loginUser({ email, password }) {
 // TEMP-DEMO-LOGIN: frontend-only demo session (no backend). Removal: delete demoLoginHospital + demoLogin.js + 401 guard in api.js + demo box in HospitalLogin.jsx + login.demoOffline key.
 export function demoLoginHospital() { if (!DEMO_LOGIN_ENABLED) throw new Error('Demo login disabled'); setAccessToken(DEMO_TOKEN); writeUser(DEMO_HOSPITAL_USER); return DEMO_HOSPITAL_USER }
 
+/**
+ * Local-first logout — the UI never waits on the network.
+ * Best-effort revokes the server session (short 4s timeout so a slow /
+ * offline backend cannot hang the click), then clears local session
+ * state immediately and returns.
+ */
 export async function logoutUser() {
-  try {
-    await apiFetch('/api/hospitals/logout', { method: 'POST' })
-  } catch {
-    /* best-effort — still clear local session below */
-  }
+  // Clear local session first — logout is instant and reliable.
   clearAccessToken()
-  // Drop the legacy offline-demo session key (no longer read anywhere).
   try {
     localStorage.removeItem('hospitalLocalSession')
+    localStorage.removeItem('hospitalUser')
   } catch {
     /* ignore */
   }
-  writeUser(null)
+
+  try {
+    const ac = new AbortController()
+    const timer = setTimeout(() => ac.abort(), 4000)
+    try {
+      await apiFetch('/api/hospitals/logout', { method: 'POST', signal: ac.signal })
+    } finally {
+      clearTimeout(timer)
+    }
+  } catch {
+    /* best-effort — server session falls back to its own expiry */
+  }
 }
 
 /** Refresh the cached profile from GET /api/hospitals/me. */

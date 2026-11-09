@@ -104,10 +104,22 @@ export function SuperAdminSidebar({
 
   const isCollapsed = collapsed && !mobileOpen;
 
+  const handleCollapseClick = () => {
+    // On mobile the sidebar lives inside the drawer: collapsing it closes the
+    // drawer and leaves the icon-only rail visible.
+    if (mobileOpen) {
+      onClose();
+      if (!collapsed) onToggleCollapse();
+      return;
+    }
+    onToggleCollapse();
+  };
+
   const showTip =
     (label: string): MouseEventHandler<HTMLElement> =>
     (e) => {
       if (!isCollapsed) return;
+      if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
       const rect = e.currentTarget.getBoundingClientRect();
       setTip({ label, x: rect.right + 10, y: rect.top + rect.height / 2 });
     };
@@ -194,10 +206,10 @@ export function SuperAdminSidebar({
       </div>
 
       {!isCollapsed ? (
-        <div className="hidden shrink-0 border-b border-slate-200 px-3 py-2 lg:block dark:border-slate-800">
+        <div className="shrink-0 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
           <button
             type="button"
-            onClick={onToggleCollapse}
+            onClick={handleCollapseClick}
             aria-label={t('nav.collapse')}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
@@ -206,7 +218,7 @@ export function SuperAdminSidebar({
           </button>
         </div>
       ) : (
-        <div className="hidden shrink-0 border-b border-slate-200 px-2 py-2 lg:block dark:border-slate-800">
+        <div className="shrink-0 border-b border-slate-200 px-2 py-2 dark:border-slate-800">
           <button
             type="button"
             onClick={onToggleCollapse}
@@ -281,8 +293,8 @@ export function SuperAdminSidebar({
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden border-r border-slate-200 bg-white transition-[width] duration-200 lg:block dark:border-slate-800 dark:bg-slate-900 ${
-          collapsed ? 'w-16' : 'w-64'
+        className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200 bg-white transition-[width] duration-200 dark:border-slate-800 dark:bg-slate-900 ${
+          collapsed ? 'block w-16' : 'hidden w-64 lg:block'
         }`}
       >
         {content}

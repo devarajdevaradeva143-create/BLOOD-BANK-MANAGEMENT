@@ -40,7 +40,7 @@ export default function Navbar() {
 
   const handleLogout = () => {
     logoutUser()
-    toast.success('Logged out successfully!')
+    toast.success(t('nav.logoutSuccess'))
     setOpen(false)
     navigate('/hospital/login')
   }

@@ -69,12 +69,14 @@ export function SuperAdminLayout() {
         collapsed={collapsed}
         onToggleCollapse={toggleCollapse}
       />
-      <div className={`transition-[padding] duration-200 ${collapsed ? 'lg:pl-16' : 'lg:pl-64'}`}>
+      <div className={`transition-[padding] duration-200 ${collapsed ? 'pl-16' : 'lg:pl-64'}`}>
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+            className={`rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
+              collapsed ? 'hidden' : 'lg:hidden'
+            }`}
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" />
@@ -82,7 +84,7 @@ export function SuperAdminLayout() {
 
           <Link
             to="/superadmin/dashboard"
-            className="flex items-center gap-2 lg:hidden"
+            className={`items-center gap-2 ${collapsed ? 'hidden' : 'flex lg:hidden'}`}
             aria-label={t('app.name')}
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600">

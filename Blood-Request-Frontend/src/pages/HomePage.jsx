@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 
+import GoogleSearchBar from '../components/GoogleSearchBar'
 import MedicalIllustration from '../components/MedicalIllustration'
 
 export default function HomePage() {
@@ -84,6 +85,9 @@ export default function HomePage() {
             <p className="mt-3 text-sm text-slate-500 sm:text-base dark:text-slate-400">
               {t('home.heroSub')}
             </p>
+            <div className="mt-5">
+              <GoogleSearchBar />
+            </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/request" className="btn-primary">
                 {t('home.heroCta')}
