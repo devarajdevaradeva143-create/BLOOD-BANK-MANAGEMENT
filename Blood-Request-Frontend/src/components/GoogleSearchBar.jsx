@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Droplet, MapPin, Search, X } from 'lucide-react'
+import { ArrowRight, Droplet, MapPin, Mic, Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { districts, getDistrictName } from '../data/districts'
 import { BLOOD_GROUPS } from '../data/constants'
+import { getSpeechRecognition, speechLang } from '../lib/voice'
 
 export const AVAIL_PREFILL_KEY = 'lifesaver_avail_search'
 
@@ -27,8 +28,56 @@ export default function GoogleSearchBar({ size = 'default', onNavigate, autoFocu
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [listening, setListening] = useState(false)
   const inputRef = useRef(null)
   const wrapRef = useRef(null)
+  const recognitionRef = useRef(null)
+  const micSupported = !!getSpeechRecognition()
+
+  // Stop the mic if the component unmounts mid-listen.
+  useEffect(() => () => {
+    try {
+      recognitionRef.current?.stop()
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  function toggleVoice() {
+    const Ctor = getSpeechRecognition()
+    if (!Ctor) return
+    if (listening) {
+      try {
+        recognitionRef.current?.stop()
+      } catch {
+        /* ignore */
+      }
+      return
+    }
+    try {
+      const rec = new Ctor()
+      rec.lang = speechLang(lang)
+      rec.interimResults = false
+      rec.maxAlternatives = 1
+      rec.onresult = (event) => {
+        const heard = Array.from(event.results ?? [])
+          .map((r) => r?.[0]?.transcript ?? '')
+          .join(' ')
+          .trim()
+        if (heard) {
+          setQuery(heard)
+          setOpen(true)
+        }
+      }
+      rec.onend = () => setListening(false)
+      rec.onerror = () => setListening(false)
+      recognitionRef.current = rec
+      setListening(true)
+      rec.start()
+    } catch {
+      setListening(false)
+    }
+  }
 
   const compact = size === 'compact'
 
@@ -155,6 +204,22 @@ export default function GoogleSearchBar({ size = 'default', onNavigate, autoFocu
           aria-activedescendant={showDropdown ? `gs-${activeIndex}` : undefined}
           className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden"
         />
+        {micSupported && (
+          <button
+            type="button"
+            onClick={toggleVoice}
+            aria-label={t('search.voice')}
+            title={t('search.voice')}
+            aria-pressed={listening}
+            className={`shrink-0 rounded-full p-1.5 transition ${
+              listening
+                ? 'bg-red-600 text-white animate-pulse'
+                : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300'
+            }`}
+          >
+            <Mic className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
         {query && (
           <button
             type="button"

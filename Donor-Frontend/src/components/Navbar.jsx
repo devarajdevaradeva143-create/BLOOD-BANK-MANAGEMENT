@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Droplet,
   Languages,
-  LogIn,
   LogOut,
   Menu,
   Moon,
@@ -14,7 +13,6 @@ import {
 import { useTheme } from "../context/ThemeContext";
 import { useDonorAuth } from "../context/DonorAuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
-import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -55,7 +53,7 @@ export default function Navbar() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        <Link to="/" className="flex h-9 items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link to="/" className="flex h-9 min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
@@ -63,7 +61,7 @@ export default function Navbar() {
             <p className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
               {t("nav.brand")}
             </p>
-            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400 sm:text-xs">
+            <p className="hidden truncate text-[11px] text-slate-500 sm:block dark:text-slate-400 md:text-xs">
               {t("nav.tagline")}
             </p>
           </div>
@@ -77,7 +75,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex h-10 items-center gap-2 sm:gap-3">
+        <div className="flex h-10 shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={toggleLang}
@@ -86,7 +84,7 @@ export default function Navbar() {
             className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
-            {lang === "en" ? "Tamil" : "EN"}
+            <span className="hidden sm:inline">{lang === "en" ? "Tamil" : "EN"}</span>
           </button>
 
           <button
@@ -101,7 +99,6 @@ export default function Navbar() {
               <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
-          <NotificationBell />
           {isAuthenticated ? (
             <>
               <Link
@@ -157,14 +154,6 @@ export default function Navbar() {
                 {t(link.key)}
               </NavLink>
             ))}
-            {isAuthenticated && (
-              <div className="flex items-center justify-between rounded-lg px-3 py-2">
-                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                  {t("nav.notifications")}
-                </span>
-                <NotificationBell onNavigate={() => setOpen(false)} />
-              </div>
-            )}
             {isAuthenticated ? (
               <>
                 <Link

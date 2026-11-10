@@ -1,7 +1,7 @@
 export const translations = {
   en: {
-    'app.name': 'Life Saver Blood Bank',
-    'app.shortName': 'Life Saver',
+    'app.name': 'Life Saver Blood Request',
+    'app.shortName': 'Life Saver Blood Request',
     'app.brandSub': 'Blood Bank Management',
     'app.tagline': 'Blood Request Management System',
     'app.langLabel': 'Language',
@@ -150,11 +150,12 @@ export const translations = {
     'search.page': 'Page',
     'search.noResults': 'No results — try “A+”, “Chennai” or “Request”.',
     'search.clear': 'Clear search',
+    'search.voice': 'Voice search',
     'search.go': 'Search',
 
     'tab.home': 'Home',
     'tab.request': 'Request',
-    'tab.availability': 'Stock',
+    'tab.contact': 'Contact',
     'tab.alerts': 'Alerts',
     'tab.account': 'Account',
     'tab.navLabel': 'Main navigation',
@@ -599,8 +600,8 @@ export const translations = {
   },
 
   ta: {
-    'app.name': 'லைஃப் சேவர் இரத்த வங்கி',
-    'app.shortName': 'லைஃப் சேவர்',
+    'app.name': 'லைஃப் சேவர் இரத்த கோரிக்கை',
+    'app.shortName': 'லைஃப் சேவர் இரத்த கோரிக்கை',
     'app.brandSub': 'இரத்த வங்கி மேலாண்மை',
     'app.tagline': 'இரத்த கோரிக்கை மேலாண்மை அமைப்பு',
     'app.langLabel': 'மொழி',
@@ -746,11 +747,12 @@ export const translations = {
     'search.page': 'பக்கம்',
     'search.noResults': 'எதுவும் கிடைக்கவில்லை — “A+”, “சென்னை” அல்லது “கோரிக்கை” முயற்சிக்கவும்.',
     'search.clear': 'தேடலை நீக்கு',
+    'search.voice': 'குரல் தேடல்',
     'search.go': 'தேடு',
 
     'tab.home': 'முகப்பு',
     'tab.request': 'கோரிக்கை',
-    'tab.availability': 'இருப்பு',
+    'tab.contact': 'தொடர்பு',
     'tab.alerts': 'அறிவிப்பு',
     'tab.account': 'கணக்கு',
     'tab.navLabel': 'முதன்மை வழிசெலுத்தல்',

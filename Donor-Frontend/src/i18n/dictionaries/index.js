@@ -7,6 +7,7 @@ import process from "./process";
 import benefits from "./benefits";
 import faq from "./faq";
 import contact from "./contact";
+import map from "./map";
 import chat from "./chat";
 import login from "./login";
 import profile from "./profile";
@@ -23,6 +24,7 @@ export default {
   benefits,
   faq,
   contact,
+  map,
   chat,
   profile,
   donate,

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { MessageCircle, X, Send, Loader2, Trash2 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { MessageCircle, X, Send, Loader2, Trash2, Mic, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { sendChatMessage } from "../../lib/chat";
+import { setBackInterceptor, clearBackInterceptor } from "../../lib/backInterceptor";
+import { getSpeechRecognition, isTtsSupported, speak, speechLang, stopSpeaking } from "../../lib/voice";
 import chatDict from "../../i18n/dictionaries/chat";
 
 const STORAGE_KEY = "donor-chat-history-v1";
@@ -29,7 +31,51 @@ export default function ChatWidget() {
     { role: "assistant", content: t("chat.greeting") },
     ...loadHistory().filter((m) => !isGreeting(m)),
   ]);
+  const [listening, setListening] = useState(false);
+  const [speakingKey, setSpeakingKey] = useState(null);
+  const recognitionRef = useRef(null);
   const bottomRef = useRef(null);
+  const location = useLocation();
+
+  // Stop speech + mic when the widget unmounts.
+  useEffect(
+    () => () => {
+      stopSpeaking();
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        /* ignore */
+      }
+    },
+    []
+  );
+
+  const closeChat = () => {
+    stopSpeaking();
+    setSpeakingKey(null);
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      /* ignore */
+    }
+    setListening(false);
+    setOpen(false);
+  };
+
+  // Close the chat on navigation so the full-screen panel doesn't
+  // stay stuck on top of the destination page (e.g. footer links).
+  useEffect(() => {
+    closeChat();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  // Android hardware Back: close the chat first instead of leaving the page.
+  useEffect(() => {
+    if (!open) return undefined;
+    setBackInterceptor(closeChat);
+    return () => clearBackInterceptor(closeChat);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Persist history only (greeting is re-added on mount), avoid duplicates
   useEffect(() => {
@@ -46,6 +92,8 @@ export default function ChatWidget() {
 
   function handleClear() {
     if (sending) return;
+    stopSpeaking();
+    setSpeakingKey(null);
     setMessages([{ role: "assistant", content: t("chat.greeting") }]);
     setInput("");
     try {
@@ -78,6 +126,54 @@ export default function ChatWidget() {
     }
   }
 
+  function toggleMic() {
+    const Ctor = getSpeechRecognition();
+    if (!Ctor) return;
+    if (listening) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        /* ignore */
+      }
+      return;
+    }
+    try {
+      const rec = new Ctor();
+      rec.lang = speechLang(lang);
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = (event) => {
+        const heard = Array.from(event.results ?? [])
+          .map((r) => r?.[0]?.transcript ?? "")
+          .join(" ")
+          .trim();
+        if (heard) setInput((prev) => (prev ? `${prev} ${heard}` : heard));
+      };
+      rec.onend = () => setListening(false);
+      rec.onerror = () => setListening(false);
+      recognitionRef.current = rec;
+      setListening(true);
+      rec.start();
+    } catch {
+      setListening(false);
+    }
+  }
+
+  function readAloud(text, key) {
+    if (!isTtsSupported()) return;
+    if (speakingKey === key) {
+      stopSpeaking();
+      setSpeakingKey(null);
+      return;
+    }
+    if (speak(text, lang, { onEnd: () => setSpeakingKey(null) })) {
+      setSpeakingKey(key);
+    }
+  }
+
+  const micSupported = !!getSpeechRecognition();
+  const ttsSupported = isTtsSupported();
+
   const quickReplies = [
     { label: t("chat.q.eligibility"), text: lang === "ta" ? "நான் ரத்தம் தானம் அளிக்க தகுதியா?" : "Am I eligible to donate blood?" },
     { label: t("chat.q.process"), text: lang === "ta" ? "ரத்ததான செயல்முறை என்ன?" : "What is the blood donation process?" },
@@ -85,10 +181,10 @@ export default function ChatWidget() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5">
+    <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3">
       {open && (
-        <div className="card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in">
-          <div className="flex items-center justify-between bg-gradient-to-b from-red-600 to-red-700 px-4 py-3 text-white">
+        <div className="card fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden rounded-none border-0 shadow-2xl animate-scale-in sm:static sm:z-auto sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border">
+          <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white sm:pt-3">
             <div>
               <p className="text-base font-bold">{t("chat.title")}</p>
               <p className="text-xs text-red-100">{t("chat.subtitle")}</p>
@@ -98,16 +194,16 @@ export default function ChatWidget() {
                 onClick={handleClear}
                 aria-label={t("chat.clear")}
                 title={t("chat.clear")}
-                className="rounded-xl p-1.5 hover:bg-white/20"
+                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
               >
-                <Trash2 className="h-5 w-5" />
+                <Trash2 className="h-6 w-6" />
               </button>
               <button
-                onClick={() => setOpen(false)}
+                onClick={closeChat}
                 aria-label={t("chat.close")}
-                className="rounded-xl p-1.5 hover:bg-white/20"
+                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
               >
-                <X className="h-5 w-5" />
+                <X className="h-7 w-7" />
               </button>
             </div>
           </div>
@@ -127,6 +223,25 @@ export default function ChatWidget() {
                     <p className="mt-1 text-[11px] opacity-70">{t("chat.offline")}</p>
                   )}
                 </div>
+                {m.role === "assistant" && ttsSupported && (
+                  <button
+                    type="button"
+                    onClick={() => readAloud(m.content, i)}
+                    aria-label={speakingKey === i ? t("chat.stopRead") : t("chat.read")}
+                    title={speakingKey === i ? t("chat.stopRead") : t("chat.read")}
+                    className={`ml-1 flex h-8 w-8 shrink-0 items-center justify-center self-end rounded-full transition ${
+                      speakingKey === i
+                        ? "bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400"
+                        : "text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+                    }`}
+                  >
+                    {speakingKey === i ? (
+                      <VolumeX className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
               </div>
             ))}
             {sending && (
@@ -139,7 +254,7 @@ export default function ChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-slate-100 px-3 pt-2 dark:border-slate-800">
+          <div className="border-t border-slate-200/80 px-3 pt-2 pb-[env(safe-area-inset-bottom)] dark:border-slate-800">
             <div className="flex flex-wrap gap-1.5 pb-2">
               {quickReplies.map((q) => (
                 <button
@@ -159,6 +274,22 @@ export default function ChatWidget() {
               }}
               className="flex items-center gap-2 pb-3"
             >
+              {micSupported && (
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-label={listening ? t("chat.listening") : t("chat.voice")}
+                  title={listening ? t("chat.listening") : t("chat.voice")}
+                  aria-pressed={listening}
+                  className={`shrink-0 rounded-xl p-2.5 transition ${
+                    listening
+                      ? "bg-red-600 text-white animate-pulse"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  }`}
+                >
+                  <Mic className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -191,11 +322,15 @@ export default function ChatWidget() {
       )}
 
       <button
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? closeChat() : setOpen(true))}
         aria-label={open ? t("chat.close") : t("chat.open")}
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95"
+        className={`${open ? "hidden sm:flex" : "flex"} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`}
       >
-        {open ? <X className="h-7 w-7" /> : <MessageCircle className="h-7 w-7" />}
+        {open ? (
+          <X className="h-6 w-6 sm:h-7 sm:w-7" />
+        ) : (
+          <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />
+        )}
       </button>
     </div>
   );

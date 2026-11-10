@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Capacitor } from '@capacitor/core'
 import { App as CapApp } from '@capacitor/app'
+import { consumeBack } from '../lib/backInterceptor'
 
 /**
  * Android/Capacitor: route the system Back button into the in-app history.
@@ -8,7 +9,8 @@ import { App as CapApp } from '@capacitor/app'
  * closes entirely, even when the WebView could have gone back.
  *
  * Behavior:
- *  - If there is in-app history, go back one entry.
+ *  - If an overlay (e.g. full-screen chat) is open, it closes first.
+ *  - Otherwise, if there is in-app history, go back one entry.
  *  - On the very first screen (nothing to go back to), exit the app.
  */
 export default function AndroidBackButton() {
@@ -21,7 +23,10 @@ export default function AndroidBackButton() {
     const start = async () => {
       try {
         listener = await CapApp.addListener('backButton', () => {
-          if (window.history.length > 1) {
+          if (consumeBack()) return
+          const idx = window.history.state?.idx
+          const canGoBack = typeof idx === 'number' ? idx > 0 : window.history.length > 1
+          if (canGoBack) {
             window.history.back()
           } else {
             CapApp.exitApp()

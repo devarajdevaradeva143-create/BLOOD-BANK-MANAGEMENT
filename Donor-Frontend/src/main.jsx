@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
+import AndroidBackButton from "./components/AndroidBackButton.jsx";
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import { DonorAuthProvider } from "./context/DonorAuthContext";
@@ -18,6 +19,7 @@ createRoot(document.getElementById("root")).render(
         <ToastProvider>
           <DonorAuthProvider>
             <HashRouter>
+              <AndroidBackButton />
               <App />
             </HashRouter>
           </DonorAuthProvider>

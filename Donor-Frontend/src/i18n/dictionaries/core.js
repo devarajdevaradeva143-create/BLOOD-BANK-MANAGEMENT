@@ -38,6 +38,13 @@
   "nav.deleteNotification": { en: "Delete", ta: "நீக்கு" },
   "nav.deleteConfirm": { en: "Delete this notification?", ta: "இந்த அறிவிப்பை நீக்கவா?" },
 
+  "tab.navLabel": { en: "Main navigation", ta: "முதன்மை வழிசெலுத்தல்" },
+  "tab.home": { en: "Home", ta: "முகப்பு" },
+  "tab.donate": { en: "Donate", ta: "இரத்த தானம்" },
+  "tab.alerts": { en: "Alerts", ta: "அறிவிப்பு" },
+  "tab.contact": { en: "Contact", ta: "தொடர்பு" },
+  "tab.profile": { en: "Profile", ta: "சுயவிவரம்" },
+
   "footer.brandTagline": {
     en: "Safe, voluntary blood donation serving communities across Tamil Nadu since 2010. Every drop saves a life.",
     ta: "2010 முதல் தமிழ்நாடு முழுவதும் உள்ள சமூகங்களுக்கு பாதுகாப்பான, விருப்பப்பாடான இரத்த தானம். ஒவ்வொரு சொட்டும் ஒரு உயிரைக் காக்கிறது.",

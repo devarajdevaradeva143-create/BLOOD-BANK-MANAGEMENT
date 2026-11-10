@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { MessageCircle, X, Send, Loader2 } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { MessageCircle, X, Send, Loader2, Trash2, Mic, Volume2, VolumeX } from 'lucide-react'
 import { useLanguage } from '../../context/useLanguage'
 import { sendChatMessage } from '../../lib/chat'
+import { setBackInterceptor, clearBackInterceptor } from '../../lib/backInterceptor'
+import { getSpeechRecognition, isTtsSupported, speak, speechLang, stopSpeaking } from '../../lib/voice'
 
 const STORAGE_KEY = 'request-chat-history-v1'
 
@@ -33,6 +35,10 @@ const STRINGS = {
     q3: 'Emergency?',
     q3text: 'What to do in a blood emergency?',
     offline: 'Offline answer (AI key not set). See FAQ page.',
+    voice: 'Voice input',
+    listening: 'Listening…',
+    read: 'Read aloud',
+    stopRead: 'Stop reading',
   },
   ta: {
     title: 'இரத்த கோரிக்கை உதவியாளர்',
@@ -49,6 +55,10 @@ const STRINGS = {
     q3: 'அவசரம்?',
     q3text: 'இரத்த அவசரநிலையில் என்ன செய்ய வேண்டும்?',
     offline: 'ஆஃப்லைன் பதில் (AI விசை இல்லை). FAQ பக்கத்தைப் பார்க்கவும்.',
+    voice: 'குரல் பதிவு',
+    listening: 'கேட்கிறது…',
+    read: 'சத்தமாகப் படியுங்கள்',
+    stopRead: 'வாசிப்பதை நிறுத்து',
   },
 }
 
@@ -65,6 +75,47 @@ export default function ChatWidget() {
     ),
   ])
   const bottomRef = useRef(null)
+  const location = useLocation()
+  const [listening, setListening] = useState(false)
+  const [speakingKey, setSpeakingKey] = useState(null)
+  const recognitionRef = useRef(null)
+
+  // Stop speech + mic when the widget unmounts.
+  useEffect(() => () => {
+    stopSpeaking()
+    try {
+      recognitionRef.current?.stop()
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  const closeChat = () => {
+    stopSpeaking()
+    setSpeakingKey(null)
+    try {
+      recognitionRef.current?.stop()
+    } catch {
+      /* ignore */
+    }
+    setListening(false)
+    setOpen(false)
+  }
+
+  // Close the chat on navigation so the full-screen panel doesn't
+  // stay stuck on top of the destination page (e.g. footer links).
+  useEffect(() => {
+    closeChat()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname])
+
+  // Android hardware Back: close the chat first instead of leaving the page.
+  useEffect(() => {
+    if (!open) return undefined
+    setBackInterceptor(closeChat)
+    return () => clearBackInterceptor(closeChat)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   useEffect(() => {
     try {
@@ -102,6 +153,54 @@ export default function ChatWidget() {
     }
   }
 
+  function toggleMic() {
+    const Ctor = getSpeechRecognition()
+    if (!Ctor) return
+    if (listening) {
+      try {
+        recognitionRef.current?.stop()
+      } catch {
+        /* ignore */
+      }
+      return
+    }
+    try {
+      const rec = new Ctor()
+      rec.lang = speechLang(lang)
+      rec.interimResults = false
+      rec.maxAlternatives = 1
+      rec.onresult = (event) => {
+        const heard = Array.from(event.results ?? [])
+          .map((r) => r?.[0]?.transcript ?? '')
+          .join(' ')
+          .trim()
+        if (heard) setInput((prev) => (prev ? `${prev} ${heard}` : heard))
+      }
+      rec.onend = () => setListening(false)
+      rec.onerror = () => setListening(false)
+      recognitionRef.current = rec
+      setListening(true)
+      rec.start()
+    } catch {
+      setListening(false)
+    }
+  }
+
+  function readAloud(text, key) {
+    if (!isTtsSupported()) return
+    if (speakingKey === key) {
+      stopSpeaking()
+      setSpeakingKey(null)
+      return
+    }
+    if (speak(text, lang, { onEnd: () => setSpeakingKey(null) })) {
+      setSpeakingKey(key)
+    }
+  }
+
+  const micSupported = !!getSpeechRecognition()
+  const ttsSupported = isTtsSupported()
+
   const quickReplies = [
     { label: s.q1, text: s.q1text },
     { label: s.q2, text: s.q2text },
@@ -111,6 +210,8 @@ export default function ChatWidget() {
   function clearChat() {
     setSending(false)
     setInput('')
+    stopSpeaking()
+    setSpeakingKey(null)
     setMessages([{ role: 'assistant', content: s.greeting }])
     try {
       localStorage.removeItem(STORAGE_KEY)
@@ -130,9 +231,17 @@ export default function ChatWidget() {
             </div>
             <div className="flex items-center gap-1">
               <button
-                onClick={() => setOpen(false)}
+                onClick={clearChat}
+                aria-label={s.clear}
+                title={s.clear}
+                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
+              >
+                <Trash2 className="h-6 w-6" />
+              </button>
+              <button
+                onClick={closeChat}
                 aria-label={s.close}
-                className="flex h-12 w-12 items-center justify-center rounded-xl p-2 hover:bg-white/20"
+                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
               >
                 <X className="h-7 w-7" />
               </button>
@@ -152,6 +261,25 @@ export default function ChatWidget() {
                   {m.content}
                   {m.fallback && <p className="mt-1 text-[11px] opacity-70">{s.offline}</p>}
                 </div>
+                {m.role === 'assistant' && ttsSupported && (
+                  <button
+                    type="button"
+                    onClick={() => readAloud(m.content, i)}
+                    aria-label={speakingKey === i ? s.stopRead : s.read}
+                    title={speakingKey === i ? s.stopRead : s.read}
+                    className={`ml-1 flex h-8 w-8 shrink-0 items-center justify-center self-end rounded-full transition ${
+                      speakingKey === i
+                        ? 'bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400'
+                        : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300'
+                    }`}
+                  >
+                    {speakingKey === i ? (
+                      <VolumeX className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
               </div>
             ))}
             {sending && (
@@ -184,6 +312,22 @@ export default function ChatWidget() {
               }}
               className="flex items-center gap-2 pb-3"
             >
+              {micSupported && (
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-label={listening ? s.listening : s.voice}
+                  title={listening ? s.listening : s.voice}
+                  aria-pressed={listening}
+                  className={`shrink-0 rounded-xl p-2.5 transition ${
+                    listening
+                      ? 'bg-red-600 text-white animate-pulse'
+                      : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Mic className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -215,11 +359,11 @@ export default function ChatWidget() {
       )}
 
       <button
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? closeChat() : setOpen(true))}
         aria-label={open ? s.close : s.open}
-        className={`${open ? 'hidden sm:flex' : 'flex'} m-2 h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`}
+        className={`${open ? 'hidden sm:flex' : 'flex'} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`}
       >
-        {open ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <MessageCircle className="h-5 w-5 sm:h-7 sm:w-7" />}
+        {open ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />}
       </button>
     </div>
   )

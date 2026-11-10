@@ -54,6 +54,7 @@ export default {
     ta: "செய்தி அனுப்பப்பட்டது! எங்கள் குழு 24 மணி நேரத்திற்குள் பதிலளிக்கும்.",
   },
   "contact.info.phone.label": { en: "Phone", ta: "தொலைபேசி" },
+  "contact.mapTitle": { en: "Find Us", ta: "எங்களைக் கண்டறிக" },
   "contact.info.emergency.label": { en: "Emergency Helpline", ta: "அவசர உதவி எண்" },
   "contact.info.email.label": { en: "Email", ta: "மின்னஞ்சல்" },
   "contact.info.address.label": { en: "Address", ta: "முகவரி" },

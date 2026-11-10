@@ -1,12 +1,12 @@
-import { Bell, Droplet, House, MapPin, UserRound } from 'lucide-react'
+import { Bell, Droplet, House, Phone, UserRound } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 
 const TABS = [
   { key: 'home', to: '/', icon: House, label: 'tab.home' },
   { key: 'request', to: '/request', icon: Droplet, label: 'tab.request' },
-  { key: 'availability', to: '/availability', icon: MapPin, label: 'tab.availability' },
   { key: 'alerts', to: '/notifications', icon: Bell, label: 'tab.alerts' },
+  { key: 'contact', to: '/contact', icon: Phone, label: 'tab.contact' },
   { key: 'account', to: '/hospital/home', icon: UserRound, label: 'tab.account', match: '/hospital' },
 ]
 

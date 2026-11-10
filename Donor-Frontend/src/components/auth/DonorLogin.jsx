@@ -73,7 +73,9 @@ export default function DonorLogin() {
       if (data?.user) saveLocalDonor(data.user);
       login(trimmedEmail);
       const from = location.state?.from?.pathname ?? "/";
-      navigate(from, { replace: true });
+      // Push (not replace) so the Android hardware Back button can walk the
+      // user all the way back through the app, down to the login page.
+      navigate(from);
     } catch (err) {
       const message = String(err?.message || "");
       if (message.includes("Unable to reach server")) {
@@ -98,7 +100,9 @@ export default function DonorLogin() {
       saveLocalDonor(DEMO_DONOR);
       login(DEMO_DONOR.email);
       const from = location.state?.from?.pathname ?? "/";
-      navigate(from, { replace: true });
+      // Push (not replace) so the Android hardware Back button can walk the
+      // user all the way back through the app, down to the login page.
+      navigate(from);
     } catch (err) {
       setError(err?.message || t("login.error.invalid"));
     }
