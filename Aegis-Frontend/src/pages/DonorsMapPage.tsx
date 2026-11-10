@@ -15,6 +15,7 @@ import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/Input';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Spinner } from '../components/ui/Spinner';
+import { useBackDismiss } from '../lib/backDismiss';
 import {
   googleDirectionsUrl,
   orderTrip,
@@ -187,6 +188,8 @@ export default function DonorsMapPage() {
   const [tripMode, setTripMode] = useState(false);
   const [refreshNonce, setRefreshNonce] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // Android back key leaves fullscreen first, then the page.
+  const fullscreenRef = useBackDismiss(isFullscreen, () => setIsFullscreen(false));
   const [provider, setProvider] = useState<MapProvider>(() => storedMapProvider());
 
   const switchProvider = (p: MapProvider) => {
@@ -369,7 +372,11 @@ export default function DonorsMapPage() {
       </Card>
 
       {isFullscreen ? (
-        <div className="fixed inset-0 z-[200] flex flex-col bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
+        <div
+          ref={fullscreenRef}
+          data-back-dismiss=""
+          className="fixed inset-0 z-[200] flex flex-col bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4"
+        >
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 shadow-lg dark:bg-slate-900">
             <p className="truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
               {t('donorMap.title')} · {t('donorMap.scope', { district: scopeDisplay })} · {donors.length} dots

@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import RequireAuth from "./components/auth/RequireAuth";
 import LoginPage from "./pages/LoginPage";
+import WelcomePage from "./pages/WelcomePage";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import DonatePage from "./pages/DonatePage";
@@ -18,6 +19,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 function App() {
   return (
     <Routes>
+      <Route path="welcome" element={<WelcomePage />} />
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route element={<MainLayout />}>

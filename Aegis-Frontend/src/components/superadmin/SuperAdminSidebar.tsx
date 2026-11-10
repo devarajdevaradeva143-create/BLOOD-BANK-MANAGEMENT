@@ -23,6 +23,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { useAuth } from '../../context/AuthContext';
+import { useBackDismiss } from '../../lib/backDismiss';
 import type { TranslationKey } from '../../i18n/translations';
 
 interface NavItem {
@@ -95,6 +96,8 @@ export function SuperAdminSidebar({
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [tip, setTip] = useState<TipState | null>(null);
+  // Android back key closes the mobile drawer before leaving the page.
+  const drawerRef = useBackDismiss(mobileOpen, onClose);
 
   const handleLogout = () => {
     logout();
@@ -301,7 +304,7 @@ export function SuperAdminSidebar({
       </aside>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div ref={drawerRef} data-back-dismiss="" className="fixed inset-0 z-50 lg:hidden">
           <div
             className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm animate-fade-in"
             onClick={onClose}

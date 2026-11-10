@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { districts, getDistrictName } from '../data/districts'
 import { BLOOD_GROUPS } from '../data/constants'
-import { getSpeechRecognition, speechLang } from '../lib/voice'
+import { getSpeechRecognition, isNativeVoice, nativeListen, nativeStop, speechLang } from '../lib/voice'
 
 export const AVAIL_PREFILL_KEY = 'lifesaver_avail_search'
 
@@ -29,13 +29,15 @@ export default function GoogleSearchBar({ size = 'default', onNavigate, autoFocu
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [listening, setListening] = useState(false)
+  const [voiceError, setVoiceError] = useState(null)
   const inputRef = useRef(null)
   const wrapRef = useRef(null)
   const recognitionRef = useRef(null)
-  const micSupported = !!getSpeechRecognition()
+  const micSupported = isNativeVoice() || !!getSpeechRecognition()
 
   // Stop the mic if the component unmounts mid-listen.
   useEffect(() => () => {
+    nativeStop()
     try {
       recognitionRef.current?.stop()
     } catch {
@@ -43,7 +45,32 @@ export default function GoogleSearchBar({ size = 'default', onNavigate, autoFocu
     }
   }, [])
 
-  function toggleVoice() {
+  async function toggleVoice() {
+    // Native (Android) — Android SpeechRecognizer via plugin
+    if (isNativeVoice()) {
+      if (listening) {
+        await nativeStop()
+        setListening(false)
+        return
+      }
+      setListening(true)
+      setVoiceError(null)
+      try {
+        const heard = await nativeListen(lang)
+        if (heard) {
+          setQuery(heard)
+          setOpen(true)
+        } else {
+          setVoiceError(t('search.voiceError'))
+        }
+      } catch (e) {
+        setVoiceError(String(e?.message || t('search.voiceError')))
+      } finally {
+        setListening(false)
+      }
+      return
+    }
+
     const Ctor = getSpeechRecognition()
     if (!Ctor) return
     if (listening) {
@@ -244,6 +271,12 @@ export default function GoogleSearchBar({ size = 'default', onNavigate, autoFocu
           <Search className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </form>
+
+      {voiceError && (
+        <p className="absolute inset-x-0 top-full z-50 mt-2 rounded-xl border border-red-100 bg-red-50 px-3 py-2 text-center text-[11px] font-medium text-red-600 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300">
+          {voiceError}
+        </p>
+      )}
 
       {showDropdown && (
         <ul

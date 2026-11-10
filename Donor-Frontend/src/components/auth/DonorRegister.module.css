@@ -21,30 +21,32 @@
   width: 52%;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 35px 50px;
+  padding: 40px 48px;
   display: flex;
   justify-content: center;
   /* flex-start + card margin auto = short-na center, tall-na page-oda serthu scroll */
   align-items: flex-start;
-  background: #f8fafc;
+  background: #f6f8fc;
 }
 
 :global(.dark) .register-section {
-  background: #0f172a;
+  background: #0b1220;
 }
 
 .register-card {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 720px;
   /* viewport perusa irundha vertical center, form tall-na scroll — safe centering */
   margin-top: auto;
   margin-bottom: auto;
-  padding: 35px 45px;
-  border: 1px solid #e5e9f0;
-  border-radius: 20px;
+  padding: 34px 38px 30px;
+  border: 1px solid #e6eaf2;
+  border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 28px 70px -28px rgba(15, 23, 42, 0.28);
   overflow: hidden;
   animation: card-enter 0.45s ease both;
 }
@@ -63,7 +65,7 @@
 :global(.dark) .register-card {
   border-color: #1e293b;
   background: #111a2e;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.55);
 }
 
 @keyframes card-enter {
@@ -77,25 +79,44 @@
   }
 }
 
-/* Eyebrow badge pill above the title — matches login */
+/* ============ CARD HEADER ============ */
+
+.register-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.register-head-copy {
+  min-width: 0;
+}
+
+.register-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 22px -8px rgba(220, 38, 38, 0.55);
+}
+
+/* Eyebrow badge pill */
 .card-badge {
   display: inline-block;
-  margin: 0 0 14px;
-  padding: 5px 14px;
+  margin: 0 0 4px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-
-.register-card > .card-badge {
-  display: table;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 :global(.dark) .card-badge {
@@ -104,41 +125,24 @@
   color: #fca5a5;
 }
 
-/* Required asterisk — matches login */
-.required {
-  color: #dc2626;
-  margin-left: 3px;
-  font-weight: 700;
-}
-
-.register-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 15px;
-  box-shadow: 0 10px 24px rgba(217, 35, 35, 0.35);
-}
-
-.register-card > h2 {
-  text-align: center;
-  color: #0f172a;
-  font-size: 29px;
+.register-head h2 {
   margin: 0;
+  color: #0f172a;
+  font-size: clamp(22px, 3vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
 }
 
-:global(.dark) .register-card > h2 {
+:global(.dark) .register-head h2 {
   color: #f1f5f9;
 }
 
 .register-subtitle {
-  text-align: center;
+  margin: 8px 0 0;
   color: #64748b;
-  margin: 8px 0 28px;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
 :global(.dark) .register-subtitle {
@@ -150,24 +154,45 @@
 .form-section-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 22px 0 14px;
-  padding-top: 18px;
-  border-top: 1px solid #eef2f7;
-  color: #b91c1c;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  gap: 8px;
+  margin: 24px 0 14px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.form-section-title:first-of-type {
-  margin-top: 4px;
+.form-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eef2f7;
 }
 
 :global(.dark) .form-section-title {
-  border-top-color: #1e293b;
-  color: #fca5a5;
+  color: #cbd5e1;
+}
+
+:global(.dark) .form-section-title::after {
+  background: #1e293b;
+}
+
+.section-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global(.dark) .section-icon {
+  background: rgba(185, 28, 28, 0.2);
+  color: #f87171;
 }
 
 /* ============ FORM ============ */
@@ -175,17 +200,17 @@
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 .register-field {
-  margin-bottom: 17px;
+  margin-bottom: 15px;
 }
 
 .register-field label {
   display: block;
-  color: #34465d;
-  font-size: 14px;
+  color: #334155;
+  font-size: 13px;
   font-weight: 600;
   margin-bottom: 7px;
 }
@@ -194,18 +219,27 @@
   color: #cbd5e1;
 }
 
+.required {
+  color: #dc2626;
+  margin-left: 3px;
+  font-weight: 700;
+}
+
 .register-field input,
 .register-field select,
 .register-field textarea {
   width: 100%;
-  border: 1px solid #d8e0ea;
-  border-radius: 9px;
+  border: 1px solid #dfe5ee;
+  border-radius: 12px;
   padding: 13px 14px;
   outline: none;
-  font-size: 14px;
+  font-size: 14.5px;
   color: #0f172a;
-  background: #ffffff;
-  transition: 0.2s;
+  background: #f8fafc;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
   font-family: inherit;
 }
 
@@ -224,7 +258,7 @@
 
 .register-field input,
 .register-field select {
-  height: 48px;
+  height: 50px;
 }
 
 .register-field textarea {
@@ -232,23 +266,30 @@
   min-height: 75px;
 }
 
-.register-field input:focus,
-.register-field select:focus,
-.register-field textarea:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
-}
-
 .register-field input:hover:not(:disabled):not(:focus),
 .register-field select:hover:not(:disabled):not(:focus),
 .register-field textarea:hover:not(:disabled):not(:focus) {
-  border-color: #b9c4d4;
+  border-color: #c3cddd;
 }
 
 :global(.dark) .register-field input:hover:not(:disabled):not(:focus),
 :global(.dark) .register-field select:hover:not(:disabled):not(:focus),
 :global(.dark) .register-field textarea:hover:not(:disabled):not(:focus) {
   border-color: #475569;
+}
+
+.register-field input:focus,
+.register-field select:focus,
+.register-field textarea:focus {
+  border-color: #dc2626;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+:global(.dark) .register-field input:focus,
+:global(.dark) .register-field select:focus,
+:global(.dark) .register-field textarea:focus {
+  background: #0f172a;
 }
 
 .register-field input:disabled,
@@ -297,14 +338,14 @@
 .password-box {
   display: flex;
   align-items: center;
-  border: 1px solid #d8e0ea;
-  border-radius: 9px;
+  border: 1px solid #dfe5ee;
+  border-radius: 12px;
   overflow: hidden;
-  background: #ffffff;
+  background: #f8fafc;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 :global(.dark) .password-box {
@@ -313,7 +354,7 @@
 }
 
 .password-box:hover:not(:focus-within) {
-  border-color: #b9c4d4;
+  border-color: #c3cddd;
 }
 
 :global(.dark) .password-box:hover:not(:focus-within) {
@@ -322,13 +363,22 @@
 
 .password-box:focus-within {
   border-color: #dc2626;
+  background: #ffffff;
   box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
 }
 
+:global(.dark) .password-box:focus-within {
+  background: #0f172a;
+}
+
 .password-box input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
   border: none;
   box-shadow: none;
   border-radius: 0;
+  background: transparent;
 }
 
 .password-box input:focus {
@@ -336,27 +386,35 @@
 }
 
 .password-box button {
+  flex-shrink: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  padding: 0 13px;
+  padding: 0 12px;
   min-width: 44px;
   min-height: 44px;
   justify-content: center;
   color: #94a3b8;
   display: flex;
   align-items: center;
-  transition: color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .password-box button:hover {
   color: #dc2626;
+  background: #fef2f2;
+}
+
+:global(.dark) .password-box button:hover {
+  background: rgba(185, 28, 28, 0.18);
 }
 
 .password-box button:focus-visible {
   outline: 2px solid #dc2626;
-  outline-offset: 2px;
-  border-radius: 6px;
+  outline-offset: -2px;
+  border-radius: 8px;
 }
 
 .password-box button svg {
@@ -423,7 +481,7 @@
   color: #218838;
 }
 
-/* ============ MESSAGES (icon flex layout + left border accent — matches login) ============ */
+/* ============ MESSAGES ============ */
 
 .register-error,
 .register-success {
@@ -431,9 +489,9 @@
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 10px;
-  margin: 8px 0 15px;
-  font-size: 14px;
+  border-radius: 12px;
+  margin: 4px 0 15px;
+  font-size: 13.5px;
   font-weight: 500;
   animation: card-enter 0.3s ease both;
 }
@@ -474,27 +532,30 @@
 
 .register-button {
   width: 100%;
-  height: 53px;
+  height: 52px;
   border: none;
-  border-radius: 9px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #dc2626, #b91c1c);
   color: white;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.2s;
-  margin-top: 4px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 10px 24px rgba(217, 35, 35, 0.28);
+  box-shadow: 0 12px 26px -10px rgba(217, 35, 35, 0.55);
 }
 
 .register-button:hover:not(:disabled) {
   transform: translateY(-1px);
   filter: brightness(1.05);
-  box-shadow: 0 14px 30px rgba(217, 35, 35, 0.35);
+  box-shadow: 0 16px 32px -10px rgba(217, 35, 35, 0.65);
 }
 
 .register-button:active:not(:disabled) {
@@ -518,12 +579,15 @@
 .already-account {
   text-align: center;
   color: #64748b;
-  font-size: 14px;
-  margin-top: 20px;
+  font-size: 13.5px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #eef2f7;
 }
 
 :global(.dark) .already-account {
   color: #94a3b8;
+  border-top-color: #1e293b;
 }
 
 .already-account button {
@@ -533,7 +597,9 @@
   font-weight: 700;
   cursor: pointer;
   margin-left: 5px;
-  font-size: 14px;
+  font-size: 13.5px;
+  border-radius: 6px;
+  padding: 2px 4px;
 }
 
 .already-account button:hover {
@@ -543,12 +609,16 @@
 .already-account button:focus-visible {
   outline: 2px solid #dc2626;
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 /* ============ RESPONSIVE ============ */
 
 @media (max-width: 900px) {
+  /* Mobile app: register page மட்டும் — blood bank details panel வேண்டாம் */
+  .hide-info-mobile {
+    display: none;
+  }
+
   .register-page {
     height: 100vh;
     height: 100dvh;
@@ -564,7 +634,13 @@
     min-height: auto;
     flex-shrink: 0;
     overflow: visible;
-    padding: 24px 20px 32px;
+    padding: 24px 18px 32px;
+  }
+
+  .register-card {
+    max-width: 620px;
+    padding: 28px 24px 26px;
+    border-radius: 22px;
   }
 
   /* iOS auto-zoom prevent: focus pothu screen perusaagama irukkanum */
@@ -583,11 +659,28 @@
   }
 
   .register-card {
-    padding: 28px 20px;
+    padding: 26px 20px 24px;
   }
 
   .register-section {
-    padding: 20px 14px 28px;
+    padding: 18px 14px 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .register-card {
+    padding: 24px 17px 22px;
+    border-radius: 20px;
+  }
+
+  .register-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .register-head h2 {
+    font-size: 21px;
   }
 }
 

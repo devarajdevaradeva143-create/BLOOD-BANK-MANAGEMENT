@@ -1,9 +1,11 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { isLoggedIn } from '../lib/auth'
+import { isWelcomeSeen } from '../lib/firstRun'
 
 export default function RequireAuth() {
   if (!isLoggedIn()) {
-    return <Navigate to="/hospital/login" replace />
+    // Fresh install → welcome/onboarding screen first; otherwise straight to login.
+    return <Navigate to={isWelcomeSeen() ? '/hospital/login' : '/welcome'} replace />
   }
 
   return <Outlet />

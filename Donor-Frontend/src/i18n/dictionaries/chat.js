@@ -10,6 +10,10 @@ export default {
     ta: "வணக்கம்! தகுதி, தான செயல்முறை, பதிவு மற்றும் கேள்விகளில் உதவுவேன்.",
   },
   "chat.voice": { en: "Voice input", ta: "குரல் பதிவு" },
+  "chat.voiceError": {
+    en: "Couldn't hear you — check the mic permission and try again.",
+    ta: "கேட்கவில்லை — mic permission சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.",
+  },
   "chat.listening": { en: "Listening…", ta: "கேட்கிறது…" },
   "chat.read": { en: "Read aloud", ta: "சத்தமாகப் படியுங்கள்" },
   "chat.stopRead": { en: "Stop reading", ta: "வாசிப்பதை நிறுத்து" },

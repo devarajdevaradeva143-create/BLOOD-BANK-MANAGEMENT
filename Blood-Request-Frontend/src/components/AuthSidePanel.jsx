@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 
-export default function AuthSidePanel() {
+export default function AuthSidePanel({ showOnMobile = true }) {
   const { t } = useLanguage()
 
   const features = [
@@ -25,7 +25,13 @@ export default function AuthSidePanel() {
   ]
 
   return (
-    <div className="hidden lg:flex lg:w-1/2 relative flex-col overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white">
+    <div
+      className={
+        showOnMobile
+          ? 'relative flex w-full flex-col overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white lg:w-1/2'
+          : 'relative hidden flex-col overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white lg:flex lg:w-1/2'
+      }
+    >
       {/* Decorative glows + dot pattern */}
       <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
       <div className="absolute top-1/3 -left-24 h-72 w-72 rounded-full bg-red-400/20 blur-3xl" />
@@ -37,7 +43,7 @@ export default function AuthSidePanel() {
         }}
       />
 
-      <div className="relative z-10 flex h-full flex-col justify-between px-12 py-10 xl:px-16">
+      <div className="relative z-10 flex h-full flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 xl:px-16">
         {/* Brand row */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -57,32 +63,33 @@ export default function AuthSidePanel() {
         </div>
 
         {/* Hero copy */}
-        <div className="mt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-200">
+        <div className="mt-5 lg:mt-10">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-red-200 sm:text-xs">
             {t('side.network')}
           </p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight xl:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold leading-tight sm:mt-3 sm:text-3xl xl:text-4xl">
             {t('side.heroLine1')}
             <br />
             {t('side.heroLine2')}
           </h2>
-          <p className="mt-3 max-w-md text-sm leading-6 text-red-100">
+          <p className="mt-2 max-w-md text-xs leading-5 text-red-100 sm:mt-3 sm:text-sm sm:leading-6">
             {t('side.heroDesc')}
           </p>
 
           {/* Feature cards */}
-          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-3">
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="flex items-start gap-3 rounded-xl bg-white/10 p-3.5 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15"
+                className="flex items-start gap-2 rounded-xl bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15 sm:gap-3 sm:p-3.5"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-red-700">
-                  <feature.icon size={18} />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-red-700 sm:h-9 sm:w-9">
+                  <feature.icon size={16} className="sm:hidden" />
+                  <feature.icon size={18} className="hidden sm:block" />
                 </span>
                 <span>
-                  <span className="block text-[13px] font-bold">{feature.title}</span>
-                  <span className="mt-0.5 block text-xs leading-4 text-red-100">
+                  <span className="block text-[10px] font-bold leading-tight sm:text-[13px]">{feature.title}</span>
+                  <span className="mt-0.5 hidden text-xs leading-4 text-red-100 min-[430px]:block">
                     {feature.text}
                   </span>
                 </span>
@@ -91,11 +98,11 @@ export default function AuthSidePanel() {
           </div>
 
           {/* Stats strip */}
-          <div className="mt-6 grid grid-cols-3 divide-x divide-white/20 rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
+          <div className="mt-4 grid grid-cols-3 divide-x divide-white/20 rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur sm:mt-6">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-4 py-3.5 text-center">
-                <p className="text-xl font-bold">{stat.value}</p>
-                <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-red-200">
+              <div key={stat.label} className="px-2 py-2.5 text-center sm:px-4 sm:py-3.5">
+                <p className="text-base font-bold sm:text-xl">{stat.value}</p>
+                <p className="mt-0.5 text-[9px] font-medium uppercase tracking-wider text-red-200 sm:text-[11px]">
                   {stat.label}
                 </p>
               </div>
@@ -104,16 +111,17 @@ export default function AuthSidePanel() {
         </div>
 
         {/* Emergency helpline footer */}
-        <div className="mt-10 flex items-center justify-between gap-4 rounded-2xl bg-black/25 px-5 py-4 ring-1 ring-white/20">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-red-700">
-              <PhoneCall size={19} />
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-black/25 px-4 py-3 ring-1 ring-white/20 sm:gap-4 sm:px-5 sm:py-4 lg:mt-10">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-red-700 sm:h-11 sm:w-11">
+              <PhoneCall size={17} className="sm:hidden" />
+              <PhoneCall size={19} className="hidden sm:block" />
             </span>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-red-200">
+              <p className="text-[9px] font-medium uppercase tracking-wider text-red-200 sm:text-[11px]">
                 {t('side.helpline')}
               </p>
-              <p className="text-2xl font-bold leading-none tracking-wide">108</p>
+              <p className="text-xl font-bold leading-none tracking-wide sm:text-2xl">108</p>
             </div>
           </div>
           <p className="flex items-center gap-1.5 text-xs font-medium text-red-100">

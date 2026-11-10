@@ -7,6 +7,7 @@ import ThemedToaster from './components/ThemedToaster'
 import { LanguageProvider } from './context/LanguageProvider'
 import { ThemeProvider } from './context/ThemeProvider'
 import AvailabilityPage from './pages/AvailabilityPage'
+import WelcomePage from './pages/WelcomePage'
 import ContactPage from './pages/ContactPage'
 import EmergencyPage from './pages/EmergencyPage'
 import FaqPage from './pages/FaqPage'
@@ -57,6 +58,7 @@ export default function App() {
           <AndroidBackButton />
           <ThemedToaster />
           <Routes>
+            <Route path="/welcome" element={<WelcomePage />} />
             <Route path="/hospital/login" element={<GuestOnly><HospitalLoginRoute /></GuestOnly>} />
             <Route path="/hospital/register" element={<GuestOnly><HospitalRegisterRoute /></GuestOnly>} />
 

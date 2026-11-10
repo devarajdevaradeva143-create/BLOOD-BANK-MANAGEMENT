@@ -4,7 +4,7 @@ import { MessageCircle, X, Send, Loader2, Trash2, Mic, Volume2, VolumeX } from "
 import { useLanguage } from "../../i18n/LanguageContext";
 import { sendChatMessage } from "../../lib/chat";
 import { setBackInterceptor, clearBackInterceptor } from "../../lib/backInterceptor";
-import { getSpeechRecognition, isTtsSupported, speak, speechLang, stopSpeaking } from "../../lib/voice";
+import { getSpeechRecognition, isNativeVoice, isTtsSupported, nativeListen, nativeStop, speak, speechLang, stopSpeaking } from "../../lib/voice";
 import chatDict from "../../i18n/dictionaries/chat";
 
 const STORAGE_KEY = "donor-chat-history-v1";
@@ -33,6 +33,7 @@ export default function ChatWidget() {
   ]);
   const [listening, setListening] = useState(false);
   const [speakingKey, setSpeakingKey] = useState(null);
+  const [voiceError, setVoiceError] = useState(null);
   const recognitionRef = useRef(null);
   const bottomRef = useRef(null);
   const location = useLocation();
@@ -41,6 +42,7 @@ export default function ChatWidget() {
   useEffect(
     () => () => {
       stopSpeaking();
+      nativeStop();
       try {
         recognitionRef.current?.stop();
       } catch {
@@ -52,7 +54,9 @@ export default function ChatWidget() {
 
   const closeChat = () => {
     stopSpeaking();
+    nativeStop();
     setSpeakingKey(null);
+    setVoiceError(null);
     try {
       recognitionRef.current?.stop();
     } catch {
@@ -126,7 +130,31 @@ export default function ChatWidget() {
     }
   }
 
-  function toggleMic() {
+  async function toggleMic() {
+    // Native (Android/iOS) — Android SpeechRecognizer via plugin
+    if (isNativeVoice()) {
+      if (listening) {
+        await nativeStop();
+        setListening(false);
+        return;
+      }
+      setListening(true);
+      setVoiceError(null);
+      try {
+        const heard = await nativeListen(lang);
+        if (heard) {
+          setInput((prev) => (prev ? `${prev} ${heard}` : heard));
+        } else {
+          setVoiceError(t("chat.voiceError"));
+        }
+      } catch (e) {
+        setVoiceError(String(e?.message || t("chat.voiceError")));
+      } finally {
+        setListening(false);
+      }
+      return;
+    }
+
     const Ctor = getSpeechRecognition();
     if (!Ctor) return;
     if (listening) {
@@ -171,7 +199,7 @@ export default function ChatWidget() {
     }
   }
 
-  const micSupported = !!getSpeechRecognition();
+  const micSupported = isNativeVoice() || !!getSpeechRecognition();
   const ttsSupported = isTtsSupported();
 
   const quickReplies = [
@@ -306,6 +334,11 @@ export default function ChatWidget() {
                 <Send className="h-4 w-4" />
               </button>
             </form>
+            {voiceError && (
+              <p className="pb-1 text-center text-[11px] font-medium text-red-500">
+                {voiceError}
+              </p>
+            )}
             <p className="pb-2 text-center text-[11px] text-slate-400">
               <Link to="/faq" className="underline hover:text-red-600">FAQ</Link>
               {" · "}

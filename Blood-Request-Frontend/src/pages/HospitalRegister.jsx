@@ -1,17 +1,11 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import {
-  ArrowRight,
-  Building2,
   CircleAlert,
   Eye,
   EyeOff,
   HeartPulse,
-  LoaderCircle,
-  Lock,
-  Mail,
-  MapPin,
-  Phone,
+  Loader2,
   Sparkles,
 } from 'lucide-react'
 import AuthSidePanel from '../components/AuthSidePanel'
@@ -21,6 +15,7 @@ import {
   generateStrongPassword,
   getPasswordStrength as getStrengthLabel,
 } from '../utils/passwordStrength'
+import s from '../components/auth/AuthRegister.module.css'
 
 const HospitalRegister = ({ onSuccess, onLogin }) => {
   const { t } = useLanguage()
@@ -73,23 +68,18 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
     passwordStrength === 0
       ? null
       : passwordStrength <= 2
-        ? { label: t('reg.strengthWeak'), text: 'text-red-600', bar: 'bg-red-500' }
+        ? { cssClass: 'weak', label: t('reg.strengthWeak') }
         : passwordStrength === 3
-          ? { label: t('reg.strengthFair'), text: 'text-amber-600', bar: 'bg-amber-400' }
+          ? { cssClass: 'medium', label: t('reg.strengthFair') }
           : passwordStrength === 4
-            ? { label: t('reg.strengthGood'), text: 'text-lime-600', bar: 'bg-lime-500' }
-            : { label: t('reg.strengthStrong'), text: 'text-emerald-600', bar: 'bg-emerald-500' }
+            ? { cssClass: 'medium', label: t('reg.strengthGood') }
+            : { cssClass: 'strong', label: t('reg.strengthStrong') }
 
   const handleGeneratePassword = () => {
     const generated = generateStrongPassword()
     setForm((f) => ({ ...f, password: generated, confirmPassword: generated }))
     setError('')
   }
-
-  const inputCls =
-    'h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100'
-  const labelCls = 'mb-1 block text-xs font-semibold text-[#17324d]'
-  const iconCls = 'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400'
 
   const handleRegister = async (e) => {
     e.preventDefault()
@@ -167,87 +157,70 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
     }
   }
 
+  const requiredMark = (
+    <span className={s.required} aria-hidden="true">
+      *
+    </span>
+  )
+
   return (
-    <div className="min-h-screen bg-white flex overflow-hidden">
-      {/* ================= LEFT SECTION (same blood bank details as login) ================= */}
-      <AuthSidePanel />
+    <div className={s['register-page']}>
+      {/* ================= LEFT SECTION (welcome screen fresh-install ku; register page-la mobile app ku vennam) ================= */}
+      <AuthSidePanel showOnMobile={false} />
 
       {/* ================= RIGHT SECTION ================= */}
-      <div className="w-full lg:w-1/2 min-h-screen flex items-center justify-center px-5 sm:px-8 py-8 overflow-y-auto">
-      <div className="w-full max-w-[600px]">
-        {/* Brand (side panel is hidden below lg) */}
-        <div className="mb-5 flex items-center justify-center gap-3 lg:hidden">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-600 shadow-md shadow-red-200">
-            <HeartPulse size={24} className="text-white" />
+      <div className={s['register-section']}>
+        <div className="w-full max-w-[600px]">
+          {/* Brand (mobile only) */}
+          <div className="mb-5 flex items-center justify-center gap-3 lg:hidden">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-600 shadow-md shadow-red-200">
+              <HeartPulse size={24} className="text-white" />
+            </div>
+            <div className="text-left">
+              <p className="text-base font-bold leading-tight text-[#102a43]">{t('app.shortName')}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-600">
+                {t('app.brandSub')}
+              </p>
+            </div>
           </div>
-          <div className="text-left">
-            <p className="text-base font-bold leading-tight text-[#102a43]">{t('app.shortName')}</p>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-600">
-              {t('app.brandSub')}
-            </p>
-          </div>
-        </div>
-          <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-15px_rgba(220,38,38,0.25)]">
-            <div className="h-1.5 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
 
-            <div className="px-5 py-5 sm:px-6">
-            {/* Icon */}
-            <div className="flex justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-700 shadow-lg shadow-red-200">
-                <HeartPulse size={27} className="text-white" />
+          <div className={s['register-card']}>
+            <div className={s['register-head']}>
+              <div className={s['register-icon']}>
+                <HeartPulse size={28} />
+              </div>
+              <div className={s['register-head-copy']}>
+                <p className={s['card-badge']}>{t('reg.badge')}</p>
+                <h2>{t('reg.title')}</h2>
               </div>
             </div>
-
-            {/* Heading */}
-            <div className="mt-2 text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
-                {t('reg.badge')}
-              </p>
-              <h2 className="mt-1 text-2xl font-bold text-[#102a43]">
-                {t('reg.title')}
-              </h2>
-              <p className="mt-1 text-xs text-[#627b95]">
-                {t('reg.subtitle')}
-              </p>
-            </div>
+            <p className={s['register-subtitle']}>{t('reg.subtitle')}</p>
 
             {/* Form */}
-            <form onSubmit={handleRegister} className="mt-4 space-y-3" noValidate>
+            <form onSubmit={handleRegister}>
               {/* Hospital Information */}
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600">
-                  <Building2 size={13} />
-                </span>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  {t('reg.hospitalInfo')}
-                </h3>
-                <div className="h-px flex-1 bg-slate-200" />
-              </div>
+              <h3 className={s['form-section-title']}>{t('reg.hospitalInfo')}</h3>
 
               {/* Row 1 */}
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div className={s['form-row']}>
                 {/* Hospital Name */}
-                <div>
-                  <label htmlFor="reg-hospital-name" className={labelCls}>
-                    {t('reg.hospitalName')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-hospital-name">
+                    {t('reg.hospitalName')} {requiredMark}
                   </label>
-                  <div className="relative">
-                    <Building2 size={16} className={iconCls} />
-                    <input
-                      id="reg-hospital-name"
-                      name="hospitalName"
-                      value={form.hospitalName}
-                      onChange={handleChange}
-                      placeholder={t('reg.phHospitalName')}
-                      className={inputCls}
-                    />
-                  </div>
+                  <input
+                    id="reg-hospital-name"
+                    name="hospitalName"
+                    value={form.hospitalName}
+                    onChange={handleChange}
+                    placeholder={t('reg.phHospitalName')}
+                  />
                 </div>
 
                 {/* Registration Number */}
-                <div>
-                  <label htmlFor="reg-number" className={labelCls}>
-                    {t('reg.registrationNo')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-number">
+                    {t('reg.registrationNo')} {requiredMark}
                   </label>
                   <input
                     id="reg-number"
@@ -255,93 +228,72 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                     value={form.registrationNumber}
                     onChange={handleChange}
                     placeholder={t('reg.phRegNo')}
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
                   />
                 </div>
               </div>
 
               {/* Row 2 */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className={s['form-row']}>
                 {/* Email */}
-                <div>
-                  <label htmlFor="reg-email" className={labelCls}>
-                    {t('reg.email')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-email">
+                    {t('reg.email')} {requiredMark}
                   </label>
-                  <div className="relative">
-                    <Mail size={16} className={iconCls} />
-                    <input
-                      id="reg-email"
-                      type="email"
-                      autoComplete="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="hospital@example.com"
-                      className={inputCls}
-                    />
-                  </div>
+                  <input
+                    id="reg-email"
+                    type="email"
+                    autoComplete="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="hospital@example.com"
+                  />
                 </div>
 
                 {/* Phone */}
-                <div>
-                  <label htmlFor="reg-phone" className={labelCls}>
-                    {t('reg.phone')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-phone">
+                    {t('reg.phone')} {requiredMark}
                   </label>
-                  <div className="relative">
-                    <Phone size={16} className={iconCls} />
-                    <input
-                      id="reg-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      name="phone"
-                      maxLength={10}
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder={t('reg.phPhone')}
-                      className={inputCls}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Address */}
-              <div>
-                <label htmlFor="reg-address" className={labelCls}>
-                  {t('reg.address')}
-                </label>
-                <div className="relative">
-                  <MapPin size={16} className={iconCls} />
                   <input
-                    id="reg-address"
-                    name="address"
-                    value={form.address}
+                    id="reg-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    name="phone"
+                    maxLength={10}
+                    inputMode="numeric"
+                    value={form.phone}
                     onChange={handleChange}
-                    placeholder={t('reg.phAddress')}
-                    className={inputCls}
+                    placeholder={t('reg.phPhone')}
                   />
                 </div>
               </div>
 
-              {/* Account Security */}
-              <div className="flex items-center gap-2 pt-1">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600">
-                  <Lock size={13} />
-                </span>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  {t('reg.accountSecurity')}
-                </h3>
-                <div className="h-px flex-1 bg-slate-200" />
+              {/* Address */}
+              <div className={s['register-field']}>
+                <label htmlFor="reg-address">
+                  {t('reg.address')} {requiredMark}
+                </label>
+                <input
+                  id="reg-address"
+                  name="address"
+                  value={form.address}
+                  onChange={handleChange}
+                  placeholder={t('reg.phAddress')}
+                />
               </div>
 
+              {/* Account Security */}
+              <h3 className={s['form-section-title']}>{t('reg.accountSecurity')}</h3>
+
               {/* Password Row */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className={s['form-row']}>
                 {/* Password */}
-                <div>
-                  <label htmlFor="reg-password" className={labelCls}>
-                    {t('reg.password')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-password">
+                    {t('reg.password')} {requiredMark}
                   </label>
-                  <div className="relative">
-                    <Lock size={16} className={iconCls} />
+                  <div className={s['password-box']}>
                     <input
                       id="reg-password"
                       type={showPassword ? 'text' : 'password'}
@@ -350,60 +302,54 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                       value={form.password}
                       onChange={handleChange}
                       placeholder={t('reg.phPassword')}
-                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-16 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
                     />
-                    <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={handleGeneratePassword}
-                        aria-label={t('reg.generatePassword')}
-                        title={t('reg.generatePasswordTitle')}
-                        className="rounded-md p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Sparkles size={15} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        aria-label={showPassword ? t('reg.hidePassword') : t('reg.showPassword')}
-                        className="rounded-md p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-                      >
-                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleGeneratePassword}
+                      aria-label={t('reg.generatePassword')}
+                      title={t('reg.generatePasswordTitle')}
+                    >
+                      <Sparkles size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? t('reg.hidePassword') : t('reg.showPassword')}
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
                   </div>
 
                   {/* Strength */}
                   {form.password ? (
-                    <div className="mt-1">
-                      <div className="flex items-center gap-1">
+                    <div className={`${s['password-strength']} ${s[strengthMeta.cssClass]}`}>
+                      <div className={s['strength-meter']}>
                         {[1, 2, 3, 4, 5].map((level) => (
-                          <div
+                          <span
                             key={level}
-                            className={`h-1.5 flex-1 rounded-full transition ${
-                              passwordStrength >= level ? strengthMeta.bar : 'bg-slate-200'
+                            className={`${s['strength-seg']} ${
+                              passwordStrength >= level ? s['seg-on'] : ''
                             }`}
                           />
                         ))}
                       </div>
-                      <p className={`mt-1 text-[11px] font-semibold ${strengthMeta.text}`}>
+                      <p>
                         {t('reg.strengthHint').replace('{label}', strengthMeta.label)}
                       </p>
                     </div>
                   ) : (
-                    <p className="mt-1.5 text-[11px] text-slate-400">
+                    <p className="mt-2 text-[12px] text-slate-400">
                       {t('reg.strengthEmpty')}
                     </p>
                   )}
                 </div>
 
                 {/* Confirm */}
-                <div>
-                  <label htmlFor="reg-confirm" className={labelCls}>
-                    {t('reg.confirmPassword')}
+                <div className={s['register-field']}>
+                  <label htmlFor="reg-confirm">
+                    {t('reg.confirmPassword')} {requiredMark}
                   </label>
-                  <div className="relative">
-                    <Lock size={16} className={iconCls} />
+                  <div className={s['password-box']}>
                     <input
                       id="reg-confirm"
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -412,7 +358,6 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                       value={form.confirmPassword}
                       onChange={handleChange}
                       placeholder={t('reg.phConfirmPassword')}
-                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
                     />
                     <button
                       type="button"
@@ -420,18 +365,13 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                       aria-label={
                         showConfirmPassword ? t('reg.hidePassword') : t('reg.showPassword')
                       }
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
                     >
-                      {showConfirmPassword ? (
-                        <EyeOff size={15} />
-                      ) : (
-                        <Eye size={15} />
-                      )}
+                      {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                   </div>
                   {form.confirmPassword && (
                     <p
-                      className={`mt-1.5 text-[11px] font-semibold ${
+                      className={`mt-2 text-[12px] font-semibold ${
                         form.password === form.confirmPassword
                           ? 'text-emerald-600'
                           : 'text-red-600'
@@ -447,43 +387,34 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
 
               {/* Error */}
               {error && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
-                  <CircleAlert size={15} className="mt-0.5 shrink-0" />
+                <div className={s['register-error']} role="alert">
+                  <CircleAlert size={17} aria-hidden="true" />
                   <span>{error}</span>
                 </div>
               )}
 
               {/* Register Button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:shadow-xl hover:shadow-red-600/30 hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
-              >
+              <button type="submit" className={s['register-button']} disabled={loading}>
                 {loading ? (
                   <>
-                    <LoaderCircle size={17} className="animate-spin" />
+                    <Loader2 size={18} className="animate-spin" />
                     {t('reg.creating')}
                   </>
                 ) : (
                   <>
-                    {t('reg.createAccount')}
-                    <ArrowRight size={16} />
+                    {t('reg.createAccount')} →
                   </>
                 )}
               </button>
             </form>
 
             {/* Login */}
-            <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-center text-[13px] text-slate-600">
+            <p className={s['already-account']}>
               {t('reg.haveAccount')}{' '}
-              <button
-                onClick={onLogin}
-                className="font-bold text-red-600 transition hover:text-red-700 hover:underline"
-              >
+              <button type="button" onClick={onLogin}>
                 {t('reg.signIn')}
               </button>
-            </div>
-            </div>
+            </p>
           </div>
         </div>
       </div>

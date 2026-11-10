@@ -807,6 +807,11 @@
 /* ============ RESPONSIVE ============ */
 
 @media (max-width: 900px) {
+  /* Mobile app: welcome screen shows blood bank details once — login page மட்டும் */
+  .hide-info-mobile {
+    display: none;
+  }
+
   .login-page {
     flex-direction: column;
     height: 100vh;

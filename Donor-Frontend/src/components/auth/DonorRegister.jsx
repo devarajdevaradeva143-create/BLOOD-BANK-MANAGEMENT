@@ -10,6 +10,7 @@ import {
   Loader2,
   ShieldCheck,
   Sparkles,
+  UserRound,
   Users,
 } from "lucide-react";
 import s from "./DonorRegister.module.css";
@@ -293,8 +294,8 @@ function DonorRegisterForm() {
 
   return (
     <div className={`${ls["login-page"]} ${s["register-page"]}`}>
-      {/* LEFT SECTION — same blood bank details as login page */}
-      <div className={ls["login-info"]}>
+      {/* LEFT SECTION — blood bank details (desktop only; mobile app register page மட்டும்) */}
+      <div className={`${ls["login-info"]} ${s["hide-info-mobile"]}`}>
         <span className={ls["hero-blob-1"]} aria-hidden="true" />
         <span className={ls["hero-blob-2"]} aria-hidden="true" />
         <span className={ls["hero-blob-3"]} aria-hidden="true" />
@@ -340,16 +341,22 @@ function DonorRegisterForm() {
       {/* RIGHT SECTION — register form */}
       <div className={s["register-section"]}>
         <div className={s["register-card"]}>
-          <div className={s["register-icon"]}>
-            <Droplet size={28} />
+          <div className={s["register-head"]}>
+            <div className={s["register-icon"]}>
+              <Droplet size={26} />
+            </div>
+            <div className={s["register-head-copy"]}>
+              <p className={s["card-badge"]}>{t("signup.badge")}</p>
+              <h2>{t("signup.title")}</h2>
+            </div>
           </div>
-
-          <p className={s["card-badge"]}>{t("signup.badge")}</p>
-          <h2>{t("signup.title")}</h2>
           <p className={s["register-subtitle"]}>{t("signup.subtitle")}</p>
 
           <form onSubmit={handleSubmit}>
             <h3 className={s["form-section-title"]}>
+              <span className={s["section-icon"]} aria-hidden="true">
+                <UserRound size={14} />
+              </span>
               {t("signup.section.personal")}
             </h3>
             <div className={s["form-row"]}>
@@ -464,6 +471,9 @@ function DonorRegisterForm() {
             </div>
 
             <h3 className={s["form-section-title"]}>
+              <span className={s["section-icon"]} aria-hidden="true">
+                <ShieldCheck size={14} />
+              </span>
               {t("signup.section.account")}
             </h3>
             <div className={s["form-row"]}>

@@ -151,6 +151,7 @@ export const translations = {
     'search.noResults': 'No results — try “A+”, “Chennai” or “Request”.',
     'search.clear': 'Clear search',
     'search.voice': 'Voice search',
+    'search.voiceError': "Couldn't hear you — check the mic permission and try again.",
     'search.go': 'Search',
 
     'tab.home': 'Home',
@@ -748,6 +749,7 @@ export const translations = {
     'search.noResults': 'எதுவும் கிடைக்கவில்லை — “A+”, “சென்னை” அல்லது “கோரிக்கை” முயற்சிக்கவும்.',
     'search.clear': 'தேடலை நீக்கு',
     'search.voice': 'குரல் தேடல்',
+    'search.voiceError': 'கேட்கவில்லை — mic permission சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.',
     'search.go': 'தேடு',
 
     'tab.home': 'முகப்பு',

@@ -4,7 +4,7 @@ import { MessageCircle, X, Send, Loader2, Trash2, Mic, Volume2, VolumeX } from '
 import { useLanguage } from '../../context/useLanguage'
 import { sendChatMessage } from '../../lib/chat'
 import { setBackInterceptor, clearBackInterceptor } from '../../lib/backInterceptor'
-import { getSpeechRecognition, isTtsSupported, speak, speechLang, stopSpeaking } from '../../lib/voice'
+import { getSpeechRecognition, isNativeVoice, isTtsSupported, nativeListen, nativeStop, speak, speechLang, stopSpeaking } from '../../lib/voice'
 
 const STORAGE_KEY = 'request-chat-history-v1'
 
@@ -36,6 +36,7 @@ const STRINGS = {
     q3text: 'What to do in a blood emergency?',
     offline: 'Offline answer (AI key not set). See FAQ page.',
     voice: 'Voice input',
+    voiceError: "Couldn't hear you — check the mic permission and try again.",
     listening: 'Listening…',
     read: 'Read aloud',
     stopRead: 'Stop reading',
@@ -56,6 +57,7 @@ const STRINGS = {
     q3text: 'இரத்த அவசரநிலையில் என்ன செய்ய வேண்டும்?',
     offline: 'ஆஃப்லைன் பதில் (AI விசை இல்லை). FAQ பக்கத்தைப் பார்க்கவும்.',
     voice: 'குரல் பதிவு',
+    voiceError: 'கேட்கவில்லை — mic permission சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.',
     listening: 'கேட்கிறது…',
     read: 'சத்தமாகப் படியுங்கள்',
     stopRead: 'வாசிப்பதை நிறுத்து',
@@ -78,11 +80,13 @@ export default function ChatWidget() {
   const location = useLocation()
   const [listening, setListening] = useState(false)
   const [speakingKey, setSpeakingKey] = useState(null)
+  const [voiceError, setVoiceError] = useState(null)
   const recognitionRef = useRef(null)
 
   // Stop speech + mic when the widget unmounts.
   useEffect(() => () => {
     stopSpeaking()
+    nativeStop()
     try {
       recognitionRef.current?.stop()
     } catch {
@@ -92,7 +96,9 @@ export default function ChatWidget() {
 
   const closeChat = () => {
     stopSpeaking()
+    nativeStop()
     setSpeakingKey(null)
+    setVoiceError(null)
     try {
       recognitionRef.current?.stop()
     } catch {
@@ -153,7 +159,31 @@ export default function ChatWidget() {
     }
   }
 
-  function toggleMic() {
+  async function toggleMic() {
+    // Native (Android) — Android SpeechRecognizer via plugin
+    if (isNativeVoice()) {
+      if (listening) {
+        await nativeStop()
+        setListening(false)
+        return
+      }
+      setListening(true)
+      setVoiceError(null)
+      try {
+        const heard = await nativeListen(lang)
+        if (heard) {
+          setInput((prev) => (prev ? `${prev} ${heard}` : heard))
+        } else {
+          setVoiceError(s.voiceError)
+        }
+      } catch (e) {
+        setVoiceError(String(e?.message || s.voiceError))
+      } finally {
+        setListening(false)
+      }
+      return
+    }
+
     const Ctor = getSpeechRecognition()
     if (!Ctor) return
     if (listening) {
@@ -198,7 +228,7 @@ export default function ChatWidget() {
     }
   }
 
-  const micSupported = !!getSpeechRecognition()
+  const micSupported = isNativeVoice() || !!getSpeechRecognition()
   const ttsSupported = isTtsSupported()
 
   const quickReplies = [
@@ -339,6 +369,11 @@ export default function ChatWidget() {
                 <Send className="h-4 w-4" />
               </button>
             </form>
+            {voiceError && (
+              <p className="pb-1 text-center text-[11px] font-medium text-red-500">
+                {voiceError}
+              </p>
+            )}
             <p className="pb-2 text-center text-[11px] text-slate-400">
               <Link to="/faq" className="underline hover:text-red-600">FAQ</Link>
               {' · '}

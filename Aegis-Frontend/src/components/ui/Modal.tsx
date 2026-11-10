@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
+import { useBackDismiss } from '../../lib/backDismiss';
 
 interface ModalProps {
   open: boolean;
@@ -21,6 +22,8 @@ const sizes = {
 
 export function Modal({ open, onClose, title, subtitle, children, footer, size = 'lg' }: ModalProps) {
   const { t } = useI18n();
+  // Android back key closes the modal instead of navigating away.
+  const containerRef = useBackDismiss(open, onClose);
 
   useEffect(() => {
     if (!open) return;
@@ -38,7 +41,11 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div
+      ref={containerRef}
+      data-back-dismiss=""
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+    >
       <div
         className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm animate-fade-in"
         onClick={onClose}

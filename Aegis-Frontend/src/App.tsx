@@ -4,6 +4,7 @@ import { I18nProvider } from './i18n/I18nContext';
 import { AuthProvider } from './context/AuthContext';
 import { UnitProvider } from './context/UnitContext';
 import { AppToaster } from './components/AppToaster';
+import { BackButtonHandler } from './components/BackButtonHandler';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { SuperAdminRoute } from './components/layout/SuperAdminRoute';
 import { SuperAdminLayout } from './components/superadmin/SuperAdminLayout';
@@ -47,6 +48,7 @@ export default function App() {
         <AuthProvider>
           <UnitProvider>
             <HashRouter>
+              <BackButtonHandler />
               <AppToaster />
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
