@@ -718,8 +718,8 @@ export const ta: Record<TranslationKey, string> = {
   'login.demoUse': 'பயன்படுத்து',
   // TEMP-DEMO-LOGIN: demo quick-access keys (remove with LoginPage demo box).
   'login.demoTitle': 'விரைவு டெமோ அணுகல்',
-  'login.demoDistrict': 'டெமோ: மாவட்ட நிர்வாகி',
-  'login.demoSuper': 'டெமோ: உயர் நிர்வாகி',
+  'login.demoDistrict': 'மாவட்ட நிர்வாகி',
+  'login.demoSuper': 'உயர் நிர்வாகி',
   'login.demoHint': 'ஒரு கிளிக் உள்நுழைவு',
   'login.demoOffline': 'Backend இல்லாமல் வேலை செய்யும் — மாதிரி திரைகள் மட்டும்.',
   'login.superAdminLink': 'சூப்பர் அட்மின்? இங்கே உள்நுழையவும் →',
