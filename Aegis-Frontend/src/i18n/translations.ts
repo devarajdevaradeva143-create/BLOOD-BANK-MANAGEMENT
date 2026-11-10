@@ -49,8 +49,8 @@ export const en = {
   'login.demoUse': 'Use',
   // TEMP-DEMO-LOGIN: demo quick-access keys (remove with LoginPage demo box).
   'login.demoTitle': 'Quick Demo Access',
-  'login.demoDistrict': 'Demo: District Admin',
-  'login.demoSuper': 'Demo: Super Admin',
+  'login.demoDistrict': 'District Admin',
+  'login.demoSuper': 'Super Admin',
   'login.demoHint': 'One-click sign in',
   'login.demoOffline': 'Works without backend — sample screens only.',
   'login.superAdminLink': 'Super Admin? Sign in here →',

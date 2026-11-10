@@ -55,24 +55,26 @@ export default function Navbar() {
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        <Link to="/" className="flex h-9 min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8">
+        <Link to="/" className="flex min-h-9 min-w-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25 sm:h-9 sm:w-9">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <p
               className={`font-bold tracking-tight text-slate-900 dark:text-white ${
                 native
-                  ? "truncate text-base"
+                  ? "truncate text-[15px] leading-tight min-[380px]:text-base"
                   : "text-[11px] min-[360px]:text-xs min-[430px]:text-sm sm:text-base whitespace-nowrap"
               }`}
             >
               {native ? t("nav.brand") : webBrand(lang)}
             </p>
             <p
-              className={`text-[11px] text-slate-500 dark:text-slate-400 md:text-xs ${
-                native ? "hidden truncate sm:block" : "hidden whitespace-nowrap min-[430px]:block"
+              className={`text-slate-500 dark:text-slate-400 ${
+                native
+                  ? "block truncate text-[8.5px] leading-tight tracking-tight min-[380px]:text-[9.5px] sm:text-[11px]"
+                  : "hidden whitespace-nowrap text-[11px] min-[430px]:block md:text-xs"
               }`}
             >
               {t("nav.tagline")}
@@ -88,13 +90,13 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex h-10 shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex h-10 shrink-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={toggleLang}
             aria-label={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
             title={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
-            className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:px-2.5 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{lang === "en" ? "Tamil" : "EN"}</span>
@@ -142,7 +144,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}

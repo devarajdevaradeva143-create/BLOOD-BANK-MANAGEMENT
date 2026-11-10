@@ -179,7 +179,7 @@ export default function LoginPage() {
         />
 
         {/* utility bar: brand / trust */}
-        <div className="relative z-10 flex shrink-0 items-center gap-3 px-6 pt-3 sm:px-10 sm:pt-5">
+        <div className="relative z-10 flex shrink-0 items-center gap-3 px-4 pt-3 sm:px-10 sm:pt-5">
           <div className="flex items-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 shadow-md shadow-red-600/25">
               <Droplet className="h-4 w-4 text-white" fill="currentColor" />
@@ -201,33 +201,33 @@ export default function LoginPage() {
         </div>
 
         {/* form — normal outer page scroll */}
-        <main className="relative z-10 flex flex-1 items-start justify-center px-6 py-6 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14">
-          <div className="w-full max-w-[560px] animate-slide-up py-2">
-            <div className="rounded-[28px] border border-slate-200/80 bg-white/95 p-6 shadow-2xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur sm:p-10 lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
-              <div className="flex items-start gap-4">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20">
+        <main className="relative z-10 flex flex-1 items-start justify-center px-4 py-4 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14">
+          <div className="w-full max-w-[560px] animate-slide-up sm:py-2">
+            <div className="rounded-[24px] border border-slate-200/80 bg-white/95 p-5 shadow-xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur min-[380px]:p-6 sm:rounded-[28px] sm:p-10 sm:shadow-2xl lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
+              <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-4 sm:text-left">
+                <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20 sm:flex">
                   <Droplet className="h-7 w-7 text-white" fill="currentColor" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-600 dark:text-red-400">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-600 sm:text-xs sm:tracking-[0.16em] dark:text-red-400">
                     {t('login.welcome')}
                   </p>
-                  <h2 className="mt-1.5 text-[26px] font-bold tracking-tight text-slate-900 sm:text-[28px] dark:text-white">
+                  <h2 className="mt-1.5 text-[23px] font-bold leading-tight tracking-tight text-slate-900 min-[380px]:text-[25px] sm:text-[28px] dark:text-white">
                     {t('login.title')}
                   </h2>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-500 sm:text-[15px] dark:text-slate-400">
                     {t('login.subtitle')}
                   </p>
                 </div>
               </div>
 
-              <div className="my-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent sm:my-10 dark:via-slate-800" aria-hidden="true" />
+              <div className="my-5 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent sm:my-10 dark:via-slate-800" aria-hidden="true" />
 
-              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-7" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-7" noValidate>
                 <div className="space-y-2">
                   <label
                     htmlFor="staffId"
-                    className="block text-sm font-semibold text-slate-700 dark:text-slate-200"
+                    className="block text-[13px] font-semibold text-slate-700 sm:text-sm dark:text-slate-200"
                   >
                     {t('login.staffId')}
                   </label>
@@ -246,7 +246,7 @@ export default function LoginPage() {
                       autoFocus
                       aria-invalid={Boolean(staffError)}
                       aria-describedby={staffError ? 'staffId-error' : undefined}
-                      className="h-14 rounded-xl pl-11 text-[15px] shadow-sm focus:ring-4"
+                      className="h-12 rounded-xl pl-11 text-[15px] shadow-sm focus:ring-4 sm:h-14"
                       error={staffError || undefined}
                     />
                   </div>
@@ -260,7 +260,7 @@ export default function LoginPage() {
                 <div className="space-y-2">
                   <label
                     htmlFor="pin"
-                    className="block text-sm font-semibold text-slate-700 dark:text-slate-200"
+                    className="block text-[13px] font-semibold text-slate-700 sm:text-sm dark:text-slate-200"
                   >
                     {t('login.pin')}
                   </label>
@@ -282,7 +282,7 @@ export default function LoginPage() {
                       autoComplete="current-password"
                       aria-invalid={Boolean(pinError)}
                       aria-describedby={pinError ? 'pin-error' : capsLockOn ? 'pin-caps' : undefined}
-                      className="h-14 rounded-xl pl-11 pr-12 text-[15px] shadow-sm focus:ring-4"
+                      className="h-12 rounded-xl pl-11 pr-12 text-[15px] shadow-sm focus:ring-4 sm:h-14"
                       error={pinError || undefined}
                     />
                     <button
@@ -309,18 +309,18 @@ export default function LoginPage() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-1">
-                  <label className="flex cursor-pointer select-none items-center gap-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                  <label className="flex cursor-pointer select-none items-center gap-2.5 text-[13px] font-medium text-slate-600 sm:text-sm dark:text-slate-300">
                     <input
                       type="checkbox"
                       checked={remember}
                       onChange={(e) => setRemember(e.target.checked)}
-                      className="h-[18px] w-[18px] rounded-md border-slate-300 text-red-600 shadow-sm focus:ring-red-500/30 dark:border-slate-600 dark:bg-slate-800"
+                      className="h-[18px] w-[18px] rounded-md border-slate-300 accent-red-600 shadow-sm focus:ring-red-500/30 dark:border-slate-600 dark:bg-slate-800"
                     />
                     {t('login.remember')}
                   </label>
                   <a
                     href="tel:104"
-                    className="rounded-md text-sm font-semibold text-red-600 transition hover:text-red-700 hover:underline focus-visible:outline-2 focus-visible:outline-red-500 dark:text-red-400 dark:hover:text-red-300"
+                    className="rounded-md text-[13px] font-semibold text-red-600 transition hover:text-red-700 hover:underline focus-visible:outline-2 focus-visible:outline-red-500 sm:text-sm dark:text-red-400 dark:hover:text-red-300"
                   >
                     {t('login.forgotPin')}
                   </a>
@@ -343,7 +343,7 @@ export default function LoginPage() {
                   size="lg"
                   loading={loading}
                   icon={loading ? undefined : <ArrowRight className="h-5 w-5" />}
-                  className="h-[60px] rounded-xl text-base font-semibold shadow-lg shadow-red-600/25 transition-all hover:-translate-y-px hover:shadow-xl hover:shadow-red-600/25 active:translate-y-0"
+                  className="h-[52px] rounded-xl text-[15px] font-semibold shadow-lg shadow-red-600/25 transition-all hover:-translate-y-px hover:shadow-xl hover:shadow-red-600/25 active:translate-y-0 sm:h-[60px] sm:text-base"
                 >
                   {loading ? t('login.signingIn') : t('login.submit')}
                 </Button>
@@ -351,19 +351,19 @@ export default function LoginPage() {
 
               {/* TEMP-DEMO-LOGIN: frontend-only demo access — remove box + handler + i18n keys for production */}
               {DEMO_LOGIN_ENABLED ? (
-                <div className="mt-6 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-200">
+                <div className="mt-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3 sm:mt-6 sm:p-4 dark:border-amber-800 dark:bg-amber-950/40">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-800 sm:text-xs dark:text-amber-200">
                     <FlaskConical className="h-4 w-4" />
                     {t('login.demoTitle')}
                   </p>
-                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-3">
                     <Button
                       type="button"
                       variant="outline"
                       fullWidth
                       disabled={loading}
                       onClick={() => handleDemoLogin('DistrictAdmin')}
-                      className="border-amber-300 bg-white text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
+                      className="h-9 whitespace-nowrap border-amber-300 bg-white px-1.5 text-[10px] text-amber-800 hover:bg-amber-100 sm:h-10 sm:px-2 sm:text-sm dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
                     >
                       {t('login.demoDistrict')}
                     </Button>
@@ -373,24 +373,24 @@ export default function LoginPage() {
                       fullWidth
                       disabled={loading}
                       onClick={() => handleDemoLogin('SuperAdmin')}
-                      className="border-amber-300 bg-white text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
+                      className="h-9 whitespace-nowrap border-amber-300 bg-white px-1.5 text-[10px] text-amber-800 hover:bg-amber-100 sm:h-10 sm:px-2 sm:text-sm dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
                     >
                       {t('login.demoSuper')}
                     </Button>
                   </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+                  <p className="mt-2 text-[10px] leading-relaxed text-amber-700 sm:text-[11px] dark:text-amber-300">
                     {t('login.demoOffline')}
                   </p>
                 </div>
               ) : null}
 
-              <div className="mt-8 flex items-center justify-center gap-2 text-xs font-medium text-slate-400 dark:text-slate-500">
+              <div className="mt-5 flex items-center justify-center gap-2 text-[11px] font-medium text-slate-400 sm:mt-8 sm:text-xs dark:text-slate-500">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-500" />
                 {t('login.secure')}
               </div>
             </div>
 
-            <p className="mt-6 text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+            <p className="mt-4 text-center text-[11px] font-medium text-slate-400 sm:mt-6 sm:text-xs dark:text-slate-500">
               {t('login.helpCta')} <span className="mx-1 text-slate-300 dark:text-slate-700">•</span> Chennai, TN
             </p>
           </div>

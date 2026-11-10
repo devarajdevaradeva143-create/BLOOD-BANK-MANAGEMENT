@@ -14,8 +14,8 @@
     ta: "இரத்த வங்கி மேலாண்மை",
   },
   "nav.tagline": {
-    en: "Blood Bank Management in Tamil Nadu",
-    ta: "தமிழ்நாட்டில் இரத்த வங்கி மேலாண்மை",
+    en: "Donor Management System in Tamil Nadu",
+    ta: "தமிழ்நாட்டில் தானதாரர் மேலாண்மை முறைமை",
   },
   "nav.profile": { en: "My Profile", ta: "என் சுயவிவரம்" },
   "nav.donateNow": { en: "Donate Now", ta: "இப்போது வழங்குங்கள்" },
