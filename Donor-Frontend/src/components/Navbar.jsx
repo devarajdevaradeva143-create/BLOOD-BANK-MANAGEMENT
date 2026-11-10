@@ -13,11 +13,14 @@ import {
 import { useTheme } from "../context/ThemeContext";
 import { useDonorAuth } from "../context/DonorAuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
+import { isNativeApp, webBrand } from "../lib/platform";
+import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { lang, toggleLang, t } = useLanguage();
   const { isAuthenticated, logout } = useDonorAuth();
+  const native = isNativeApp();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -58,16 +61,26 @@ export default function Navbar() {
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              {t("nav.brand")}
+            <p
+              className={`font-bold tracking-tight text-slate-900 dark:text-white ${
+                native
+                  ? "truncate text-base"
+                  : "text-[11px] min-[360px]:text-xs min-[430px]:text-sm sm:text-base whitespace-nowrap"
+              }`}
+            >
+              {native ? t("nav.brand") : webBrand(lang)}
             </p>
-            <p className="hidden truncate text-[11px] text-slate-500 sm:block dark:text-slate-400 md:text-xs">
+            <p
+              className={`text-[11px] text-slate-500 dark:text-slate-400 md:text-xs ${
+                native ? "hidden truncate sm:block" : "hidden whitespace-nowrap min-[430px]:block"
+              }`}
+            >
               {t("nav.tagline")}
             </p>
           </div>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 2xl:flex">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={linkClassName}>
               {t(link.key)}
@@ -99,6 +112,11 @@ export default function Navbar() {
               <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+          {!native && (
+            <span className="hidden sm:block">
+              <NotificationBell />
+            </span>
+          )}
           {isAuthenticated ? (
             <>
               <Link
@@ -124,7 +142,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}
@@ -139,7 +157,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="absolute inset-x-0 top-full border-b border-slate-200 bg-white/95 backdrop-blur 2xl:hidden dark:border-slate-800 dark:bg-slate-950/95">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
             {links.map((link) => (
               <NavLink
@@ -154,6 +172,14 @@ export default function Navbar() {
                 {t(link.key)}
               </NavLink>
             ))}
+            {!native && isAuthenticated && (
+              <div className="flex items-center justify-between rounded-lg px-3 py-2">
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                  {t("nav.notifications")}
+                </span>
+                <NotificationBell onNavigate={() => setOpen(false)} />
+              </div>
+            )}
             {isAuthenticated ? (
               <>
                 <Link

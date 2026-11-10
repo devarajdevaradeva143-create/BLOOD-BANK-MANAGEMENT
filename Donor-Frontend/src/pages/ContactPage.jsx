@@ -4,11 +4,13 @@ import PageHeader from "../components/PageHeader";
 import ContactInfo from "../components/contact/ContactInfo";
 import ContactForm from "../components/contact/ContactForm";
 import { useLanguage } from "../i18n/LanguageContext";
+import { isNativeApp } from "../lib/platform";
 
 const ContactMap = lazy(() => import("../components/ContactMap"));
 
 export default function ContactPage() {
   const { t } = useLanguage();
+  const native = isNativeApp();
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -47,7 +49,8 @@ export default function ContactPage() {
                 <ContactInfo />
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900">
+              {native && (
+                <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 dark:bg-slate-950/60">
                   <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                     <MapPin className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
@@ -72,7 +75,8 @@ export default function ContactPage() {
                 >
                   <ContactMap heightClass="h-64" />
                 </Suspense>
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="animate-fade-in-up">
@@ -82,7 +86,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {isFullscreen && (
+      {native && isFullscreen && (
         <div className="fixed inset-0 z-[200] flex flex-col bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-lg dark:bg-slate-900">
             <p className="flex min-w-0 items-center gap-2 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">

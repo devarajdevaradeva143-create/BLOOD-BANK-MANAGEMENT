@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn, logoutUser } from '../lib/auth'
+import { isNativeApp, webBrand } from '../lib/platform'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 
@@ -25,7 +26,7 @@ function linkClassName({ isActive }) {
 }
 
 export default function Navbar() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -52,19 +53,23 @@ export default function Navbar() {
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-base font-bold tracking-tight text-slate-900 sm:hidden dark:text-white">
-              {t('app.shortName')}
+            <p
+              className={`font-bold tracking-tight text-slate-900 sm:hidden dark:text-white ${
+                isNativeApp() ? 'truncate text-base' : 'whitespace-nowrap text-sm'
+              }`}
+            >
+              {isNativeApp() ? t('app.shortName') : webBrand(lang)}
             </p>
-            <p className="hidden truncate text-base font-bold tracking-tight text-slate-900 sm:block dark:text-white">
-              {t('app.name')}
+            <p className={`hidden text-base font-bold tracking-tight text-slate-900 sm:block dark:text-white ${isNativeApp() ? 'truncate' : 'whitespace-nowrap'}`}>
+              {isNativeApp() ? t('app.name') : webBrand(lang)}
             </p>
-            <p className="hidden truncate text-[11px] text-slate-500 min-[430px]:block dark:text-slate-400 sm:text-xs">
+            <p className={`hidden text-[11px] text-slate-500 min-[430px]:block sm:text-xs dark:text-slate-400 ${isNativeApp() ? 'truncate' : 'whitespace-nowrap'}`}>
               {t('app.tagline')}
             </p>
           </div>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 2xl:flex">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={linkClassName}>
               {t(link.key)}
@@ -103,7 +108,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((prev) => !prev)}
@@ -118,7 +123,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 lg:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 2xl:hidden dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
             {links.map((link) => (
               <NavLink

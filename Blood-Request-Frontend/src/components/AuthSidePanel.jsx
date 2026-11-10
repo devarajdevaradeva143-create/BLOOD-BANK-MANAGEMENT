@@ -7,9 +7,12 @@ import {
   Siren,
 } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
+import { isNativeApp, webBrand } from '../lib/platform'
 
 export default function AuthSidePanel({ showOnMobile = true }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  // Web (browser): side panel hidden below lg — same as the legacy web UI.
+  const mobileVisible = showOnMobile && isNativeApp()
 
   const features = [
     { icon: Siren, title: t('side.f1Title'), text: t('side.f1Text') },
@@ -27,7 +30,7 @@ export default function AuthSidePanel({ showOnMobile = true }) {
   return (
     <div
       className={
-        showOnMobile
+        mobileVisible
           ? 'relative flex w-full flex-col overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white lg:w-1/2'
           : 'relative hidden flex-col overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-red-600 text-white lg:flex lg:w-1/2'
       }
@@ -51,7 +54,9 @@ export default function AuthSidePanel({ showOnMobile = true }) {
               <HeartPulse size={26} className="text-white" />
             </div>
             <div>
-              <p className="text-lg font-bold leading-tight">{t('app.shortName')}</p>
+              <p className="text-lg font-bold leading-tight">
+                {isNativeApp() ? t('app.shortName') : webBrand(lang)}
+              </p>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-200">
                 {t('app.brandSub')}
               </p>

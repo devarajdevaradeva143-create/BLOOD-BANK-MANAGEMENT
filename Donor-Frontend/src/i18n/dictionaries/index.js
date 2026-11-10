@@ -12,6 +12,7 @@ import chat from "./chat";
 import login from "./login";
 import profile from "./profile";
 import donate from "./donate";
+import welcome from "./welcome";
 
 export default {
   core,
@@ -28,4 +29,5 @@ export default {
   chat,
   profile,
   donate,
+  welcome,
 };

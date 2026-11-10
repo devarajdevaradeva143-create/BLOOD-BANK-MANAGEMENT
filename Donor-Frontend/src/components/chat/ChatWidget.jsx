@@ -5,6 +5,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { sendChatMessage } from "../../lib/chat";
 import { setBackInterceptor, clearBackInterceptor } from "../../lib/backInterceptor";
 import { getSpeechRecognition, isNativeVoice, isTtsSupported, nativeListen, nativeStop, speak, speechLang, stopSpeaking } from "../../lib/voice";
+import { isNativeApp } from "../../lib/platform";
 import chatDict from "../../i18n/dictionaries/chat";
 
 const STORAGE_KEY = "donor-chat-history-v1";
@@ -201,6 +202,19 @@ export default function ChatWidget() {
 
   const micSupported = isNativeVoice() || !!getSpeechRecognition();
   const ttsSupported = isTtsSupported();
+  const native = isNativeApp();
+
+  const panelCls = native
+    ? "card fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden rounded-none border-0 shadow-2xl animate-scale-in sm:static sm:z-auto sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border"
+    : "card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in";
+
+  const containerCls = native
+    ? "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3"
+    : "fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5";
+
+  const fabCls = native
+    ? `${open ? "hidden sm:flex" : "flex"} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`
+    : "flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95";
 
   const quickReplies = [
     { label: t("chat.q.eligibility"), text: lang === "ta" ? "நான் ரத்தம் தானம் அளிக்க தகுதியா?" : "Am I eligible to donate blood?" },
@@ -209,23 +223,25 @@ export default function ChatWidget() {
   ];
 
   return (
-    <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3">
+    <div className={containerCls}>
       {open && (
-        <div className="card fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden rounded-none border-0 shadow-2xl animate-scale-in sm:static sm:z-auto sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border">
+        <div className={panelCls}>
           <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white sm:pt-3">
             <div>
               <p className="text-base font-bold">{t("chat.title")}</p>
               <p className="text-xs text-red-100">{t("chat.subtitle")}</p>
             </div>
             <div className="flex items-center gap-1">
-              <button
-                onClick={handleClear}
-                aria-label={t("chat.clear")}
-                title={t("chat.clear")}
-                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
-              >
-                <Trash2 className="h-6 w-6" />
-              </button>
+              {native && (
+                <button
+                  onClick={handleClear}
+                  aria-label={t("chat.clear")}
+                  title={t("chat.clear")}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
+                >
+                  <Trash2 className="h-6 w-6" />
+                </button>
+              )}
               <button
                 onClick={closeChat}
                 aria-label={t("chat.close")}
@@ -357,7 +373,7 @@ export default function ChatWidget() {
       <button
         onClick={() => (open ? closeChat() : setOpen(true))}
         aria-label={open ? t("chat.close") : t("chat.open")}
-        className={`${open ? "hidden sm:flex" : "flex"} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`}
+        className={fabCls}
       >
         {open ? (
           <X className="h-6 w-6 sm:h-7 sm:w-7" />

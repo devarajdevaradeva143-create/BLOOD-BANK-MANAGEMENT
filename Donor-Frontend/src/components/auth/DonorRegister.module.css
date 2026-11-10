@@ -81,10 +81,30 @@
 
 /* ============ CARD HEADER ============ */
 
-.register-head {
+/* Legacy (web) header — icon + text left-aligned row (pre-11/10 look) */
+.register-head-legacy {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.register-subtitle-legacy {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+:global(.dark) .register-subtitle-legacy {
+  color: #94a3b8;
+}
+
+.register-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
 }
 
 .register-head-copy {
@@ -143,6 +163,7 @@
   color: #64748b;
   font-size: 13.5px;
   line-height: 1.5;
+  text-align: center;
 }
 
 :global(.dark) .register-subtitle {

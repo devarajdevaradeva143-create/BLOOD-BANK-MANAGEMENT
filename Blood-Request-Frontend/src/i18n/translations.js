@@ -2,6 +2,8 @@ export const translations = {
   en: {
     'app.name': 'Life Saver Blood Request',
     'app.shortName': 'Life Saver Blood Request',
+    'app.headerTitle': 'Life Saver',
+    'app.headerSub': 'Blood Request Portal',
     'app.brandSub': 'Blood Bank Management',
     'app.tagline': 'Blood Request Management System',
     'app.langLabel': 'Language',
@@ -126,7 +128,7 @@ export const translations = {
 
     'footer.note':
       'Connecting hospitals with district blood banks across Tamil Nadu.',
-    'footer.rights': '© 2026 Life Saver Blood Bank',
+    'footer.rights': '© 2026 Our Blood Bank',
 
     'nav.home': 'Home',
     'nav.request': 'Request Blood',
@@ -292,7 +294,7 @@ export const translations = {
     'contact.emailValue': 'help@lifesaverbloodbank.in',
     'contact.addressLabel': 'Address',
     'contact.addressValue':
-      'Life Saver Blood Bank, Govt. Hospital Campus, Poonamallee High Road, Chennai – 600 003',
+      'Our Blood Bank, Govt. Hospital Campus, Poonamallee High Road, Chennai – 600 003',
     'contact.mapTitle': 'Find Us',
     'contact.mapNote': 'Find us at the address above.',
 
@@ -444,6 +446,11 @@ export const translations = {
     'side.statSupport': 'Support',
     'side.helpline': 'Emergency Helpline (Toll-Free)',
     'side.secure': 'Secure & Verified',
+
+    'welcome.portal': 'Hospital Portal',
+    'welcome.continue': 'Continue to Login',
+    'welcome.footerNote':
+      'For authorised hospital staff only. Access is verified via OTP.',
 
     'login.welcomeBack': 'Welcome back',
     'login.title': 'Hospital Login',
@@ -603,6 +610,8 @@ export const translations = {
   ta: {
     'app.name': 'லைஃப் சேவர் இரத்த கோரிக்கை',
     'app.shortName': 'லைஃப் சேவர் இரத்த கோரிக்கை',
+    'app.headerTitle': 'லைஃப் சேவர்',
+    'app.headerSub': 'இரத்த கோரிக்கை மையம்',
     'app.brandSub': 'இரத்த வங்கி மேலாண்மை',
     'app.tagline': 'இரத்த கோரிக்கை மேலாண்மை அமைப்பு',
     'app.langLabel': 'மொழி',
@@ -724,7 +733,7 @@ export const translations = {
 
     'footer.note':
       'தமிழ்நாடு முழுவதும் மருத்துவமனைகளை மாவட்ட இரத்த வங்கிகளுடன் இணைக்கிறது.',
-    'footer.rights': '© 2026 லைஃப் சேவர் இரத்த வங்கி',
+    'footer.rights': '© 2026 எங்கள் இரத்த வங்கி',
 
     'nav.home': 'முகப்பு',
     'nav.request': 'இரத்தம் கோருக',
@@ -890,7 +899,7 @@ export const translations = {
     'contact.emailValue': 'help@lifesaverbloodbank.in',
     'contact.addressLabel': 'முகவரி',
     'contact.addressValue':
-      'லைஃப் சேவர் இரத்த வங்கி, அரசு மருத்துவமனை வளாகம், பூந்தமல்லி நெடுஞ்சாலை, சென்னை – 600 003',
+      'எங்கள் இரத்த வங்கி, அரசு மருத்துவமனை வளாகம், பூந்தமல்லி நெடுஞ்சாலை, சென்னை – 600 003',
     'contact.mapTitle': 'எங்களைக் கண்டறிக',
     'contact.mapNote': 'மேலே உள்ள முகவரியில் எங்களைக் காணலாம்.',
 
@@ -1042,6 +1051,11 @@ export const translations = {
     'side.statSupport': 'ஆதரவு',
     'side.helpline': 'அவசர உதவி எண் (இலவசம்)',
     'side.secure': 'பாதுகாப்பானது & சரிபார்க்கப்பட்டது',
+
+    'welcome.portal': 'மருத்துவமனை',
+    'welcome.continue': 'உள்நுழைவுக்குத் தொடரவும்',
+    'welcome.footerNote':
+      'அனுமதிக்கப்பட்ட மருத்துவமனை பணியாளர்களுக்கு மட்டும். OTP மூலம் சரிபார்க்கப்படுகிறது.',
 
     'login.welcomeBack': 'மீண்டும் வருக',
     'login.title': 'மருத்துவமனை உள்நுழைவு',

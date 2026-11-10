@@ -21,6 +21,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { loginDonor, setAccessToken } from "../../lib/api";
 import { DEMO_DONOR, DEMO_LOGIN_ENABLED, DEMO_TOKEN } from "../../lib/demoLogin";
 import { saveLocalDonor } from "../../services/authApi";
+import { isNativeApp } from "../../lib/platform";
 
 const BENEFITS = [
   { key: "save", Icon: Droplet },
@@ -73,9 +74,8 @@ export default function DonorLogin() {
       if (data?.user) saveLocalDonor(data.user);
       login(trimmedEmail);
       const from = location.state?.from?.pathname ?? "/";
-      // Push (not replace) so the Android hardware Back button can walk the
-      // user all the way back through the app, down to the login page.
-      navigate(from);
+      // Native: push (back button walks down to the login page). Web: legacy replace.
+      navigate(from, isNativeApp() ? undefined : { replace: true });
     } catch (err) {
       const message = String(err?.message || "");
       if (message.includes("Unable to reach server")) {
@@ -100,9 +100,8 @@ export default function DonorLogin() {
       saveLocalDonor(DEMO_DONOR);
       login(DEMO_DONOR.email);
       const from = location.state?.from?.pathname ?? "/";
-      // Push (not replace) so the Android hardware Back button can walk the
-      // user all the way back through the app, down to the login page.
-      navigate(from);
+      // Native: push (back button walks down to the login page). Web: legacy replace.
+      navigate(from, isNativeApp() ? undefined : { replace: true });
     } catch (err) {
       setError(err?.message || t("login.error.invalid"));
     }
@@ -128,7 +127,7 @@ export default function DonorLogin() {
   return (
     <div className={s["login-page"]}>
       {/* LEFT SECTION — blood bank details (welcome screen-la fresh install ku mattum; mobile-la hide) */}
-      <div className={`${s["login-info"]} ${s["hide-info-mobile"]}`}>
+      <div className={isNativeApp() ? `${s["login-info"]} ${s["hide-info-mobile"]}` : s["login-info"]}>
         <span className={s["hero-blob-1"]} aria-hidden="true" />
         <span className={s["hero-blob-2"]} aria-hidden="true" />
         <span className={s["hero-blob-3"]} aria-hidden="true" />

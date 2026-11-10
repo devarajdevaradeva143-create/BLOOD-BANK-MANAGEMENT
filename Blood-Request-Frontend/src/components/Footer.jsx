@@ -1,8 +1,9 @@
 import { Droplet, Phone } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
+import { isNativeApp, webBrand } from '../lib/platform'
 
 export default function Footer() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   return (
     <footer className="bg-slate-950 text-slate-300">
@@ -14,7 +15,7 @@ export default function Footer() {
                 <Droplet className="h-5 w-5 text-white" aria-hidden="true" />
               </span>
               <span className="text-lg font-bold text-white">
-                {t('app.name')}
+                {isNativeApp() ? t('app.name') : webBrand(lang)}
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
