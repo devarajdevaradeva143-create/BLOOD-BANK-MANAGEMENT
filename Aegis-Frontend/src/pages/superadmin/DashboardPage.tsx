@@ -398,12 +398,12 @@ export default function DashboardPage() {
             </Card>
           </div>
 
-          <Card className="mt-4">
+          <Card className="mt-4 lg:hidden">
             <CardHeader
               icon={<ArrowRight className="h-4.5 w-4.5" />}
               title={t('admin.dash.quickActions')}
             />
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {[
                 { to: '/superadmin/approvals', label: 'Hospital Approvals' },
                 { to: '/superadmin/requests', label: 'Blood Requests' },
