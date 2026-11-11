@@ -114,7 +114,11 @@ export default function Navbar() {
               <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
-          {!native && <NotificationBell />}
+          {!native && (
+            <span className="hidden lg:inline-flex">
+              <NotificationBell />
+            </span>
+          )}
           {isAuthenticated ? (
             <>
               <Link
@@ -170,13 +174,16 @@ export default function Navbar() {
                 {t(link.key)}
               </NavLink>
             ))}
-            {!native && isAuthenticated && (
-              <div className="flex items-center justify-between rounded-lg px-3 py-2">
-                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                  {t("nav.notifications")}
-                </span>
-                <NotificationBell onNavigate={() => setOpen(false)} />
-              </div>
+            {!native && (
+              <NavLink
+                to="/notifications"
+                className={({ isActive }) =>
+                  `block w-full ${linkClassName({ isActive })}`
+                }
+                onClick={() => setOpen(false)}
+              >
+                {t("nav.notifications")}
+              </NavLink>
             )}
             {isAuthenticated ? (
               <>

@@ -81,7 +81,11 @@ export default function Navbar() {
         <div className="flex h-10 shrink-0 items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          {!isNativeApp() && <NotificationBell />}
+          {!isNativeApp() && (
+            <span className="hidden lg:inline-flex">
+              <NotificationBell />
+            </span>
+          )}
           {authed ? (
             <>
               <Link
@@ -140,6 +144,17 @@ export default function Navbar() {
                 {t(link.key)}
               </NavLink>
             ))}
+            {!isNativeApp() && (
+              <NavLink
+                to="/notifications"
+                className={({ isActive }) =>
+                  `block w-full ${linkClassName({ isActive })}`
+                }
+                onClick={() => setOpen(false)}
+              >
+                {t('nav.notifications')}
+              </NavLink>
+            )}
             {authed ? (
               <>
                 <Link
