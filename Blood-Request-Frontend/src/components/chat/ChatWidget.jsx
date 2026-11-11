@@ -258,12 +258,12 @@ export default function ChatWidget() {
     : 'card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in'
 
   const containerCls = native
-    ? 'fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3'
-    : 'fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5'
+    ? 'fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 lg:bottom-5 lg:left-auto lg:right-5 lg:gap-3'
+    : 'fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-3 lg:bottom-5 lg:left-auto lg:right-5'
 
   const fabCls = native
-    ? `${open ? 'hidden sm:flex' : 'flex'} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`
-    : 'flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95'
+    ? `${open ? 'hidden lg:flex' : 'flex'} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 lg:m-0 lg:h-16 lg:w-16`
+    : 'flex m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95 lg:m-0 lg:h-16 lg:w-16'
 
   return (
     <div className={containerCls}>

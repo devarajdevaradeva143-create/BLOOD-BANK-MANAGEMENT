@@ -36,9 +36,6 @@
        pushing the layout wider than the viewport. Inherited by all content. */
     overflow-wrap: break-word;
     overflow-x: clip;
-    /* Keep page content above the system bars (edge-to-edge WebView). */
-    padding-top: var(--sa-top);
-    padding-bottom: var(--sa-bottom);
     background-color: theme("colors.gray.50");
     color: theme("colors.gray.900");
   }
@@ -149,7 +146,7 @@
 }
 
 .app-scroll {
-  height: calc(100dvh - var(--sa-top) - var(--sa-bottom));
+  height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;

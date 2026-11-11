@@ -87,6 +87,7 @@ const HospitalLogin = ({ onLogin, onRegister }) => {
 
   return (
     <div className={s['login-page']}>
+      <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       {/* ================= LEFT SECTION (welcome screen fresh-install ku; login page-la mobile-ku vennam) ================= */}
       <AuthSidePanel showOnMobile={false} />
 

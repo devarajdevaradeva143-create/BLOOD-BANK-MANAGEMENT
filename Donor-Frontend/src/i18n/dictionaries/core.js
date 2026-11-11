@@ -15,7 +15,7 @@
   },
   "nav.tagline": {
     en: "Donor Management System in Tamil Nadu",
-    ta: "தமிழ்நாட்டில் தானதாரர் மேலாண்மை முறைமை",
+    ta: "Donor Management System in Tamil Nadu",
   },
   "nav.profile": { en: "My Profile", ta: "என் சுயவிவரம்" },
   "nav.donateNow": { en: "Donate Now", ta: "இப்போது வழங்குங்கள்" },

@@ -165,6 +165,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
 
   return (
     <div className={s['register-page']}>
+      <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       {/* ================= LEFT SECTION (welcome screen fresh-install ku; register page-la mobile app ku vennam) ================= */}
       <AuthSidePanel showOnMobile={false} />
 

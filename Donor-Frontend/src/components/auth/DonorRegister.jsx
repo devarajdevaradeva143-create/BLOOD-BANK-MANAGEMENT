@@ -295,6 +295,7 @@ function DonorRegisterForm() {
 
   return (
     <div className={`${ls["login-page"]} ${s["register-page"]}`}>
+      <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       {/* LEFT SECTION — blood bank details (desktop only; mobile app register page மட்டும்) */}
       <div className={isNativeApp() ? `${ls["login-info"]} ${s["hide-info-mobile"]}` : ls["login-info"]}>
         <span className={ls["hero-blob-1"]} aria-hidden="true" />

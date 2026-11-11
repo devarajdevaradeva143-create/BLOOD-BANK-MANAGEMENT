@@ -5,6 +5,9 @@
   overflow-x: hidden;
   display: flex;
   align-items: stretch;
+  padding-top: var(--sa-top);
+  padding-bottom: var(--sa-bottom);
+  box-sizing: border-box;
   background: #f8fafc;
   font-family: Inter, Arial, Helvetica, sans-serif;
   /* full-page joint scroll — left blood-bank panel + right form serthu scroll aagum

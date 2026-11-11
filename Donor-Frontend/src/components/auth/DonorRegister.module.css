@@ -5,6 +5,9 @@
   height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
+  padding-top: var(--sa-top);
+  padding-bottom: var(--sa-bottom);
+  box-sizing: border-box;
   /* left blood-bank panel (login-info) + right form serthu page-oda scroll aagum */
   /* Invisible scrollbar — scroll work aagum, bar theriyaadhu */
   scrollbar-width: none;

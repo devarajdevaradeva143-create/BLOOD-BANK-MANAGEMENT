@@ -47,7 +47,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed inset-x-0 top-[var(--sa-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
         <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/30">
             <Droplet className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-1 2xl:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={linkClassName}>
               {t(link.key)}
@@ -108,7 +108,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((prev) => !prev)}
@@ -123,7 +123,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 2xl:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem-var(--sa-top))] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 pb-[calc(0.75rem+var(--sa-bottom))] sm:px-6">
             {links.map((link) => (
               <NavLink

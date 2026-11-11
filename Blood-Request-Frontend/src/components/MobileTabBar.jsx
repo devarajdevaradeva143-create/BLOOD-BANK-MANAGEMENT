@@ -23,9 +23,9 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label={t('tab.navLabel')}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)] lg:hidden dark:border-slate-800 dark:bg-slate-950"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 pb-[var(--sa-bottom)] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)] backdrop-blur supports-[backdrop-filter]:bg-white/80 lg:hidden dark:border-slate-800 dark:bg-slate-950/95"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-5 px-1 pb-[var(--sa-bottom)]">
+      <div className="mx-auto grid max-w-lg grid-cols-5 px-1">
         {TABS.map((tab) => {
           const active = isActive(tab)
           return (
