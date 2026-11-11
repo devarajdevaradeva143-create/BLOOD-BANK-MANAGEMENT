@@ -270,21 +270,19 @@ export default function ChatWidget() {
       {open && (
         <div className={panelCls}>
           <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white sm:pt-3">
-            <div>
-              <p className="text-base font-bold">{s.title}</p>
-              <p className="text-xs text-red-100">{s.subtitle}</p>
+            <div className="min-w-0">
+              <p className="truncate text-base font-bold">{s.title}</p>
+              <p className="truncate text-xs text-red-100">{s.subtitle}</p>
             </div>
-            <div className="flex items-center gap-1">
-              {native && (
-                <button
-                  onClick={clearChat}
-                  aria-label={s.clear}
-                  title={s.clear}
-                  className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
-                >
-                  <Trash2 className="h-6 w-6" />
-                </button>
-              )}
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                onClick={clearChat}
+                aria-label={s.clear}
+                title={s.clear}
+                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
+              >
+                <Trash2 className="h-6 w-6" />
+              </button>
               <button
                 onClick={closeChat}
                 aria-label={s.close}
