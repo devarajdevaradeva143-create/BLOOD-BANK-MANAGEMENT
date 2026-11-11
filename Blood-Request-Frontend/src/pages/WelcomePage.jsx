@@ -27,17 +27,18 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="flex h-dvh w-full items-center justify-center overflow-hidden bg-white px-0 pt-[var(--sa-top)] pb-[var(--sa-bottom)]">
+    <div className="flex h-dvh w-full items-center justify-center overflow-hidden bg-white pt-[var(--sa-top)] pb-[var(--sa-bottom)]">
       <div
-        className="relative h-full w-auto max-h-full max-w-full"
+        className="relative max-h-full max-w-full"
         style={{
           aspectRatio: '720 / 1080',
+          width: 'min(100vw, calc((100dvh - var(--sa-top) - var(--sa-bottom)) * 720 / 1080))',
         }}
       >
         <img
           src={welcomePoster}
           alt={t('welcome.posterAlt')}
-          className="h-full w-full select-none object-contain"
+          className="h-full w-full select-none"
           draggable="false"
         />
 
