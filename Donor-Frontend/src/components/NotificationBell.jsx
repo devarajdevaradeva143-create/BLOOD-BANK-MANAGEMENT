@@ -228,7 +228,7 @@ export default function NotificationBell({ onNavigate } = {}) {
       </button>
 
       {open && (
-        <div className="card animate-scale-in absolute right-0 z-50 mt-2 w-80 overflow-hidden shadow-xl sm:w-96">
+        <div className="card animate-scale-in absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-4.5rem)] overflow-hidden shadow-xl sm:w-96">
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
             <p className="text-sm font-bold text-slate-900 dark:text-white">
               {t("nav.notifications")}

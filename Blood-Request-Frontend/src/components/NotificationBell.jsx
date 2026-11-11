@@ -157,7 +157,7 @@ export default function NotificationBell() {
         aria-label={t('nav.notifications')}
         title={t('nav.notifications')}
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+        className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         {unread > 0 ? (
           <BellRing className="h-5 w-5" aria-hidden="true" />
@@ -172,7 +172,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] animate-scale-in overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40 sm:w-96">
+        <div className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-4.5rem)] animate-scale-in overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40 sm:w-96">
           <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
             <p className="text-sm font-bold text-slate-900 dark:text-white">
               {t('notif.recent')}
@@ -248,7 +248,7 @@ export default function NotificationBell() {
                           }}
                           aria-label={t('notif.delete')}
                           title={t('notif.delete')}
-                          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-100 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/60 dark:hover:text-red-400"
+                          className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-100 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/60 dark:hover:text-red-400"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>

@@ -5,6 +5,7 @@ import { SuperAdminSidebar } from './SuperAdminSidebar';
 import { useI18n } from '../../i18n/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import { NotificationBell } from '../ui/NotificationBell';
 import type { TranslationKey } from '../../i18n/translations';
 
 const COLLAPSE_KEY = 'superadmin-sidebar-collapsed';
@@ -20,6 +21,7 @@ const TITLE_KEYS: Record<string, TranslationKey> = {
   '/superadmin/inventory': 'admin.inventory.title',
   '/superadmin/districts': 'admin.districts.title',
   '/superadmin/messages': 'admin.messages.title',
+  '/superadmin/notifications': 'nav.notifications',
   '/superadmin/reports': 'admin.reports.title',
   '/superadmin/profile': 'admin.profile.title',
   '/superadmin/settings': 'admin.settings.title',
@@ -140,6 +142,8 @@ export function SuperAdminLayout() {
                 <Moon className="h-[18px] w-[18px]" />
               )}
             </button>
+
+            <NotificationBell to="/superadmin/notifications" />
 
             {user ? (
               <div className="flex items-center gap-2 border-l border-slate-200 pl-2 sm:pl-3 dark:border-slate-700">

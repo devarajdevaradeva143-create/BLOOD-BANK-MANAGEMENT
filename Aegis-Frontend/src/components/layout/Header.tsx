@@ -3,6 +3,7 @@ import { Droplet, Languages, LogOut, Menu, Moon, Sun } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import { NotificationBell } from '../ui/NotificationBell';
 import type { TranslationKey } from '../../i18n/translations';
 
 const TITLE_KEYS: Record<string, TranslationKey> = {
@@ -16,6 +17,7 @@ const TITLE_KEYS: Record<string, TranslationKey> = {
   '/donations': 'donations.title',
   '/donors': 'donors.title',
   '/messages': 'messages.title',
+  '/notifications': 'nav.notifications',
   '/profile': 'profile.title',
   '/settings': 'settings.title',
 };
@@ -112,6 +114,8 @@ export function Header({ onMenuClick }: HeaderProps) {
         >
           {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
         </button>
+
+        <NotificationBell to="/notifications" />
 
         {user ? (
           <div className="flex items-center gap-2 border-l border-slate-200 pl-2 sm:pl-3 dark:border-slate-700">

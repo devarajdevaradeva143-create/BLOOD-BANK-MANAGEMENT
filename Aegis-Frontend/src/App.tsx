@@ -64,6 +64,7 @@ export default function App() {
                     <Route path="/superadmin/inventory" element={<InventoryPage />} />
                     <Route path="/superadmin/districts" element={<DistrictsPage />} />
                     <Route path="/superadmin/messages" element={<SuperAdminMessagesPage />} />
+                    <Route path="/superadmin/notifications" element={<NotificationsPage />} />
                     <Route path="/superadmin/reports" element={<ReportsPage />} />
                     <Route path="/superadmin/profile" element={<SuperAdminProfilePage />} />
                     <Route path="/superadmin/settings" element={<SuperAdminSettingsPage />} />
