@@ -1,5 +1,11 @@
 {
   "appId": "com.lifesaver.admin",
   "appName": "Life Saver Admin",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover",
+      "insetsHandling": "css"
+    }
+  }
 }

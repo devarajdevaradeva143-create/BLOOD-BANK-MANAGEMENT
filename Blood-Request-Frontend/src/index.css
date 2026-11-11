@@ -41,6 +41,15 @@
   }
 }
 
+:root {
+  /* Safe-area insets: Capacitor (Android) injects --safe-area-inset-* as CSS
+     variables; env() is the iOS / plain-browser fallback. Capacitor only passes
+     the real insets through when the page declares `viewport-fit=cover`, so we
+     read the variable first and fall back to env(). */
+  --sa-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sa-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -58,8 +67,8 @@
     overflow-wrap: break-word;
     overflow-x: clip;
     /* Keep page content above the system bars (edge-to-edge WebView). */
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-top: var(--sa-top);
+    padding-bottom: var(--sa-bottom);
   }
 
   :lang(ta) {

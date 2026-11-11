@@ -27,7 +27,7 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className="relative h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full overflow-x-hidden overflow-y-auto bg-white">
+    <div className="relative h-[calc(100dvh-var(--sa-top)-var(--sa-bottom))] w-full overflow-x-hidden overflow-y-auto bg-white">
       <div
         className="absolute left-1/2 top-0 -translate-x-1/2"
         style={{

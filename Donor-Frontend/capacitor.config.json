@@ -1,5 +1,11 @@
 {
   "appId": "com.lifesaver.donor",
   "appName": "Life Saver Donor",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover",
+      "insetsHandling": "css"
+    }
+  }
 }

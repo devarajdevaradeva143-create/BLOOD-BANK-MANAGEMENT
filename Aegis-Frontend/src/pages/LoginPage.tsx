@@ -138,7 +138,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-dvh bg-slate-100 pb-[env(safe-area-inset-bottom)] dark:bg-slate-950">
+    <div className="flex min-h-dvh bg-slate-100 pb-[var(--sa-bottom)] dark:bg-slate-950">
       <AuthSidePanel
         eyebrow="District Admin Portal"
         orgName={t('app.name')}

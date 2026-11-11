@@ -1,5 +1,11 @@
 {
   "appId": "com.lifesaver.request",
   "appName": "Life Saver Blood Request",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover",
+      "insetsHandling": "css"
+    }
+  }
 }

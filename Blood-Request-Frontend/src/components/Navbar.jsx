@@ -6,7 +6,6 @@ import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn, logoutUser } from '../lib/auth'
 import { isNativeApp } from '../lib/platform'
 import LanguageToggle from './LanguageToggle'
-import MobileStatusBar from './MobileStatusBar'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
@@ -47,8 +46,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <MobileStatusBar />
+    <nav className="fixed inset-x-0 top-[var(--sa-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
         <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/30">
@@ -126,7 +124,7 @@ export default function Navbar() {
 
       {open && (
         <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg shadow-slate-900/5 2xl:hidden dark:border-slate-800 dark:bg-slate-950">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 pb-[calc(0.75rem+var(--sa-bottom))] sm:px-6">
             {links.map((link) => (
               <NavLink
                 key={link.to}

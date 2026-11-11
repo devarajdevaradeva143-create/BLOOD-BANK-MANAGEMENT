@@ -209,7 +209,7 @@ export default function ChatWidget() {
     : "card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in";
 
   const containerCls = native
-    ? "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3"
+    ? "fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3"
     : "fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5";
 
   const fabCls = native
@@ -226,7 +226,7 @@ export default function ChatWidget() {
     <div className={containerCls}>
       {open && (
         <div className={panelCls}>
-          <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white sm:pt-3">
+          <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+var(--sa-top))] text-white sm:pt-3">
             <div>
               <p className="text-base font-bold">{t("chat.title")}</p>
               <p className="text-xs text-red-100">{t("chat.subtitle")}</p>
@@ -298,7 +298,7 @@ export default function ChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-slate-200/80 px-3 pt-2 pb-[env(safe-area-inset-bottom)] dark:border-slate-800">
+          <div className="border-t border-slate-200/80 px-3 pt-2 pb-[var(--sa-bottom)] dark:border-slate-800">
             <div className="flex flex-wrap gap-1.5 pb-2">
               {quickReplies.map((q) => (
                 <button

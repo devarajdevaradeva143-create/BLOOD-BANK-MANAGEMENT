@@ -5,7 +5,6 @@ import { SuperAdminSidebar } from './SuperAdminSidebar';
 import { useI18n } from '../../i18n/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
-import { MobileStatusBar } from '../ui/MobileStatusBar';
 import type { TranslationKey } from '../../i18n/translations';
 
 const COLLAPSE_KEY = 'superadmin-sidebar-collapsed';
@@ -71,8 +70,7 @@ export function SuperAdminLayout() {
         onToggleCollapse={toggleCollapse}
       />
       <div className={`transition-[padding] duration-200 ${collapsed ? 'pl-16' : 'lg:pl-64'}`}>
-        <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
-          <MobileStatusBar />
+        <div className="sticky top-[var(--sa-top)] z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
           <header className="flex h-16 items-center gap-3 px-4 sm:px-6">
             <button
               type="button"

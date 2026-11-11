@@ -334,7 +334,7 @@ export function Sidebar({ mobileOpen, onClose, collapsed, onToggleCollapse }: Si
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200 bg-white transition-[width] duration-200 dark:border-slate-800 dark:bg-slate-900 ${
+        className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200 bg-white pt-[var(--sa-top)] pb-[var(--sa-bottom)] transition-[width] duration-200 dark:border-slate-800 dark:bg-slate-900 ${
           collapsed ? 'block w-16' : 'hidden w-64 lg:block'
         }`}
       >
@@ -348,7 +348,7 @@ export function Sidebar({ mobileOpen, onClose, collapsed, onToggleCollapse }: Si
             onClick={onClose}
             aria-hidden="true"
           />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-slate-200 bg-white shadow-xl animate-slide-in-right dark:border-slate-800 dark:bg-slate-900">
+          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-slate-200 bg-white pt-[var(--sa-top)] pb-[var(--sa-bottom)] shadow-xl animate-slide-in-right dark:border-slate-800 dark:bg-slate-900">
             {content}
           </aside>
         </div>

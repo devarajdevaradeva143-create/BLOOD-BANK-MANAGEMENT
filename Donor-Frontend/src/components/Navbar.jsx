@@ -15,7 +15,6 @@ import { useDonorAuth } from "../context/DonorAuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import { isNativeApp } from "../lib/platform";
 import NotificationBell from "./NotificationBell";
-import MobileStatusBar from "./MobileStatusBar";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -55,8 +54,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <MobileStatusBar />
+    <nav className="fixed inset-x-0 top-[var(--sa-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
         <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25 sm:h-9 sm:w-9">
