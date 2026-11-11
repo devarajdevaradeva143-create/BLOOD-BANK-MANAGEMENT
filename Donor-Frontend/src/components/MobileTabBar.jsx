@@ -1,6 +1,7 @@
 import { Bell, Droplet, House, Phone, UserRound } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
+import { isNativeApp } from "../lib/platform";
 
 const TABS = [
   { key: "home", to: "/", icon: House, label: "tab.home" },
@@ -13,6 +14,8 @@ const TABS = [
 export default function MobileTabBar() {
   const { t } = useLanguage();
   const { pathname } = useLocation();
+
+  if (!isNativeApp()) return null;
 
   const isActive = (tab) => {
     if (tab.to === "/") return pathname === "/";

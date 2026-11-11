@@ -259,7 +259,7 @@ export default function ChatWidget() {
 
   const containerCls = native
     ? 'fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 lg:bottom-5 lg:left-auto lg:right-5 lg:gap-3'
-    : 'fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-3 lg:bottom-5 lg:left-auto lg:right-5'
+    : 'fixed bottom-5 left-0 right-0 z-50 flex flex-col items-end gap-3 lg:left-auto lg:right-5'
 
   const fabCls = native
     ? `${open ? 'hidden lg:flex' : 'flex'} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 lg:m-0 lg:h-16 lg:w-16`
