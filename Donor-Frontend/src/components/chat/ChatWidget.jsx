@@ -206,15 +206,15 @@ export default function ChatWidget() {
 
   const panelCls = native
     ? "card fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden rounded-none border-0 shadow-2xl animate-scale-in sm:static sm:z-auto sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border"
-    : "card flex h-[min(88vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in";
+    : "card flex h-[min(84vh,720px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in sm:h-[min(88vh,720px)]";
 
   const containerCls = native
     ? "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3"
-    : "fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5";
+    : "fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px))] left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5";
 
   const fabCls = native
     ? `${open ? "hidden sm:flex" : "flex"} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`
-    : "flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95";
+    : "m-2 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-xl shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0";
 
   const quickReplies = [
     { label: t("chat.q.eligibility"), text: lang === "ta" ? "நான் ரத்தம் தானம் அளிக்க தகுதியா?" : "Am I eligible to donate blood?" },
@@ -273,7 +273,7 @@ export default function ChatWidget() {
                     onClick={() => readAloud(m.content, i)}
                     aria-label={speakingKey === i ? t("chat.stopRead") : t("chat.read")}
                     title={speakingKey === i ? t("chat.stopRead") : t("chat.read")}
-                    className={`ml-1 flex h-8 w-8 shrink-0 items-center justify-center self-end rounded-full transition ${
+                    className={`ml-1 flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full transition sm:h-8 sm:w-8 ${
                       speakingKey === i
                         ? "bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400"
                         : "text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
@@ -325,7 +325,7 @@ export default function ChatWidget() {
                   aria-label={listening ? t("chat.listening") : t("chat.voice")}
                   title={listening ? t("chat.listening") : t("chat.voice")}
                   aria-pressed={listening}
-                  className={`shrink-0 rounded-xl p-2.5 transition ${
+                  className={`shrink-0 rounded-xl p-3 transition sm:p-2.5 ${
                     listening
                       ? "bg-red-600 text-white animate-pulse"
                       : "text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
@@ -345,7 +345,7 @@ export default function ChatWidget() {
                 type="submit"
                 disabled={sending || !input.trim()}
                 aria-label="Send"
-                className="rounded-xl bg-gradient-to-b from-red-600 to-red-700 p-2.5 text-white shadow-lg shadow-red-600/25 hover:from-red-500 hover:to-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-b from-red-600 to-red-700 p-3 text-white shadow-lg shadow-red-600/25 transition hover:from-red-500 hover:to-red-600 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5"
               >
                 <Send className="h-4 w-4" />
               </button>

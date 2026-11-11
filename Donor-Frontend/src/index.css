@@ -47,6 +47,15 @@
     @apply outline-none;
   }
 
+  /* Kill the 300ms tap delay on interactive elements (mobile Safari/Chrome).
+     Deliberately NOT applied to input/textarea/select — it would break
+     text editing / caret behaviour on those. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
   :focus-visible {
     @apply ring-2 ring-red-500/60 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
   }
@@ -54,7 +63,7 @@
 
 @layer components {
   .input-base {
-    @apply w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition duration-200 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-red-400 dark:focus:ring-red-500/25;
+    @apply min-h-[44px] w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition duration-200 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 sm:min-h-0 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-red-400 dark:focus:ring-red-500/25;
   }
 
   .input-error {
@@ -165,17 +174,46 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-.overflow-x-auto,
 .overflow-y-auto,
 .overflow-auto {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* contain overscroll so an inner panel never bubbles scroll to the page */
+  overscroll-behavior: contain;
 }
 
-.overflow-x-auto::-webkit-scrollbar,
 .overflow-y-auto::-webkit-scrollbar,
 .overflow-auto::-webkit-scrollbar {
   display: none;
+}
+
+/* Horizontal scroll areas keep a thin VISIBLE scrollbar — otherwise swipeable
+   tables/rows give the user no hint that they can be dragged sideways. */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: theme("colors.slate.300") transparent;
+  -ms-overflow-style: auto;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: theme("colors.slate.300");
+  border-radius: 9999px;
+}
+
+.dark .overflow-x-auto {
+  scrollbar-color: theme("colors.slate.700") transparent;
+}
+
+.dark .overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: theme("colors.slate.700");
 }
 
 @media print {

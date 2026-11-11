@@ -54,7 +54,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
       <div
         role="dialog"
         aria-modal="true"
-        className={`relative z-10 flex max-h-[92vh] w-full flex-col rounded-t-2xl border border-slate-200 bg-white shadow-2xl animate-slide-up sm:rounded-2xl dark:border-slate-700 dark:bg-slate-900 ${sizes[size]}`}
+        className={`relative z-10 flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-slate-200 bg-white shadow-2xl animate-slide-up sm:rounded-2xl dark:border-slate-700 dark:bg-slate-900 ${sizes[size]}`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-slate-800">
           <div>

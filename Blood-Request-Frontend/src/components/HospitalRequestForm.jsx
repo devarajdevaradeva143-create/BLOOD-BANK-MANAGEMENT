@@ -933,7 +933,7 @@ export default function HospitalRequestForm() {
                   onClick={() => removePatient(index)}
                   disabled={patients.length === 1}
                   aria-label={s.removePatient.replace('{index}', index + 1)}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-red-900"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

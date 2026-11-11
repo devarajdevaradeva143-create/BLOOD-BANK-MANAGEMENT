@@ -44,7 +44,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Input({ error, className = '', ...rest }: InputProps) {
-  return <input className={`${controlBase} ${controlValid(error)} h-10 ${className}`} {...rest} />;
+  return <input className={`${controlBase} ${controlValid(error)} h-11 sm:h-10 ${className}`} {...rest} />;
 }
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -67,7 +67,7 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export function Select({ error, className = '', children, ...rest }: SelectProps) {
   return (
-    <select className={`${controlBase} ${controlValid(error)} h-10 ${className}`} {...rest}>
+    <select className={`${controlBase} ${controlValid(error)} h-11 sm:h-10 ${className}`} {...rest}>
       {children}
     </select>
   );

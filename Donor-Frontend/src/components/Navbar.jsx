@@ -96,7 +96,7 @@ export default function Navbar() {
             onClick={toggleLang}
             aria-label={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
             title={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
-            className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:px-2.5 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:px-2.5 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{lang === "en" ? "Tamil" : "EN"}</span>
@@ -106,7 +106,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={t("nav.toggleTheme")}
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:w-9 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {theme === "dark" ? (
               <Sun className="h-5 w-5" aria-hidden="true" />
@@ -144,7 +144,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}

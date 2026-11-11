@@ -177,7 +177,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
               <HeartPulse size={24} className="text-white" />
             </div>
             <div className="text-left">
-              <p className="text-base font-bold leading-tight text-[#102a43]">{t('app.shortName')}</p>
+              <p className="text-base font-bold leading-tight text-slate-900 dark:text-slate-100">{t('app.shortName')}</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-600">
                 {t('app.brandSub')}
               </p>

@@ -87,9 +87,10 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
     setError('')
   }
 
+  // 44px tall on phones for a comfortable tap target; compact again on desktop.
   const inputCls =
-    'h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100'
-  const labelCls = 'mb-1 block text-xs font-semibold text-[#17324d]'
+    'h-11 sm:h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900'
+  const labelCls = 'mb-1 block text-xs font-semibold text-slate-800 dark:text-slate-200'
   const iconCls = 'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400'
 
   const handleRegister = async (e) => {
@@ -169,26 +170,26 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
   }
 
   return (
-    <div className="min-h-screen bg-white flex overflow-hidden">
+    <div className="min-h-dvh bg-white flex overflow-hidden dark:bg-slate-950">
       {/* ================= LEFT SECTION (same blood bank details as login) ================= */}
       <AuthSidePanel />
 
       {/* ================= RIGHT SECTION ================= */}
-      <div className="w-full lg:w-1/2 min-h-screen flex items-center justify-center px-5 sm:px-8 py-8 overflow-y-auto">
-      <div className="w-full max-w-[600px]">
+      <div className="w-full lg:w-1/2 min-h-dvh flex items-start justify-center px-5 sm:px-8 py-8 overflow-y-auto dark:bg-slate-950">
+      <div className="my-auto w-full max-w-[600px]">
         {/* Brand (side panel is hidden below lg) */}
         <div className="mb-5 flex items-center justify-center gap-3 lg:hidden">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-600 shadow-md shadow-red-200">
             <HeartPulse size={24} className="text-white" />
           </div>
           <div className="text-left">
-            <p className="text-base font-bold leading-tight text-[#102a43]">{webBrand(lang)}</p>
+            <p className="text-base font-bold leading-tight text-slate-900 dark:text-slate-100">{webBrand(lang)}</p>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-600">
               {t('app.brandSub')}
             </p>
           </div>
         </div>
-          <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-15px_rgba(220,38,38,0.25)]">
+          <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-15px_rgba(220,38,38,0.25)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
             <div className="h-1.5 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
 
             <div className="px-5 py-5 sm:px-6">
@@ -197,13 +198,13 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-600 shadow-[0_10px_24px_-8px_rgba(220,38,38,0.55)]">
                 <HeartPulse size={28} className="text-white" aria-hidden="true" />
               </div>
-              <p className="mt-3 inline-flex rounded-full border border-red-200 bg-red-50 px-3 py-[5px] text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-red-700">
+              <p className="mt-3 inline-flex rounded-full border border-red-200 bg-red-50 px-3 py-[5px] text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                 {t('reg.badge')}
               </p>
-              <h2 className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight text-slate-900">
+              <h2 className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
                 {t('reg.title')}
               </h2>
-              <p className="mt-1 max-w-[320px] text-[13px] leading-relaxed text-slate-500">
+              <p className="mt-1 max-w-[320px] text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                 {t('reg.subtitle')}
               </p>
             </div>
@@ -212,13 +213,13 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
             <form onSubmit={handleRegister} className="mt-4 space-y-3" noValidate>
               {/* Hospital Information */}
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400">
                   <Building2 size={13} />
                 </span>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   {t('reg.hospitalInfo')}
                 </h3>
-                <div className="h-px flex-1 bg-slate-200" />
+                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
               </div>
 
               {/* Row 1 */}
@@ -252,7 +253,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                     value={form.registrationNumber}
                     onChange={handleChange}
                     placeholder={t('reg.phRegNo')}
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
+                    className="h-11 sm:h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900"
                   />
                 </div>
               </div>
@@ -321,13 +322,13 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
 
               {/* Account Security */}
               <div className="flex items-center gap-2 pt-1">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400">
                   <Lock size={13} />
                 </span>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   {t('reg.accountSecurity')}
                 </h3>
-                <div className="h-px flex-1 bg-slate-200" />
+                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
               </div>
 
               {/* Password Row */}
@@ -347,7 +348,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                       value={form.password}
                       onChange={handleChange}
                       placeholder={t('reg.phPassword')}
-                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-16 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
+                      className="h-11 sm:h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-16 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900"
                     />
                     <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
                       <button
@@ -409,7 +410,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
                       value={form.confirmPassword}
                       onChange={handleChange}
                       placeholder={t('reg.phConfirmPassword')}
-                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100"
+                      className="h-11 sm:h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900"
                     />
                     <button
                       type="button"
@@ -444,7 +445,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
 
               {/* Error */}
               {error && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                   <CircleAlert size={15} className="mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -471,7 +472,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
             </form>
 
             {/* Login */}
-            <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-center text-[13px] text-slate-600">
+            <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-center text-[13px] text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
               {t('reg.haveAccount')}{' '}
               <button
                 onClick={onLogin}

@@ -41,7 +41,7 @@ export default function Toast() {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded-xl p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="-m-2 rounded-xl p-3.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 sm:m-0 sm:p-1 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

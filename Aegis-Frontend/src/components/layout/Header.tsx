@@ -22,10 +22,9 @@ const TITLE_KEYS: Record<string, TranslationKey> = {
 
 interface HeaderProps {
   onMenuClick: () => void;
-  collapsed?: boolean;
 }
 
-export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
+export function Header({ onMenuClick }: HeaderProps) {
   const { t, locale, setLocale } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
@@ -45,9 +44,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
       <button
         type="button"
         onClick={onMenuClick}
-        className={`rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
-          collapsed ? 'hidden' : 'lg:hidden'
-        }`}
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden"
         aria-label="Open menu"
       >
         <Menu className="h-5 w-5" />
@@ -55,7 +52,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
 
       <Link
         to="/dashboard"
-        className={`items-center gap-2 ${collapsed ? 'hidden' : 'flex lg:hidden'}`}
+        className="flex items-center gap-2 lg:hidden"
         aria-label={t('app.name')}
       >
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600">
@@ -73,7 +70,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
           <button
             type="button"
             onClick={() => setLocale('en')}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+            className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
               locale === 'en'
                 ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                 : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -85,7 +82,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
           <button
             type="button"
             onClick={() => setLocale('ta')}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+            className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
               locale === 'ta'
                 ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                 : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -99,7 +96,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
         <button
           type="button"
           onClick={() => setLocale(locale === 'en' ? 'ta' : 'en')}
-          className="hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:block sm:h-9 sm:w-9 sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:flex sm:h-9 sm:w-9 sm:items-center sm:justify-center sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
           aria-label={t('settings.language')}
           title={t('settings.language')}
         >
@@ -109,7 +106,7 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
         <button
           type="button"
           onClick={toggleTheme}
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800"
           aria-label={theme === 'dark' ? t('settings.light') : t('settings.dark')}
           title={theme === 'dark' ? t('settings.light') : t('settings.dark')}
         >

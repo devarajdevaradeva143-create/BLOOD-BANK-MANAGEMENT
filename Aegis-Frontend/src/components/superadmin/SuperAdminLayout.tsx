@@ -62,21 +62,19 @@ export function SuperAdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-dvh bg-slate-50 dark:bg-slate-950">
       <SuperAdminSidebar
         mobileOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
         collapsed={collapsed}
         onToggleCollapse={toggleCollapse}
       />
-      <div className={`transition-[padding] duration-200 ${collapsed ? 'pl-16' : 'lg:pl-64'}`}>
+      <div className={`transition-[padding] duration-200 ${collapsed ? 'lg:pl-16' : 'lg:pl-64'}`}>
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
-              collapsed ? 'hidden' : 'lg:hidden'
-            }`}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" />
@@ -84,7 +82,7 @@ export function SuperAdminLayout() {
 
           <Link
             to="/superadmin/dashboard"
-            className={`items-center gap-2 ${collapsed ? 'hidden' : 'flex lg:hidden'}`}
+            className="flex items-center gap-2 lg:hidden"
             aria-label={t('app.name')}
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600">
@@ -106,7 +104,7 @@ export function SuperAdminLayout() {
               <button
                 type="button"
                 onClick={() => setLocale('en')}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
                   locale === 'en'
                     ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -118,7 +116,7 @@ export function SuperAdminLayout() {
               <button
                 type="button"
                 onClick={() => setLocale('ta')}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
                   locale === 'ta'
                     ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -132,7 +130,7 @@ export function SuperAdminLayout() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800"
               aria-label={theme === 'dark' ? t('settings.light') : t('settings.dark')}
               title={theme === 'dark' ? t('settings.light') : t('settings.dark')}
             >

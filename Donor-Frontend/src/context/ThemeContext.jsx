@@ -15,6 +15,10 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    // Keep native form controls / scrollbars in step with the theme.
+    // The blocking bootstrap script in index.html sets this on first paint;
+    // this keeps it in sync when the user toggles the theme in-app.
+    document.documentElement.style.colorScheme = theme;
     localStorage.setItem("theme", theme);
   }, [theme]);
 

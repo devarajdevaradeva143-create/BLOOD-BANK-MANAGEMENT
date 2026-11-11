@@ -107,7 +107,7 @@ export default function OtpBoxes({
   };
 
   const boxClass = (filled) =>
-    `flex h-11 w-9 items-center justify-center rounded-xl border bg-white text-center text-base font-bold text-slate-900 shadow-sm outline-none transition-colors focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800 sm:h-12 sm:w-11 sm:text-lg ${
+    `flex h-11 w-11 items-center justify-center rounded-xl border bg-white text-center text-base font-bold text-slate-900 shadow-sm outline-none transition-colors focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800 sm:h-12 sm:w-11 sm:text-lg ${
       error
         ? "border-red-400 focus:border-red-500 focus:ring-red-500/30 dark:border-red-500/70 dark:focus:ring-red-500/25"
         : filled
@@ -116,7 +116,7 @@ export default function OtpBoxes({
     }`;
 
   return (
-    <div className="flex items-center justify-center gap-1.5 sm:gap-2" onPaste={handlePaste} role="group" aria-label="6-digit OTP">
+    <div className="flex items-center justify-center gap-1 sm:gap-2" onPaste={handlePaste} role="group" aria-label="6-digit OTP">
       {Array.from({ length }, (_, i) => (
         <input
           key={i}

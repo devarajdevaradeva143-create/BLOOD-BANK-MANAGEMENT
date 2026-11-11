@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
     <meta name="description" content="District Admin Blood Unit Management Portal" />
     <title>Life Saver Blood Bank Tamil Nadu — District Admin Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +20,9 @@
           var t = localStorage.getItem('lifesaver-theme');
           if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
           }
           var l = localStorage.getItem('lifesaver-locale');
           if (l === 'ta') document.documentElement.lang = 'ta';

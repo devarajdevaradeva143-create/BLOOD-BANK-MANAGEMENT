@@ -77,7 +77,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex h-10 shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex h-11 shrink-0 items-center gap-1 sm:h-10 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
           {authed ? (
@@ -108,7 +108,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 2xl:hidden sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((prev) => !prev)}

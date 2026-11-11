@@ -107,14 +107,9 @@ export function SuperAdminSidebar({
 
   const isCollapsed = collapsed && !mobileOpen;
 
+  // Collapse is a desktop-only affordance: the rail never renders below `lg`,
+  // so this button is only ever reachable on large screens.
   const handleCollapseClick = () => {
-    // On mobile the sidebar lives inside the drawer: collapsing it closes the
-    // drawer and leaves the icon-only rail visible.
-    if (mobileOpen) {
-      onClose();
-      if (!collapsed) onToggleCollapse();
-      return;
-    }
     onToggleCollapse();
   };
 
@@ -209,26 +204,26 @@ export function SuperAdminSidebar({
       </div>
 
       {!isCollapsed ? (
-        <div className="shrink-0 border-b border-slate-200 px-3 py-2 dark:border-slate-800">
+        <div className="hidden shrink-0 border-b border-slate-200 px-3 py-2 dark:border-slate-800 lg:block">
           <button
             type="button"
             onClick={handleCollapseClick}
             aria-label={t('nav.collapse')}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="hidden w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:flex dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <PanelLeftClose className="h-[18px] w-[18px] shrink-0" />
             {t('nav.collapse')}
           </button>
         </div>
       ) : (
-        <div className="shrink-0 border-b border-slate-200 px-2 py-2 dark:border-slate-800">
+        <div className="hidden shrink-0 border-b border-slate-200 px-2 py-2 dark:border-slate-800 lg:block">
           <button
             type="button"
-            onClick={onToggleCollapse}
+            onClick={handleCollapseClick}
             aria-label={t('nav.expand')}
             onMouseEnter={showTip(t('nav.expand'))}
             onMouseLeave={hideTip}
-            className="flex w-full items-center justify-center rounded-lg py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="hidden w-full items-center justify-center rounded-lg py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:flex dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <PanelLeftOpen className="h-[18px] w-[18px]" />
           </button>
@@ -297,7 +292,7 @@ export function SuperAdminSidebar({
     <>
       <aside
         className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200 bg-white transition-[width] duration-200 dark:border-slate-800 dark:bg-slate-900 ${
-          collapsed ? 'block w-16' : 'hidden w-64 lg:block'
+          collapsed ? 'hidden w-16 lg:block' : 'hidden w-64 lg:block'
         }`}
       >
         {content}
@@ -310,7 +305,7 @@ export function SuperAdminSidebar({
             onClick={onClose}
             aria-hidden="true"
           />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-slate-200 bg-white shadow-xl animate-slide-in-right dark:border-slate-800 dark:bg-slate-900">
+          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-slate-200 bg-white shadow-xl animate-slide-in-left dark:border-slate-800 dark:bg-slate-900">
             {content}
           </aside>
         </div>

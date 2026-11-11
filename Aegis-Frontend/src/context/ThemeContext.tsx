@@ -29,6 +29,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    // Keep native form controls / scrollbars in sync with the theme.
+    document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
