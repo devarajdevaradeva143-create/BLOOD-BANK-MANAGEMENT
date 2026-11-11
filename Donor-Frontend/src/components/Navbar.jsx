@@ -13,7 +13,7 @@ import {
 import { useTheme } from "../context/ThemeContext";
 import { useDonorAuth } from "../context/DonorAuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
-import { isNativeApp, webBrand } from "../lib/platform";
+import { isNativeApp } from "../lib/platform";
 import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
@@ -46,7 +46,7 @@ export default function Navbar() {
   ];
 
   function linkClassName({ isActive }) {
-    return `rounded-xl px-3 py-2 text-sm font-medium transition ${
+    return `whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition ${
       isActive
         ? "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300"
         : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -55,8 +55,8 @@ export default function Navbar() {
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex min-h-9 min-w-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
+        <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25 sm:h-9 sm:w-9">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
@@ -65,16 +65,16 @@ export default function Navbar() {
               className={`font-bold tracking-tight text-slate-900 dark:text-white ${
                 native
                   ? "truncate text-[15px] leading-tight min-[380px]:text-base"
-                  : "text-[11px] min-[360px]:text-xs min-[430px]:text-sm sm:text-base whitespace-nowrap"
+                  : "text-[11px] min-[360px]:text-xs min-[430px]:text-sm sm:text-base truncate"
               }`}
             >
-              {native ? t("nav.brand") : webBrand(lang)}
+              Life Saver Blood Bank
             </p>
             <p
               className={`text-slate-500 dark:text-slate-400 ${
                 native
                   ? "block truncate text-[8.5px] leading-tight tracking-tight min-[380px]:text-[9.5px] sm:text-[11px]"
-                  : "hidden whitespace-nowrap text-[11px] min-[430px]:block md:text-xs"
+                  : "hidden truncate text-[11px] min-[430px]:block md:text-xs"
               }`}
             >
               {t("nav.tagline")}

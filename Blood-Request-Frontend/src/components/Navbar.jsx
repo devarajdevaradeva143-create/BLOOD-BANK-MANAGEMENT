@@ -4,7 +4,7 @@ import toast from 'react-hot-toast'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn, logoutUser } from '../lib/auth'
-import { isNativeApp, webBrand } from '../lib/platform'
+import { isNativeApp } from '../lib/platform'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 
@@ -18,7 +18,7 @@ const links = [
 ]
 
 function linkClassName({ isActive }) {
-  return `rounded-lg px-3 py-2 text-sm font-medium transition ${
+  return `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
     isActive
       ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300'
       : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -26,7 +26,7 @@ function linkClassName({ isActive }) {
 }
 
 export default function Navbar() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -47,23 +47,23 @@ export default function Navbar() {
 
   return (
     <nav className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex h-9 min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
+        <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/30">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <p
-              className={`font-bold tracking-tight text-slate-900 sm:hidden dark:text-white ${
-                isNativeApp() ? 'truncate text-base' : 'whitespace-nowrap text-sm'
+              className={`truncate font-bold tracking-tight text-slate-900 sm:hidden dark:text-white ${
+                isNativeApp() ? 'text-base' : 'text-sm'
               }`}
             >
-              {isNativeApp() ? t('app.shortName') : webBrand(lang)}
+              {t('nav.brand')}
             </p>
-            <p className={`hidden text-base font-bold tracking-tight text-slate-900 sm:block dark:text-white ${isNativeApp() ? 'truncate' : 'whitespace-nowrap'}`}>
-              {isNativeApp() ? t('app.name') : webBrand(lang)}
+            <p className={`hidden truncate text-base font-bold tracking-tight text-slate-900 sm:block dark:text-white`}>
+              {t('nav.brand')}
             </p>
-            <p className={`hidden text-[11px] text-slate-500 min-[430px]:block sm:text-xs dark:text-slate-400 ${isNativeApp() ? 'truncate' : 'whitespace-nowrap'}`}>
+            <p className={`block truncate text-[10px] leading-tight text-slate-500 sm:text-xs dark:text-slate-400`}>
               {t('app.tagline')}
             </p>
           </div>
