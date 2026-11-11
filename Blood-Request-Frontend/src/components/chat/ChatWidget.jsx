@@ -275,16 +275,15 @@ export default function ChatWidget() {
               <p className="text-xs text-red-100">{s.subtitle}</p>
             </div>
             <div className="flex items-center gap-1">
-              {native && (
-                <button
-                  onClick={clearChat}
-                  aria-label={s.clear}
-                  title={s.clear}
-                  className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
-                >
-                  <Trash2 className="h-6 w-6" />
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={clearChat}
+                aria-label={s.clear}
+                title={s.clear}
+                className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/20 sm:h-12 sm:w-12"
+              >
+                <Trash2 className="h-5 w-5 sm:h-6 sm:w-6" />
+              </button>
               <button
                 onClick={closeChat}
                 aria-label={s.close}
