@@ -114,11 +114,7 @@ export default function Navbar() {
               <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
-          {!native && (
-            <span className="hidden sm:block">
-              <NotificationBell />
-            </span>
-          )}
+          {!native && <NotificationBell />}
           {isAuthenticated ? (
             <>
               <Link

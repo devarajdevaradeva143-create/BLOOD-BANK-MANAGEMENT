@@ -7,6 +7,7 @@ import { isLoggedIn, logoutUser } from '../lib/auth'
 import { isNativeApp } from '../lib/platform'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
+import NotificationBell from './NotificationBell'
 
 const links = [
   { to: '/', key: 'nav.home', end: true },
@@ -80,6 +81,7 @@ export default function Navbar() {
         <div className="flex h-10 shrink-0 items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
+          {!isNativeApp() && <NotificationBell />}
           {authed ? (
             <>
               <Link
