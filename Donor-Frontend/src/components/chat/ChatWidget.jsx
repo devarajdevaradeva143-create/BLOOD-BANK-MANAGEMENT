@@ -206,7 +206,7 @@ export default function ChatWidget() {
 
   const panelCls = native
     ? "card fixed inset-0 z-[60] flex h-dvh w-full flex-col overflow-hidden rounded-none border-0 shadow-2xl animate-scale-in sm:static sm:z-auto sm:h-[min(82vh,700px)] sm:w-[min(94vw,520px)] sm:rounded-2xl sm:border"
-    : "card flex h-[min(84dvh,700px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in sm:h-[min(85dvh,720px)] sm:w-[min(94vw,520px)] sm:self-end lg:h-[min(85vh,740px)]";
+    : "card flex h-[min(88dvh,740px)] w-full flex-col overflow-hidden shadow-2xl animate-fade-in sm:h-[min(88dvh,760px)] sm:w-[min(94vw,520px)] sm:self-end lg:h-[min(88vh,780px)]";
 
   const containerCls = native
     ? "fixed bottom-[calc(4.5rem+var(--sa-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 lg:bottom-5 lg:left-auto lg:right-5 lg:gap-3"
