@@ -8,5 +8,5 @@ export function isNativeApp() {
 
 /** Legacy web brand (shown in the browser); native apps show their own. */
 export function webBrand(lang) {
-  return lang === 'ta' ? 'எங்கள் இரத்த வங்கி' : 'Our Blood Bank'
+  return lang === 'ta' ? 'லைஃப் சேவர் இரத்த வங்கி' : 'Life Saver Blood Bank'
 }

@@ -1,5 +1,5 @@
 export const en = {
-  'app.name': 'Our Blood Bank',
+  'app.name': 'Life Saver Blood Bank',
   'app.tagline': 'District Admin Portal',
   'app.sub': 'Blood Unit Management System',
 
@@ -668,7 +668,7 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 export const ta: Record<TranslationKey, string> = {
-  'app.name': 'எங்கள் இரத்த வங்கி',
+  'app.name': 'லைஃப் சேவர் இரத்த வங்கி',
   'app.tagline': 'மாவட்ட நிர்வாக போர்ட்டல்',
   'app.sub': 'இரத்த அலகு மேலாண்மை அமைப்பு',
 
