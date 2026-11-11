@@ -204,8 +204,8 @@ export default function LoginPage() {
         <main className="relative z-10 flex flex-1 items-start justify-center px-4 py-4 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14">
           <div className="w-full max-w-[560px] animate-slide-up sm:py-2">
             <div className="rounded-[24px] border border-slate-200/80 bg-white/95 p-5 shadow-xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur min-[380px]:p-6 sm:rounded-[28px] sm:p-10 sm:shadow-2xl lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
-              <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-4 sm:text-left">
-                <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20 sm:flex">
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20 sm:h-16 sm:w-16">
                   <Droplet className="h-7 w-7 text-white" fill="currentColor" />
                 </div>
                 <div className="min-w-0">
