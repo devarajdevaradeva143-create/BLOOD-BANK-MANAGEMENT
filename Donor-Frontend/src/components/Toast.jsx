@@ -20,7 +20,7 @@ export default function Toast() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="fixed right-4 top-20 z-[60] flex w-80 flex-col gap-2"
+      className="fixed right-4 top-[88px] z-[60] flex w-80 flex-col gap-2 sm:top-[84px] lg:top-20"
     >
       {toasts.map((toast) => {
         const Icon = icons[toast.type];

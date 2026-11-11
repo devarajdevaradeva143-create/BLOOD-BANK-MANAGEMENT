@@ -18,7 +18,7 @@ export default function MainLayout() {
         id="app-scroll"
         className={`app-scroll ${native ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0" : ""}`}
       >
-        <main className="min-h-screen pt-16">
+        <main className="min-h-screen pt-[84px] sm:pt-[80px] lg:pt-16">
           <Outlet />
         </main>
         <Footer />
