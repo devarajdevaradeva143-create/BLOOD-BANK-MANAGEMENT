@@ -62,19 +62,19 @@ export default function Navbar() {
           </div>
           <div className="min-w-0">
             <p
-              className={`font-bold tracking-tight text-slate-900 dark:text-white ${
+              className={`truncate font-bold tracking-tight text-slate-900 dark:text-white ${
                 native
-                  ? "truncate text-[15px] leading-tight min-[380px]:text-base"
-                  : "text-[11px] min-[360px]:text-xs min-[430px]:text-sm sm:text-base truncate"
+                  ? "text-[15px] leading-tight min-[380px]:text-base"
+                  : "text-[15px] leading-tight min-[380px]:text-base sm:text-base"
               }`}
             >
               Life Saver Blood Bank
             </p>
             <p
-              className={`text-slate-500 dark:text-slate-400 ${
+              className={`truncate text-slate-500 dark:text-slate-400 ${
                 native
-                  ? "block truncate text-[8.5px] leading-tight tracking-tight min-[380px]:text-[9.5px] sm:text-[11px]"
-                  : "hidden truncate text-[11px] min-[430px]:block md:text-xs"
+                  ? "block text-[8.5px] leading-tight tracking-tight min-[380px]:text-[9.5px] sm:text-[11px]"
+                  : "block text-[8.5px] leading-tight tracking-tight min-[380px]:text-[9.5px] sm:text-[11px] md:text-xs"
               }`}
             >
               {t("nav.tagline")}
