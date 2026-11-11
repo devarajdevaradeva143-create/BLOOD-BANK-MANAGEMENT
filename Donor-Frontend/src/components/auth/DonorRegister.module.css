@@ -640,13 +640,6 @@
     display: none;
   }
 
-  /* Scoped variant — the showcase panel's own `display: flex` lives in
-     DonorLogin.module.css, so scope under .register-page to win the
-     cascade regardless of CSS-module emission order. */
-  .register-page .hide-info-mobile {
-    display: none;
-  }
-
   .register-page {
     height: 100vh;
     height: 100dvh;

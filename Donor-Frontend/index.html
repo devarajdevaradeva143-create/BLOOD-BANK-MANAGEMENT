@@ -3,35 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f8fafc" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Life Saver Blood Bank Management in Tamil Nadu – Donor Registration</title>
-    <script>
-      /* Blocking theme bootstrap — apply the stored/system theme BEFORE the first
-         paint so dark mode never flashes white on load. Mirrors the logic of
-         getInitialTheme() in src/context/ThemeContext.jsx. */
-      (function () {
-        try {
-          var stored = null;
-          try {
-            stored = window.localStorage.getItem("theme");
-          } catch (e) {
-            /* storage blocked (private mode) — fall back to system preference */
-          }
-          var isDark =
-            stored === "light" || stored === "dark"
-              ? stored === "dark"
-              : window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var root = document.documentElement;
-          root.classList.toggle("dark", isDark);
-          /* let native form controls + scrollbars follow the theme */
-          root.style.colorScheme = isDark ? "dark" : "light";
-        } catch (e) {
-          /* ignore — default light theme */
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -42,7 +42,7 @@ export default function OtpDialog({ contact, sending, error, onConfirm, onResend
               onClick={onClose}
               disabled={sending}
               aria-label="Close OTP dialog"
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50 dark:hover:bg-slate-800"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50 dark:hover:bg-slate-800"
             >
               <X className="h-4 w-4" />
             </button>

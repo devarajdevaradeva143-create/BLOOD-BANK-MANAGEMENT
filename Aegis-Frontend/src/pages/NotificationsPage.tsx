@@ -6,7 +6,6 @@ import { listMessages, listNotifications, markNotificationRead } from '../lib/ap
 import type { AppNotification } from '../lib/api';
 import { useUnits } from '../context/UnitContext';
 import { useI18n } from '../i18n/I18nContext';
-import type { TranslationKey } from '../i18n/translations';
 import { daysRemaining, isEffectivelyExpired, isExpiringSoon } from '../utils/expiry';
 import { formatDateTime } from '../utils/format';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -20,8 +19,6 @@ import { Spinner } from '../components/ui/Spinner';
 
 type Filter = 'all' | 'unread';
 
-type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
-
 function typeTone(type: string): 'amber' | 'red' | 'sky' | 'slate' | 'emerald' {
   const t = type.toLowerCase();
   if (t.includes('expir')) return 'amber';
@@ -31,12 +28,12 @@ function typeTone(type: string): 'amber' | 'red' | 'sky' | 'slate' | 'emerald' {
   return 'slate';
 }
 
-function typeLabel(type: string, t: Translate): string {
-  const lower = type.toLowerCase();
-  if (lower.includes('expir')) return t('notifications.typeExpiry');
-  if (lower.includes('fail') || lower === 'test') return t('notifications.typeTesting');
-  if (lower.includes('message') || lower.includes('reply')) return t('notifications.typeMessage');
-  return type || t('notifications.typeInfo');
+function typeLabel(type: string): string {
+  const t = type.toLowerCase();
+  if (t.includes('expir')) return 'Expiry';
+  if (t.includes('fail') || t === 'test') return 'Testing';
+  if (t.includes('message') || t.includes('reply')) return 'Message';
+  return type || 'Info';
 }
 
 function derivedFromUnits(units: BloodUnit[]): AppNotification[] {
@@ -95,7 +92,7 @@ function derivedFromReplies(messages: Message[]): AppNotification[] {
 }
 
 export default function NotificationsPage() {
-  const { t, locale } = useI18n();
+  const { locale } = useI18n();
   const navigate = useNavigate();
   const { units } = useUnits();
 
@@ -216,14 +213,14 @@ export default function NotificationsPage() {
   return (
     <div>
       <PageHeader
-        title={t('notifications.title')}
-        subtitle={t('notifications.subtitle')}
+        title="Notifications"
+        subtitle="Alerts about expiring units, test results, and message replies"
         action={
           <div className="flex items-center gap-2">
             {unreadCount > 0 ? (
-              <Badge tone="red">{t('notifications.unreadBadge', { count: unreadCount })}</Badge>
+              <Badge tone="red">{unreadCount} unread</Badge>
             ) : (
-              <Badge tone="emerald">{t('notifications.allRead')}</Badge>
+              <Badge tone="emerald">All read</Badge>
             )}
             <Button
               variant="outline"
@@ -232,7 +229,7 @@ export default function NotificationsPage() {
               onClick={handleMarkAllRead}
               disabled={unreadCount === 0}
             >
-              {t('notifications.markAllRead')}
+              Mark all read
             </Button>
             <Button
               variant="outline"
@@ -241,21 +238,14 @@ export default function NotificationsPage() {
               onClick={refetch}
               loading={loading && merged.length > 0}
             >
-              {t('notifications.refresh')}
+              Refresh
             </Button>
           </div>
         }
       />
 
       <Card>
-        <CardHeader
-          title={t('notifications.allTitle')}
-          subtitle={
-            filtered.length === 1
-              ? t('notifications.countOne')
-              : t('notifications.count', { count: filtered.length })
-          }
-        />
+        <CardHeader title="All notifications" subtitle={`${filtered.length} notification${filtered.length === 1 ? '' : 's'}`} />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -266,12 +256,12 @@ export default function NotificationsPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder={t('notifications.search')}
+              placeholder="Search notifications"
               className="pl-9"
-              aria-label={t('notifications.search')}
+              aria-label="Search notifications"
             />
           </div>
-          <div className="flex items-center gap-2" role="tablist" aria-label={t('notifications.allTitle')}>
+          <div className="flex items-center gap-2" role="tablist" aria-label="Filter notifications">
             <Button
               variant={filter === 'all' ? 'secondary' : 'outline'}
               size="sm"
@@ -280,7 +270,7 @@ export default function NotificationsPage() {
                 setPage(1);
               }}
             >
-              {t('notifications.filterAll')}
+              All
             </Button>
             <Button
               variant={filter === 'unread' ? 'secondary' : 'outline'}
@@ -290,8 +280,7 @@ export default function NotificationsPage() {
                 setPage(1);
               }}
             >
-              {t('notifications.filterUnread')}
-              {unreadCount > 0 ? ` (${unreadCount})` : ''}
+              Unread{unreadCount > 0 ? ` (${unreadCount})` : ''}
             </Button>
           </div>
         </div>
@@ -301,22 +290,20 @@ export default function NotificationsPage() {
         {loading && merged.length === 0 ? (
           <div className="flex items-center justify-center gap-3 py-12 text-slate-500 dark:text-slate-400">
             <Spinner />
-            <span className="text-sm">{t('notifications.loading')}</span>
+            <span className="text-sm">Loading notifications...</span>
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={<Bell className="h-7 w-7" />}
-            title={
-              filter === 'unread' ? t('notifications.emptyUnread') : t('notifications.empty')
-            }
+            title={filter === 'unread' ? 'No unread notifications' : 'No notifications'}
             hint={
               filter === 'unread'
-                ? t('notifications.emptyUnreadHint')
-                : t('notifications.emptyHint')
+                ? 'You are all caught up.'
+                : 'Expiring units, failed tests, and message replies will appear here.'
             }
             action={
               <Button variant="outline" size="sm" onClick={refetch}>
-                {t('notifications.refresh')}
+                Refresh
               </Button>
             }
           />
@@ -338,9 +325,9 @@ export default function NotificationsPage() {
                     />
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">
-                        <Badge tone={typeTone(n.type)}>{typeLabel(n.type, t)}</Badge>
+                        <Badge tone={typeTone(n.type)}>{typeLabel(n.type)}</Badge>
                         <span className="text-sm font-semibold text-slate-900 dark:text-white">
-                          {n.title || t('notifications.item')}
+                          {n.title || 'Notification'}
                         </span>
                       </span>
                       <span className="mt-1 block truncate text-sm text-slate-600 dark:text-slate-400">
@@ -352,7 +339,7 @@ export default function NotificationsPage() {
                     </span>
                     <span className="hidden shrink-0 items-center gap-1 text-xs font-medium text-slate-400 sm:inline-flex">
                       <Eye className="h-3.5 w-3.5" />
-                      {t('notifications.view')}
+                      View
                     </span>
                   </button>
                 </li>
@@ -361,7 +348,7 @@ export default function NotificationsPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-4 py-3 dark:border-slate-800">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {t('notifications.showing', { count: paged.length, total: filtered.length })}
+                Showing {paged.length} of {filtered.length}
               </span>
               <div className="flex items-center gap-2">
                 <Button
@@ -370,7 +357,7 @@ export default function NotificationsPage() {
                   disabled={safePage <= 1 || loading}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
-                  {t('notifications.back')}
+                  Back
                 </Button>
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {safePage} / {totalPages}
@@ -381,7 +368,7 @@ export default function NotificationsPage() {
                   disabled={safePage >= totalPages || loading}
                   onClick={() => setPage((p) => p + 1)}
                 >
-                  {t('notifications.next')}
+                  Next
                 </Button>
               </div>
             </div>
@@ -392,7 +379,7 @@ export default function NotificationsPage() {
       <Modal
         open={selected !== null}
         onClose={() => setSelected(null)}
-        title={selected?.title || t('notifications.item')}
+        title={selected?.title || 'Notification'}
         subtitle={selected ? formatDateTime(selected.createdAt, locale) : undefined}
         footer={
           <>
@@ -405,18 +392,18 @@ export default function NotificationsPage() {
                   navigate(link);
                 }}
               >
-                {t('notifications.view')}
+                View
               </Button>
             ) : null}
             <Button variant="outline" onClick={() => setSelected(null)}>
-              {t('notifications.close')}
+              Close
             </Button>
           </>
         }
       >
         {selected ? (
           <div className="space-y-4">
-            <Badge tone={typeTone(selected.type)}>{typeLabel(selected.type, t)}</Badge>
+            <Badge tone={typeTone(selected.type)}>{typeLabel(selected.type)}</Badge>
             <p className="whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-300">
               {selected.body || '—'}
             </p>

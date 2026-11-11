@@ -127,7 +127,7 @@ export default function DonorLogin() {
   return (
     <div className={s["login-page"]}>
       {/* LEFT SECTION — blood bank details (welcome screen-la fresh install ku mattum; mobile-la hide) */}
-      <div className={`${s["login-info"]} ${s["hide-info-mobile"]}`}>
+      <div className={isNativeApp() ? `${s["login-info"]} ${s["hide-info-mobile"]}` : s["login-info"]}>
         <span className={s["hero-blob-1"]} aria-hidden="true" />
         <span className={s["hero-blob-2"]} aria-hidden="true" />
         <span className={s["hero-blob-3"]} aria-hidden="true" />

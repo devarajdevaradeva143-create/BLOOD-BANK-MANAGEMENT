@@ -27,6 +27,7 @@ import {
   generateStrongPassword,
   getPasswordStrength,
 } from "../../utils/passwordStrength";
+import { isNativeApp } from "../../lib/platform";
 
 const BENEFITS = [
   { key: "save", Icon: Droplet },
@@ -295,7 +296,7 @@ function DonorRegisterForm() {
   return (
     <div className={`${ls["login-page"]} ${s["register-page"]}`}>
       {/* LEFT SECTION — blood bank details (desktop only; mobile app register page மட்டும்) */}
-      <div className={`${ls["login-info"]} ${s["hide-info-mobile"]}`}>
+      <div className={isNativeApp() ? `${ls["login-info"]} ${s["hide-info-mobile"]}` : ls["login-info"]}>
         <span className={ls["hero-blob-1"]} aria-hidden="true" />
         <span className={ls["hero-blob-2"]} aria-hidden="true" />
         <span className={ls["hero-blob-3"]} aria-hidden="true" />

@@ -3,7 +3,6 @@ import { Droplet, Languages, LogOut, Menu, Moon, Sun } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
-import { NotificationBell } from '../ui/NotificationBell';
 import type { TranslationKey } from '../../i18n/translations';
 
 const TITLE_KEYS: Record<string, TranslationKey> = {
@@ -17,16 +16,16 @@ const TITLE_KEYS: Record<string, TranslationKey> = {
   '/donations': 'donations.title',
   '/donors': 'donors.title',
   '/messages': 'messages.title',
-  '/notifications': 'nav.notifications',
   '/profile': 'profile.title',
   '/settings': 'settings.title',
 };
 
 interface HeaderProps {
   onMenuClick: () => void;
+  collapsed?: boolean;
 }
 
-export function Header({ onMenuClick }: HeaderProps) {
+export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
   const { t, locale, setLocale } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
@@ -46,7 +45,9 @@ export function Header({ onMenuClick }: HeaderProps) {
       <button
         type="button"
         onClick={onMenuClick}
-        className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden"
+        className={`rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${
+          collapsed ? 'hidden' : 'lg:hidden'
+        }`}
         aria-label="Open menu"
       >
         <Menu className="h-5 w-5" />
@@ -54,7 +55,7 @@ export function Header({ onMenuClick }: HeaderProps) {
 
       <Link
         to="/dashboard"
-        className="flex items-center gap-2 lg:hidden"
+        className={`items-center gap-2 ${collapsed ? 'hidden' : 'flex lg:hidden'}`}
         aria-label={t('app.name')}
       >
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-600">
@@ -72,7 +73,7 @@ export function Header({ onMenuClick }: HeaderProps) {
           <button
             type="button"
             onClick={() => setLocale('en')}
-            className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
+            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
               locale === 'en'
                 ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                 : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -84,7 +85,7 @@ export function Header({ onMenuClick }: HeaderProps) {
           <button
             type="button"
             onClick={() => setLocale('ta')}
-            className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
+            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
               locale === 'ta'
                 ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                 : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
@@ -98,7 +99,7 @@ export function Header({ onMenuClick }: HeaderProps) {
         <button
           type="button"
           onClick={() => setLocale(locale === 'en' ? 'ta' : 'en')}
-          className="hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:flex sm:h-9 sm:w-9 sm:items-center sm:justify-center sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:block sm:h-9 sm:w-9 sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
           aria-label={t('settings.language')}
           title={t('settings.language')}
         >
@@ -108,14 +109,12 @@ export function Header({ onMenuClick }: HeaderProps) {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:h-9 sm:w-9 sm:p-0 dark:text-slate-400 dark:hover:bg-slate-800"
           aria-label={theme === 'dark' ? t('settings.light') : t('settings.dark')}
           title={theme === 'dark' ? t('settings.light') : t('settings.dark')}
         >
           {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
         </button>
-
-        <NotificationBell to="/notifications" />
 
         {user ? (
           <div className="flex items-center gap-2 border-l border-slate-200 pl-2 sm:pl-3 dark:border-slate-700">

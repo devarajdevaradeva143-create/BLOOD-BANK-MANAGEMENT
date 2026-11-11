@@ -56,7 +56,7 @@ export default function Navbar() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1500px]">
-        <Link to="/" className="flex min-h-9 min-w-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
+        <Link to="/" className="flex min-h-9 min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/25 sm:h-9 sm:w-9">
             <Droplet className="h-4 w-4" aria-hidden="true" />
           </div>
@@ -96,7 +96,7 @@ export default function Navbar() {
             onClick={toggleLang}
             aria-label={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
             title={lang === "en" ? t("nav.switchToTamil") : t("nav.switchToEnglish")}
-            className="flex h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:px-2.5 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:px-2.5 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{lang === "en" ? "Tamil" : "EN"}</span>
@@ -106,7 +106,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={t("nav.toggleTheme")}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:h-9 sm:w-9 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {theme === "dark" ? (
               <Sun className="h-5 w-5" aria-hidden="true" />
@@ -114,7 +114,11 @@ export default function Navbar() {
               <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
-          {!native && <NotificationBell />}
+          {!native && (
+            <span className="hidden sm:block">
+              <NotificationBell />
+            </span>
+          )}
           {isAuthenticated ? (
             <>
               <Link
@@ -140,7 +144,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition duration-200 hover:bg-slate-50 sm:h-10 sm:w-10 2xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}
@@ -170,6 +174,14 @@ export default function Navbar() {
                 {t(link.key)}
               </NavLink>
             ))}
+            {!native && isAuthenticated && (
+              <div className="flex items-center justify-between rounded-lg px-3 py-2">
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                  {t("nav.notifications")}
+                </span>
+                <NotificationBell onNavigate={() => setOpen(false)} />
+              </div>
+            )}
             {isAuthenticated ? (
               <>
                 <Link

@@ -24,8 +24,8 @@ import {
 } from '../utils/passwordStrength'
 
 const inputCls =
-  'h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900'
-const labelCls = 'mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200'
+  'h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-100'
+const labelCls = 'mb-1.5 block text-xs font-semibold text-[#17324d]'
 const iconCls = 'pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400'
 
 export default function ForgotPassword({ email: initialEmail, onBack }) {
@@ -149,7 +149,7 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
   }
 
   return (
-    <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-15px_rgba(220,38,38,0.25)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
+    <div className="animate-fade-in-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-15px_rgba(220,38,38,0.25)]">
       <div className="h-1.5 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
 
       <div className="px-7 py-8 sm:px-10">
@@ -165,8 +165,8 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
             {t('forgot.eyebrow')}
           </p>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{t('forgot.title')}</h2>
-          <p className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">{t('forgot.subtitle')}</p>
+          <h2 className="mt-1 text-2xl font-bold text-[#102a43]">{t('forgot.title')}</h2>
+          <p className="mt-1 text-[13px] text-[#627b95]">{t('forgot.subtitle')}</p>
         </div>
 
         {/* Steps */}
@@ -179,17 +179,17 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
                     ? 'bg-red-600 text-white shadow-md shadow-red-200'
                     : step > s
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 text-slate-400 dark:bg-slate-800'
+                      : 'bg-slate-100 text-slate-400'
                 }`}
               >
                 {s}
               </span>
               <span
-                className={`text-xs font-semibold ${step === s ? 'text-red-700 dark:text-red-300' : 'text-slate-400'}`}
+                className={`text-xs font-semibold ${step === s ? 'text-red-700' : 'text-slate-400'}`}
               >
                 {s === 1 ? t('forgot.step1') : t('forgot.step2')}
               </span>
-              {s === 1 && <span className="mx-1 h-px w-8 bg-slate-200 dark:bg-slate-700" />}
+              {s === 1 && <span className="mx-1 h-px w-8 bg-slate-200" />}
             </span>
           ))}
         </div>
@@ -215,7 +215,7 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
                 <CircleAlert size={15} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -257,7 +257,7 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
               </div>
             </div>
 
-            <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-xs text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
+            <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-xs text-sky-800">
               <Info size={15} className="mt-0.5 shrink-0" />
               <span>{t('forgot.devHint')}</span>
             </div>
@@ -347,13 +347,13 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
             </div>
 
             {note && (
-              <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700">
                 <CircleCheck size={15} className="mt-0.5 shrink-0" />
                 <span>{note}</span>
               </div>
             )}
             {error && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
                 <CircleAlert size={15} className="mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -378,7 +378,7 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
               type="button"
               onClick={handleSendOtp}
               disabled={loading}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 disabled:opacity-60 dark:border-slate-700 dark:text-slate-300"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 disabled:opacity-60"
             >
               <RotateCcw size={14} />
               {t('forgot.resend')}
@@ -389,7 +389,7 @@ export default function ForgotPassword({ email: initialEmail, onBack }) {
         <button
           type="button"
           onClick={() => onBack(email)}
-          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-50 px-4 py-2.5 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-800 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-50 px-4 py-2.5 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-800"
         >
           <ArrowLeft size={15} />
           {t('forgot.back')}

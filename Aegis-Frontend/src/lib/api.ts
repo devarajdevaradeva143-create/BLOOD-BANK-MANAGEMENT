@@ -779,15 +779,6 @@ export async function listNotifications(
   };
 }
 
-export async function getUnreadNotificationCount(): Promise<number> {
-  const data = await apiFetch<{ unread?: number; count?: number }>(
-    '/api/notifications/unread-count',
-    { auth: true },
-  );
-  const n = typeof data?.unread === 'number' ? data.unread : (data?.count ?? 0);
-  return Number.isFinite(n) && n >= 0 ? n : 0;
-}
-
 export async function markNotificationRead(id: string): Promise<AppNotification> {
   const data = await apiFetch<{ notification?: any } | any>(
     `/api/notifications/${encodeURIComponent(id)}/read`,

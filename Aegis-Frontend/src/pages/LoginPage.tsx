@@ -7,19 +7,15 @@ import {
   EyeOff,
   FlaskConical,
   HeartHandshake,
-  Languages,
   LockKeyhole,
   MapPin,
-  Moon,
   PackageCheck,
   ShieldCheck,
-  Sun,
   TriangleAlert,
   User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n/I18nContext';
-import { useTheme } from '../context/ThemeContext';
 // TEMP-DEMO-LOGIN: frontend-only demo login (no backend).
 import { DEMO_LOGIN_ENABLED } from '../lib/demo';
 import { Button } from '../components/ui/Button';
@@ -31,8 +27,7 @@ import toast from 'react-hot-toast';
 
 export default function LoginPage() {
   const { user, login, demoLogin } = useAuth();
-  const { t, locale, setLocale } = useI18n();
-  const { theme, toggleTheme } = useTheme();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const [staffId, setStaffId] = useState('');
@@ -185,7 +180,7 @@ export default function LoginPage() {
 
         {/* utility bar: brand / trust */}
         <div className="relative z-10 flex shrink-0 items-center gap-3 px-4 pt-3 sm:px-10 sm:pt-5">
-          <div className="flex min-w-0 shrink items-center gap-2.5 lg:hidden">
+          <div className="flex items-center gap-2.5 lg:hidden">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 shadow-md shadow-red-600/25">
               <Droplet className="h-4 w-4 text-white" fill="currentColor" />
             </div>
@@ -202,57 +197,6 @@ export default function LoginPage() {
           <div className="hidden items-center gap-1.5 rounded-full bg-white/80 py-1.5 pl-2.5 pr-3 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 backdrop-blur lg:inline-flex dark:bg-slate-900/80 dark:text-slate-300 dark:ring-slate-800">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             {t('login.secureBadge')}
-          </div>
-
-          {/* language + theme controls — a first-time visitor has no header to
-              use, so they must be reachable right on the login screen */}
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <div className="flex items-center rounded-lg border border-slate-200 bg-white/80 p-0.5 backdrop-blur dark:border-slate-700 dark:bg-slate-800/80">
-              <button
-                type="button"
-                onClick={() => setLocale('en')}
-                className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
-                  locale === 'en'
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-                }`}
-                aria-pressed={locale === 'en'}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale('ta')}
-                className={`rounded-md px-2.5 py-3 text-xs font-semibold transition-colors sm:py-1 ${
-                  locale === 'ta'
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
-                }`}
-                aria-pressed={locale === 'ta'}
-              >
-                TA
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setLocale(locale === 'en' ? 'ta' : 'en')}
-              className="hidden h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-500 backdrop-blur transition-colors hover:bg-white hover:text-slate-700 sm:flex dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-              aria-label={t('settings.language')}
-              title={t('settings.language')}
-            >
-              <Languages className="h-[18px] w-[18px]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-500 backdrop-blur transition-colors hover:bg-white hover:text-slate-700 sm:h-9 sm:w-9 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-              aria-label={theme === 'dark' ? t('settings.light') : t('settings.dark')}
-              title={theme === 'dark' ? t('settings.light') : t('settings.dark')}
-            >
-              {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-            </button>
           </div>
         </div>
 

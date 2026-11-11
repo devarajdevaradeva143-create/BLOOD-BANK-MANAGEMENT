@@ -259,7 +259,7 @@ export default function ChatWidget() {
 
   const containerCls = native
     ? 'fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col items-end gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:gap-3'
-    : 'fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px))] left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5'
+    : 'fixed bottom-0 left-0 right-0 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:left-auto sm:right-5'
 
   const fabCls = native
     ? `${open ? 'hidden sm:flex' : 'flex'} m-2 h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-600/30 transition hover:from-red-500 hover:to-red-600 active:scale-95 sm:m-0 sm:h-16 sm:w-16`
@@ -270,19 +270,21 @@ export default function ChatWidget() {
       {open && (
         <div className={panelCls}>
           <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white sm:pt-3">
-            <div className="min-w-0">
-              <p className="truncate text-base font-bold">{s.title}</p>
-              <p className="truncate text-xs text-red-100">{s.subtitle}</p>
+            <div>
+              <p className="text-base font-bold">{s.title}</p>
+              <p className="text-xs text-red-100">{s.subtitle}</p>
             </div>
-            <div className="flex shrink-0 items-center gap-1">
-              <button
-                onClick={clearChat}
-                aria-label={s.clear}
-                title={s.clear}
-                className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
-              >
-                <Trash2 className="h-6 w-6" />
-              </button>
+            <div className="flex items-center gap-1">
+              {native && (
+                <button
+                  onClick={clearChat}
+                  aria-label={s.clear}
+                  title={s.clear}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl hover:bg-white/20"
+                >
+                  <Trash2 className="h-6 w-6" />
+                </button>
+              )}
               <button
                 onClick={closeChat}
                 aria-label={s.close}
@@ -312,7 +314,7 @@ export default function ChatWidget() {
                     onClick={() => readAloud(m.content, i)}
                     aria-label={speakingKey === i ? s.stopRead : s.read}
                     title={speakingKey === i ? s.stopRead : s.read}
-                    className={`ml-1 flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full transition ${
+                    className={`ml-1 flex h-8 w-8 shrink-0 items-center justify-center self-end rounded-full transition ${
                       speakingKey === i
                         ? 'bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400'
                         : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300'
@@ -364,7 +366,7 @@ export default function ChatWidget() {
                   aria-label={listening ? s.listening : s.voice}
                   title={listening ? s.listening : s.voice}
                   aria-pressed={listening}
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl p-3 transition ${
+                  className={`shrink-0 rounded-xl p-2.5 transition ${
                     listening
                       ? 'bg-red-600 text-white animate-pulse'
                       : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
