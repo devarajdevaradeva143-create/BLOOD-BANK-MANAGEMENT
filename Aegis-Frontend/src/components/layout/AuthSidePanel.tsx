@@ -40,7 +40,7 @@ export default function AuthSidePanel({
 }: AuthSidePanelProps) {
   return (
     <div
-      className={`relative hidden w-full overflow-hidden bg-gradient-to-br ${gradientClass} lg:flex lg:min-h-screen lg:w-[52%] lg:items-center lg:justify-center lg:p-10 xl:p-14`}
+      className={`relative flex w-full overflow-hidden bg-gradient-to-br ${gradientClass} px-5 py-8 sm:px-8 sm:py-10 lg:min-h-screen lg:w-[52%] lg:items-center lg:justify-center lg:p-10 xl:p-14`}
     >
       {/* premium décor */}
       <div

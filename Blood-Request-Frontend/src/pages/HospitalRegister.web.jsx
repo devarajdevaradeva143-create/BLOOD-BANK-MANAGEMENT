@@ -169,7 +169,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
   }
 
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-white pt-[var(--sa-top)]">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-white pt-[var(--sa-top)] lg:flex-row">
       <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       {/* ================= LEFT SECTION (same blood bank details as login) ================= */}
       <AuthSidePanel />

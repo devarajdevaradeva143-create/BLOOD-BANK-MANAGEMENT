@@ -11,8 +11,8 @@ import { isNativeApp, webBrand } from '../lib/platform'
 
 export default function AuthSidePanel({ showOnMobile = true }) {
   const { t, lang } = useLanguage()
-  // Web (browser): side panel hidden below lg — same as the legacy web UI.
-  const mobileVisible = showOnMobile && isNativeApp()
+  // Native app pages can hide the panel on small screens; web (browser) should show it on mobile web when enabled.
+  const mobileVisible = showOnMobile
 
   const features = [
     { icon: Siren, title: t('side.f1Title'), text: t('side.f1Text') },
