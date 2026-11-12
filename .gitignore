@@ -148,3 +148,6 @@ dump-*/
 *.pem
 .wrangler/
 .dev.vars
+
+# Root-level design/source images (kept locally, not part of any app build)
+/*.png
