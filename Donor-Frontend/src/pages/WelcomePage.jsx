@@ -3,18 +3,18 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { SystemBarType, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useDonorAuth } from "../context/DonorAuthContext";
-import { isWelcomeSeen, markWelcomeSeen } from "../lib/firstRun";
+import { markWelcomeSeen } from "../lib/firstRun";
 import { isNativeApp } from "../lib/platform";
 import welcomePoster from "../assets/welcome-poster.png";
 
 /**
- * First-launch welcome screen — the Donor App poster shown ONCE per fresh
- * install. The poster's baked-in "Get Started" and "Already a Donor? Sign In"
- * controls have real buttons overlaid on top so they actually work.
+ * Welcome screen — the Donor App poster shown whenever the native app opens
+ * and the donor is not signed in. The poster's baked-in "Get Started" and
+ * "Already a Donor? Sign In" controls have real buttons overlaid on top so
+ * they actually work.
  *
- * The poster is portrait artwork (1280 × 1904) while phones are much taller
- * (9:20+), so we fill the screen height and let the sides crop instead of
- * showing large white bands above/below the artwork.
+ * The poster artwork (841 × 1870) already matches a tall phone screen, so it
+ * fills the whole display edge-to-edge with no cropping or upscaling.
  */
 export default function WelcomePage() {
   const { t } = useLanguage();
@@ -33,9 +33,9 @@ export default function WelcomePage() {
     };
   }, []);
 
-  // Already welcomed (or signed in) — never show this again.
-  // Web browsers go straight to login (legacy behavior).
-  if (isWelcomeSeen() || !isNativeApp()) {
+  // Signed-in donors never need the onboarding screen; web browsers keep the
+  // legacy straight-to-login behaviour.
+  if (isAuthenticated || !isNativeApp()) {
     return <Navigate to={isAuthenticated ? "/" : "/login"} replace />;
   }
 
@@ -49,7 +49,7 @@ export default function WelcomePage() {
       <div
         className="absolute left-1/2 top-0 -translate-x-1/2"
         style={{
-          aspectRatio: "1280 / 1904",
+          aspectRatio: "841 / 1870",
           height: "100dvh",
         }}
       >
@@ -66,7 +66,7 @@ export default function WelcomePage() {
           onClick={() => go("/register")}
           aria-label={t("welcome.getStarted")}
           className="absolute touch-manipulation rounded-full transition active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: "22.5%", top: "80.5%", width: "55%", height: "7.7%" }}
+          style={{ left: "17.25%", top: "79.95%", width: "65.4%", height: "5.35%" }}
         />
 
         {/* Real hotspot over "Already a Donor? Sign In" */}
@@ -75,7 +75,7 @@ export default function WelcomePage() {
           onClick={() => go("/login")}
           aria-label={t("welcome.signIn")}
           className="absolute touch-manipulation rounded-full transition active:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: "30%", top: "88.4%", width: "40%", height: "4.6%" }}
+          style={{ left: "56.9%", top: "86%", width: "14%", height: "4.5%" }}
         />
       </div>
     </div>

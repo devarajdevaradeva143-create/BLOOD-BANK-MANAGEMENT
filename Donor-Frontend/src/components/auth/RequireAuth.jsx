@@ -1,6 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useDonorAuth } from "../../context/DonorAuthContext";
-import { isWelcomeSeen } from "../../lib/firstRun";
 import { isNativeApp } from "../../lib/platform";
 
 export default function RequireAuth() {
@@ -8,11 +7,11 @@ export default function RequireAuth() {
   const location = useLocation();
 
   if (!isAuthenticated) {
-    // Native fresh install → welcome/onboarding screen first; otherwise straight to login.
-    const fresh = isNativeApp() && !isWelcomeSeen();
+    // Native app → always start on the welcome/onboarding screen;
+    // web browsers keep the legacy straight-to-login behaviour.
     return (
       <Navigate
-        to={fresh ? "/welcome" : "/login"}
+        to={isNativeApp() ? "/welcome" : "/login"}
         replace
         state={{ from: location }}
       />

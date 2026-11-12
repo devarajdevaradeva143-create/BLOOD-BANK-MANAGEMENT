@@ -3,20 +3,18 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { SystemBarType, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn } from '../lib/auth'
-import { isWelcomeSeen, markWelcomeSeen } from '../lib/firstRun'
+import { markWelcomeSeen } from '../lib/firstRun'
 import { isNativeApp } from '../lib/platform'
 import welcomePoster from '../assets/welcome-poster.png'
 
 /**
- * First-launch welcome screen — the Blood Request App poster shown ONCE per
- * fresh install (Android wipes app data on uninstall ⇒ shown again). The
- * poster's baked-in "Get Started" and "Sign In" controls have real buttons
- * overlaid on top so they actually work.
+ * Welcome screen — the Blood Request App poster shown whenever the native app
+ * opens and the user is not signed in. The poster's baked-in "Get Started"
+ * and "Sign In" controls have real buttons overlaid on top so they work.
  *
- * The poster is portrait artwork (720 × 1080) while phones are much taller
- * (9:20+), so we fill the available height and let the sides crop instead of
- * showing large white bands above/below the artwork. The top of this poster
- * is near-white, so the status-bar icons must stay dark.
+ * The poster artwork (841 × 1870) already matches a tall phone screen, so it
+ * fills the whole display edge-to-edge with no cropping or upscaling. The top
+ * of this poster is near-white, so the status-bar icons must stay dark.
  */
 export default function WelcomePage() {
   const { t } = useLanguage()
@@ -32,9 +30,9 @@ export default function WelcomePage() {
     }
   }, [])
 
-  // Already welcomed (or signed in) — never show this again.
-  if (isWelcomeSeen()) {
-    return <Navigate to={isLoggedIn() ? '/' : '/hospital/login'} replace />
+  // Signed-in users never need the onboarding screen.
+  if (isLoggedIn()) {
+    return <Navigate to="/" replace />
   }
 
   const go = (path) => {
@@ -45,10 +43,10 @@ export default function WelcomePage() {
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-white">
       <div
-        className="absolute left-1/2 top-[var(--sa-top)] -translate-x-1/2"
+        className="absolute left-1/2 top-0 -translate-x-1/2"
         style={{
-          aspectRatio: '720 / 1080',
-          height: 'calc(100dvh - var(--sa-top) - var(--sa-bottom))',
+          aspectRatio: '841 / 1870',
+          height: '100dvh',
         }}
       >
         <img
@@ -64,7 +62,7 @@ export default function WelcomePage() {
           onClick={() => go('/hospital/register')}
           aria-label={t('welcome.getStarted')}
           className="absolute touch-manipulation rounded-full transition active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: '21%', top: '82.2%', width: '58%', height: '6.2%' }}
+          style={{ left: '21.3%', top: '84.75%', width: '57.2%', height: '4.8%' }}
         />
 
         {/* Real hotspot over "Already have an account? Sign In" */}
@@ -73,7 +71,7 @@ export default function WelcomePage() {
           onClick={() => go('/hospital/login')}
           aria-label={t('welcome.signIn')}
           className="absolute touch-manipulation rounded-full transition active:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: '28%', top: '89.9%', width: '44%', height: '4.8%' }}
+          style={{ left: '61.2%', top: '90%', width: '14%', height: '4.5%' }}
         />
       </div>
     </div>
