@@ -138,7 +138,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] lg:flex-row dark:bg-slate-950">
+    <div className="relative flex min-h-dvh flex-col bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] lg:flex-row lg:pt-0 dark:bg-slate-950">
       <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       <AuthSidePanel
         eyebrow="District Admin Portal"
@@ -164,7 +164,7 @@ export default function LoginPage() {
         secureNote={t('login.secure')}
       />
 
-      <div className="relative flex w-full flex-1 flex-col lg:w-[48%]">
+      <div className="relative flex w-full flex-1 flex-col lg:w-[48%] lg:pt-[var(--sa-top)]">
         {/* soft professional backdrop */}
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900"
