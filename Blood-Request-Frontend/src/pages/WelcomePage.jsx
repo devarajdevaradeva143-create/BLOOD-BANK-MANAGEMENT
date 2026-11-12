@@ -1,7 +1,10 @@
+import { useEffect } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import { SystemBarType, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import { useLanguage } from '../context/useLanguage'
 import { isLoggedIn } from '../lib/auth'
 import { isWelcomeSeen, markWelcomeSeen } from '../lib/firstRun'
+import { isNativeApp } from '../lib/platform'
 import welcomePoster from '../assets/welcome-poster.png'
 
 /**
@@ -10,11 +13,24 @@ import welcomePoster from '../assets/welcome-poster.png'
  * poster's baked-in "Get Started" and "Sign In" controls have real buttons
  * overlaid on top so they actually work.
  *
- * Poster is 720 × 1080 (2:3) — hotspot offsets are percentages of the image.
+ * The poster is portrait artwork (720 × 1080) while phones are much taller
+ * (9:20+), so we fill the available height and let the sides crop instead of
+ * showing large white bands above/below the artwork. The top of this poster
+ * is near-white, so the status-bar icons must stay dark.
  */
 export default function WelcomePage() {
   const { t } = useLanguage()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!isNativeApp()) return undefined
+    SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.StatusBar }).catch(() => {})
+    SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.NavigationBar }).catch(() => {})
+    return () => {
+      SystemBars.setStyle({ style: SystemBarsStyle.Default, bar: SystemBarType.StatusBar }).catch(() => {})
+      SystemBars.setStyle({ style: SystemBarsStyle.Default, bar: SystemBarType.NavigationBar }).catch(() => {})
+    }
+  }, [])
 
   // Already welcomed (or signed in) — never show this again.
   if (isWelcomeSeen()) {
@@ -27,12 +43,12 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="flex h-dvh w-full items-center justify-center overflow-hidden bg-white pt-[var(--sa-top)] pb-[var(--sa-bottom)]">
+    <div className="relative h-dvh w-full overflow-hidden bg-white">
       <div
-        className="relative max-h-full max-w-full"
+        className="absolute left-1/2 top-[var(--sa-top)] -translate-x-1/2"
         style={{
           aspectRatio: '720 / 1080',
-          width: 'min(100vw, calc((100dvh - var(--sa-top) - var(--sa-bottom)) * 720 / 1080))',
+          height: 'calc(100dvh - var(--sa-top) - var(--sa-bottom))',
         }}
       >
         <img
@@ -48,7 +64,7 @@ export default function WelcomePage() {
           onClick={() => go('/hospital/register')}
           aria-label={t('welcome.getStarted')}
           className="absolute touch-manipulation rounded-full transition active:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: '21%', top: '83.5%', width: '58%', height: '6.7%' }}
+          style={{ left: '21%', top: '82.2%', width: '58%', height: '6.2%' }}
         />
 
         {/* Real hotspot over "Already have an account? Sign In" */}
@@ -57,7 +73,7 @@ export default function WelcomePage() {
           onClick={() => go('/hospital/login')}
           aria-label={t('welcome.signIn')}
           className="absolute touch-manipulation rounded-full transition active:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-          style={{ left: '28%', top: '90%', width: '44%', height: '5%' }}
+          style={{ left: '28%', top: '89.9%', width: '44%', height: '4.8%' }}
         />
       </div>
     </div>

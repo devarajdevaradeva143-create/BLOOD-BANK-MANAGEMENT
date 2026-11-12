@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { SystemBarType, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useDonorAuth } from "../context/DonorAuthContext";
 import { isWelcomeSeen, markWelcomeSeen } from "../lib/firstRun";
@@ -9,11 +11,27 @@ import welcomePoster from "../assets/welcome-poster.png";
  * First-launch welcome screen — the Donor App poster shown ONCE per fresh
  * install. The poster's baked-in "Get Started" and "Already a Donor? Sign In"
  * controls have real buttons overlaid on top so they actually work.
+ *
+ * The poster is portrait artwork (1280 × 1904) while phones are much taller
+ * (9:20+), so we fill the screen height and let the sides crop instead of
+ * showing large white bands above/below the artwork.
  */
 export default function WelcomePage() {
   const { t } = useLanguage();
   const { isAuthenticated } = useDonorAuth();
   const navigate = useNavigate();
+
+  // The poster's top corners are deep red, so the status-bar icons must be
+  // light while this screen is visible. Restore the app default on leave.
+  useEffect(() => {
+    if (!isNativeApp()) return undefined;
+    SystemBars.setStyle({ style: SystemBarsStyle.Dark, bar: SystemBarType.StatusBar }).catch(() => {});
+    SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.NavigationBar }).catch(() => {});
+    return () => {
+      SystemBars.setStyle({ style: SystemBarsStyle.Default, bar: SystemBarType.StatusBar }).catch(() => {});
+      SystemBars.setStyle({ style: SystemBarsStyle.Default, bar: SystemBarType.NavigationBar }).catch(() => {});
+    };
+  }, []);
 
   // Already welcomed (or signed in) — never show this again.
   // Web browsers go straight to login (legacy behavior).
@@ -27,12 +45,12 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className="flex h-dvh w-full items-center justify-center overflow-hidden bg-white pt-[var(--sa-top)] pb-[var(--sa-bottom)]">
+    <div className="relative h-dvh w-full overflow-hidden bg-white">
       <div
-        className="relative max-h-full max-w-full"
+        className="absolute left-1/2 top-0 -translate-x-1/2"
         style={{
           aspectRatio: "1280 / 1904",
-          width: "min(100vw, calc((100dvh - var(--sa-top) - var(--sa-bottom)) * 1280 / 1904))",
+          height: "100dvh",
         }}
       >
         <img
