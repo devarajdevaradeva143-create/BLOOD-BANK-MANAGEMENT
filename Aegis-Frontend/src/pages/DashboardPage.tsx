@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { CircleCheck, CircleX, Droplets, FlaskConical, History, PlusCircle, TestTubes, TriangleAlert } from 'lucide-react';
+import { CircleCheck, CircleX, Droplets, FlaskConical, History, TriangleAlert } from 'lucide-react';
 import { useUnits } from '../context/UnitContext';
 import { useI18n } from '../i18n/I18nContext';
 import type { TranslationKey } from '../i18n/translations';
@@ -126,25 +126,6 @@ export default function DashboardPage() {
         })}
       </div>
 
-      <div className="mt-5 hidden flex-wrap items-center gap-3 md:flex">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {t('dash.quickActions')}
-        </p>
-        <Link
-          to="/units/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
-        >
-          <PlusCircle className="h-4 w-4" />
-          {t('dash.addUnit')}
-        </Link>
-        <Link
-          to="/testing"
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-950"
-        >
-          <TestTubes className="h-4 w-4" />
-          {t('dash.runTesting')}
-        </Link>
-      </div>
 
       <Card className="mt-5">
         <CardHeader

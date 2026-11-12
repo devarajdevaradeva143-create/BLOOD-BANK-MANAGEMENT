@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import {
   Activity,
-  ArrowRight,
   Building,
   ClipboardList,
   Database,
@@ -398,31 +397,6 @@ export default function DashboardPage() {
             </Card>
           </div>
 
-          <Card className="mt-4 lg:hidden">
-            <CardHeader
-              icon={<ArrowRight className="h-4.5 w-4.5" />}
-              title={t('admin.dash.quickActions')}
-            />
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {[
-                { to: '/superadmin/approvals', label: 'Hospital Approvals' },
-                { to: '/superadmin/requests', label: 'Blood Requests' },
-                { to: '/superadmin/reports', label: 'Reports' },
-              ].map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-red-200 hover:bg-red-50 dark:border-slate-700 dark:text-slate-200 dark:hover:border-red-900 dark:hover:bg-red-950/40"
-                >
-                  <span>{link.label}</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400">
-                    {t('admin.dash.viewAll')}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </Card>
         </>
       )}
     </div>

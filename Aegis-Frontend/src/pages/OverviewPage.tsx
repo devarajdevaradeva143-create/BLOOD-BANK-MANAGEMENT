@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
 import {
   Activity,
   Building2,
@@ -208,25 +207,6 @@ export default function OverviewPage() {
             })}
           </div>
 
-          <div className="mt-5 hidden flex-wrap items-center gap-3 md:flex">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              {t('dash.quickActions')}
-            </p>
-            <Link
-              to="/hospitals"
-              className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
-            >
-              <Building2 className="h-4 w-4" />
-              View hospitals
-            </Link>
-            <Link
-              to="/requests"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:ring-offset-slate-950"
-            >
-              <ClipboardList className="h-4 w-4" />
-              View requests
-            </Link>
-          </div>
 
           <Card className="mt-5">
             <CardHeader
