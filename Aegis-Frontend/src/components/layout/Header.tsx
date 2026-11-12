@@ -64,9 +64,9 @@ export function Header({ onMenuClick, collapsed = false }: HeaderProps) {
           </div>
         </Link>
 
-        <div className="hidden min-w-0 lg:block">
+        <div className="min-w-0 flex-1 sm:flex-none lg:block">
           <h2 className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h2>
-          <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">{t('app.sub')}</p>
+          <p className="hidden truncate text-[11px] text-slate-400 dark:text-slate-500 lg:block">{t('app.sub')}</p>
         </div>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
