@@ -10,7 +10,11 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        // Always start the WebView from the app's start URL. Restoring the
+        // saved bridge state would reopen the last visited route without
+        // re-running the JS entry point, so the welcome screen would be
+        // skipped on relaunch.
+        super.onCreate(null);
         // Hide the Android WebView's native scroll indicator for a cleaner UI.
         // Scrolling itself still works.
         hideWebViewScrollbars(findViewById(android.R.id.content));
