@@ -144,12 +144,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div
-      className={`relative flex flex-col bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] dark:bg-slate-950 lg:flex-row lg:pt-0 ${
-        /* Mobile app: no page scroll — everything fits the viewport */
-        isNativeApp ? 'h-dvh overflow-hidden' : 'min-h-dvh'
-      }`}
-    >
+    <div className="relative flex h-dvh flex-col overflow-hidden bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] dark:bg-slate-950 lg:flex-row lg:pt-0">
       <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
       {/* Side panel (blood bank org details) — web-la mattum. Mobile app-la remove. */}
       {!isNativeApp && (
@@ -216,11 +211,7 @@ export default function LoginPage() {
         </div>
 
         {/* form — normal outer page scroll */}
-        <main
-          className={`relative z-10 flex flex-1 items-center justify-center px-4 py-2 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14 ${
-            isNativeApp ? 'min-h-0' : ''
-          }`}
-        >
+        <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-4 py-2 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14 [@media(max-height:900px)]:py-3">
           <div className="w-full max-w-[560px] animate-slide-up sm:py-2">
             <div className={`rounded-[24px] border border-slate-200/80 bg-white/95 shadow-xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur sm:rounded-[28px] sm:p-10 sm:shadow-2xl lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5 ${isNativeApp ? 'p-4' : 'p-5 min-[380px]:p-6'}`}>
               <div className="flex flex-col items-center gap-3 text-center">

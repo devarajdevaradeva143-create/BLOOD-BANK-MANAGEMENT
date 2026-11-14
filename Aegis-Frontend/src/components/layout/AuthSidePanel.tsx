@@ -40,7 +40,7 @@ export default function AuthSidePanel({
 }: AuthSidePanelProps) {
   return (
     <div
-      className={`relative flex w-full overflow-hidden bg-gradient-to-br ${gradientClass} px-5 py-8 sm:px-8 sm:py-10 lg:min-h-dvh lg:w-[52%] lg:items-center lg:justify-center lg:p-10 xl:p-14`}
+      className={`relative hidden w-full overflow-hidden bg-gradient-to-br ${gradientClass} px-5 py-8 sm:px-8 sm:py-10 lg:flex lg:min-h-dvh lg:max-h-dvh lg:w-[52%] lg:items-center lg:justify-center lg:p-10 xl:p-14 [@media(max-height:880px)]:lg:p-6 [@media(max-height:880px)]:xl:p-8`}
     >
       {/* premium décor */}
       <div
@@ -72,7 +72,7 @@ export default function AuthSidePanel({
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-md py-6">
+      <div className="relative w-full max-w-md py-6 [@media(max-height:880px)]:py-2">
         {/* org header */}
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-red-700 shadow-xl shadow-black/25 ring-1 ring-white/40">
@@ -91,19 +91,19 @@ export default function AuthSidePanel({
         </div>
 
         {/* headline */}
-        <div className="mt-8">
+        <div className="mt-8 [@media(max-height:880px)]:mt-4">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-red-200/90">
             <span className="h-px w-6 bg-red-300/60" aria-hidden="true" />
             {eyebrow}
           </p>
-          <h1 className="mt-3 text-[26px] font-bold leading-[1.25] tracking-tight text-white">
+          <h1 className="mt-3 text-[26px] font-bold leading-[1.25] tracking-tight text-white [@media(max-height:880px)]:mt-2 [@media(max-height:880px)]:text-[20px]">
             {headline}
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-red-50/85">{description}</p>
         </div>
 
         {/* stats */}
-        <div className="mt-7 grid grid-cols-2 gap-3" aria-live="polite">
+        <div className="mt-7 grid grid-cols-2 gap-3 [@media(max-height:880px)]:mt-4 [@media(max-height:880px)]:gap-2" aria-live="polite">
           {isLoading
             ? Array.from({ length: 4 }).map((_, i) => (
                 <div
@@ -118,10 +118,10 @@ export default function AuthSidePanel({
             : stats.map((s) => (
                 <div
                   key={s.label}
-                  className="group rounded-2xl bg-white/[0.09] p-3.5 ring-1 ring-white/15 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.14] hover:ring-white/25 hover:shadow-lg hover:shadow-black/20"
+                  className="group rounded-2xl bg-white/[0.09] p-3.5 ring-1 ring-white/15 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.14] hover:ring-white/25 hover:shadow-lg hover:shadow-black/20 [@media(max-height:880px)]:p-2.5"
                 >
                   <s.icon className="h-4 w-4 text-red-100" />
-                  <p className="mt-2.5 text-[17px] font-bold leading-none tracking-tight text-white">
+                  <p className="mt-2.5 text-[17px] font-bold leading-none tracking-tight text-white [@media(max-height:880px)]:mt-1.5 [@media(max-height:880px)]:text-[15px]">
                     {s.value}
                   </p>
                   <p className="mt-1.5 text-[11px] font-medium leading-tight text-red-100/80">
@@ -132,7 +132,7 @@ export default function AuthSidePanel({
         </div>
 
         {/* trust points */}
-        <ul className="mt-7 space-y-2.5 border-t border-white/15 pt-6">
+        <ul className="mt-7 space-y-2.5 border-t border-white/15 pt-6 [@media(max-height:880px)]:mt-4 [@media(max-height:880px)]:space-y-1.5 [@media(max-height:880px)]:pt-4">
           {features.map((f) => (
             <li key={f} className="flex items-start gap-2.5 text-[13px] text-red-50/90">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 ring-1 ring-emerald-300/30">
@@ -144,7 +144,7 @@ export default function AuthSidePanel({
         </ul>
 
         {/* helpline + secure */}
-        <div className="mt-7 flex items-center gap-3 rounded-2xl bg-black/30 p-3.5 ring-1 ring-white/15 backdrop-blur-md shadow-lg shadow-black/20">
+        <div className="mt-7 flex items-center gap-3 rounded-2xl bg-black/30 p-3.5 ring-1 ring-white/15 backdrop-blur-md shadow-lg shadow-black/20 [@media(max-height:880px)]:mt-4 [@media(max-height:880px)]:p-2.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-white/25 to-white/10 ring-1 ring-white/20">
             <PhoneCall className="h-4 w-4 text-white" />
           </div>
@@ -160,7 +160,7 @@ export default function AuthSidePanel({
           </div>
         </div>
 
-        <p className="mt-5 flex items-center gap-2 text-[11px] font-medium text-red-100/70">
+        <p className="mt-5 flex items-center gap-2 text-[11px] font-medium text-red-100/70 [@media(max-height:880px)]:mt-3">
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" />
           {secureNote}
         </p>
