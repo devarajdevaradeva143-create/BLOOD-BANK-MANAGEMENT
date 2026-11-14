@@ -151,3 +151,6 @@ dump-*/
 
 # Root-level design/source images (kept locally, not part of any app build)
 /*.png
+
+# OpenCode agent configs (local only, not part of the repo)
+/opencode agent/
