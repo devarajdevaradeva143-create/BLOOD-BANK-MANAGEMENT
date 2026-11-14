@@ -1,4 +1,11 @@
 import { Toaster } from 'react-hot-toast';
+import { isNativeApp } from '../lib/platform';
+
+// Mobile app (Capacitor)-la status bar area 0..--sa-top cover aagirukanum,
+// adhanala toast-a safe-area keezha start pannanum. Web-la apdiye 16px.
+const containerStyle = isNativeApp
+  ? { top: 'calc(var(--sa-top, 0px) + 10px)', right: 12 }
+  : { top: 16, right: 16 };
 
 export function AppToaster() {
   return (
@@ -6,7 +13,7 @@ export function AppToaster() {
       position="top-right"
       reverseOrder={false}
       gutter={8}
-      containerStyle={{ top: 16, right: 16 }}
+      containerStyle={containerStyle}
       toastOptions={{
         duration: 4000,
         removeDelay: 1000,

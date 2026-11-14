@@ -617,6 +617,7 @@ export const en = {
   'admin.settings.security': 'Security (demo)',
   'admin.settings.twoFactor': 'Two-factor authentication',
   'admin.settings.sessionTimeout': 'Session timeout (minutes)',
+  'admin.settings.saved': 'Settings saved',
 
   'messages.title': 'Messages',
   'messages.subtitle': 'Messages to Super Admin',
@@ -1286,6 +1287,7 @@ export const ta: Record<TranslationKey, string> = {
   'admin.settings.security': 'பாதுகாப்பு (டெமோ)',
   'admin.settings.twoFactor': 'இரட்டை காரணி அங்கீகாரம்',
   'admin.settings.sessionTimeout': 'அமர்வு காலாவதி (நிமிடங்கள்)',
+  'admin.settings.saved': 'அமைப்புகள் சேமிக்கப்பட்டது',
 
   'messages.title': 'செய்திகள்',
   'messages.subtitle': 'சூப்பர் அட்மினுக்கு செய்திகள்',

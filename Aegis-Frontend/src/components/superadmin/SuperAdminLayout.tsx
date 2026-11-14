@@ -70,7 +70,7 @@ export function SuperAdminLayout() {
         collapsed={collapsed}
         onToggleCollapse={toggleCollapse}
       />
-      <div className={`transition-[padding] duration-200 ${collapsed ? 'pl-16' : 'lg:pl-64'}`}>
+      <div className={`pt-[var(--sa-top)] transition-[padding] duration-200 ${collapsed ? 'pl-16' : 'lg:pl-64'}`}>
         <div className="sticky top-[var(--sa-top)] z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
           <header className="flex h-16 items-center gap-3 px-4 sm:px-6">
             <button

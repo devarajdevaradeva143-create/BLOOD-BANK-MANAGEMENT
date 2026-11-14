@@ -39,7 +39,7 @@ export function Layout() {
         onToggleCollapse={toggleCollapse}
       />
       <div
-        className={`transition-[padding] duration-200 ${
+        className={`pt-[var(--sa-top)] transition-[padding] duration-200 ${
           collapsed ? 'pl-16' : 'lg:pl-64'
         }`}
       >

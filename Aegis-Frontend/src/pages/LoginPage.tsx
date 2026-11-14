@@ -21,6 +21,7 @@ import { DEMO_LOGIN_ENABLED } from '../lib/demo';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import AuthSidePanel from '../components/layout/AuthSidePanel';
+import { isNativeApp } from '../lib/platform';
 import { getPublicStats, type PublicStats } from '../lib/api';
 import { DISTRICTS } from '../data/constants';
 import toast from 'react-hot-toast';
@@ -44,7 +45,12 @@ export default function LoginPage() {
 
   // Public network stats for the side panel — backend reachable na live numbers,
   // illana neutral placeholder. No hardcoded marketing figures.
+  // Mobile app (Capacitor)-la side panel illama irukanum, adhanala fetch skip.
   useEffect(() => {
+    if (isNativeApp) {
+      setStatsLoading(false);
+      return;
+    }
     let cancelled = false;
     setStatsLoading(true);    getPublicStats()
       .then((s) => {
@@ -138,31 +144,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] lg:flex-row lg:pt-0 dark:bg-slate-950">
+    <div
+      className={`relative flex flex-col bg-slate-100 pb-[var(--sa-bottom)] pt-[var(--sa-top)] dark:bg-slate-950 lg:flex-row lg:pt-0 ${
+        /* Mobile app: no page scroll — everything fits the viewport */
+        isNativeApp ? 'h-dvh overflow-hidden' : 'min-h-dvh'
+      }`}
+    >
       <div className="fixed inset-x-0 top-0 z-[60] h-[var(--sa-top)] bg-black" aria-hidden="true" />
-      <AuthSidePanel
-        eyebrow="District Admin Portal"
-        orgName={t('app.name')}
-        orgSub={t('app.sub')}
-        headline={t('app.tagline')}
-        description={t('login.subtitle')}
-        isLoading={statsLoading}
-        stats={[
-          { icon: MapPin, value: String(DISTRICTS.length), label: 'Districts Covered' },
-          { icon: Droplet, value: fmt(liveStats?.availableUnits), label: 'Units Available' },
-          { icon: HeartHandshake, value: fmt(liveStats?.livesSupported), label: 'Lives Supported' },
-          { icon: PackageCheck, value: fmt(liveStats?.fulfilledUnits), label: 'Requests Fulfilled' },
-        ]}
-        features={[
-          'District-scoped admin access with secure PIN login',
-          'Donor map with home-collection trip planning',
-          'Tamil + English support for district admins',
-        ]}
-        helplineLabel="Emergency Helpline"
-        helplineValue="104 • Toll Free"
-        location="Chennai, TN"
-        secureNote={t('login.secure')}
-      />
+      {/* Side panel (blood bank org details) — web-la mattum. Mobile app-la remove. */}
+      {!isNativeApp && (
+        <AuthSidePanel
+          eyebrow="District Admin Portal"
+          orgName={t('app.name')}
+          orgSub={t('app.sub')}
+          headline={t('app.tagline')}
+          description={t('login.subtitle')}
+          isLoading={statsLoading}
+          stats={[
+            { icon: MapPin, value: String(DISTRICTS.length), label: 'Districts Covered' },
+            { icon: Droplet, value: fmt(liveStats?.availableUnits), label: 'Units Available' },
+            { icon: HeartHandshake, value: fmt(liveStats?.livesSupported), label: 'Lives Supported' },
+            { icon: PackageCheck, value: fmt(liveStats?.fulfilledUnits), label: 'Requests Fulfilled' },
+          ]}
+          features={[
+            'District-scoped admin access with secure PIN login',
+            'Donor map with home-collection trip planning',
+            'Tamil + English support for district admins',
+          ]}
+          helplineLabel="Emergency Helpline"
+          helplineValue="104 • Toll Free"
+          location="Chennai, TN"
+          secureNote={t('login.secure')}
+        />
+      )}
 
       <div className="relative flex w-full flex-1 flex-col lg:w-[48%] lg:pt-[var(--sa-top)]">
         {/* soft professional backdrop */}
@@ -202,11 +216,19 @@ export default function LoginPage() {
         </div>
 
         {/* form — normal outer page scroll */}
-        <main className="relative z-10 flex flex-1 items-start justify-center px-4 py-4 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14">
+        <main
+          className={`relative z-10 flex flex-1 items-center justify-center px-4 py-2 sm:px-10 sm:py-10 lg:items-center lg:px-12 lg:py-14 ${
+            isNativeApp ? 'min-h-0' : ''
+          }`}
+        >
           <div className="w-full max-w-[560px] animate-slide-up sm:py-2">
-            <div className="rounded-[24px] border border-slate-200/80 bg-white/95 p-5 shadow-xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur min-[380px]:p-6 sm:rounded-[28px] sm:p-10 sm:shadow-2xl lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5">
+            <div className={`rounded-[24px] border border-slate-200/80 bg-white/95 shadow-xl shadow-slate-900/[0.08] ring-1 ring-slate-900/5 backdrop-blur sm:rounded-[28px] sm:p-10 sm:shadow-2xl lg:p-14 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-black/50 dark:ring-white/5 ${isNativeApp ? 'p-4' : 'p-5 min-[380px]:p-6'}`}>
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20 sm:h-16 sm:w-16">
+                <div
+                  className={`h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-lg shadow-red-600/30 ring-1 ring-red-500/20 sm:h-16 sm:w-16 ${
+                    isNativeApp ? 'hidden' : 'flex'
+                  }`}
+                >
                   <Droplet className="h-7 w-7 text-white" fill="currentColor" />
                 </div>
                 <div className="min-w-0">
@@ -222,9 +244,9 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="my-5 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent sm:my-10 dark:via-slate-800" aria-hidden="true" />
+              <div className={`h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent sm:my-10 dark:via-slate-800 ${isNativeApp ? 'my-3' : 'my-5'}`} aria-hidden="true" />
 
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-7" noValidate>
+              <form onSubmit={handleSubmit} className={`${isNativeApp ? 'space-y-3' : 'space-y-4'} sm:space-y-7`} noValidate>
                 <div className="space-y-2">
                   <label
                     htmlFor="staffId"
