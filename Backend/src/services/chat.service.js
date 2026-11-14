@@ -1,5 +1,6 @@
 import { config } from '../config/env.js';
 import { DONOR_KNOWLEDGE, REQUEST_KNOWLEDGE } from '../data/bloodbank-faq.js';
+import { nvidiaChat } from './nvidia.service.js';
 
 const GEMINI_URL = (model) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -156,7 +157,12 @@ export async function chatCompletion(messages, { lang = 'en', page = 'donor' } =
     if (!reply) throw new Error(`Empty Gemini reply (${candidate?.finishReason || data?.promptFeedback?.blockReason || 'no candidates'})`);
     return { reply, fallback: false, model: usedModel };
   } catch (err) {
-    console.error('chatCompletion failed, using fallback:', err?.message || err);
+    console.error('chatCompletion failed, trying NVIDIA fallback:', err?.message || err);
+    // Try NVIDIA as fallback when Gemini fails
+    const nvidiaResult = await nvidiaChat(messages, { lang, page });
+    if (nvidiaResult.reply) {
+      return { ...nvidiaResult, fallback: nvidiaResult.model !== 'faq-fallback' };
+    }
     return { reply: fallbackReply(lastUser?.content, lang, page), fallback: true, model: 'faq-fallback' };
   }
 }

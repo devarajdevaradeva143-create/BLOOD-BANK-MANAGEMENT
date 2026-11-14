@@ -71,6 +71,12 @@ export const config = {
     maxTokens: Number(process.env.CHAT_MAX_TOKENS || 500),
   },
 
+  nvidia: {
+    apiKey: process.env.NVIDIA_API_KEY || '',
+    model: process.env.NVIDIA_MODEL || 'nvidia/nemotron',
+    maxTokens: Number(process.env.NVIDIA_MAX_TOKENS || 500),
+  },
+
   seed: {
     districtAdminId: process.env.SEED_DISTRICT_ADMIN_ID || 'DIST-001',
     districtAdminPin: process.env.SEED_DISTRICT_ADMIN_PIN || '1234',
