@@ -445,7 +445,7 @@ const HospitalRegister = ({ onSuccess, onLogin }) => {
 
               {/* Error */}
               {error && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700" role="alert">
                   <CircleAlert size={15} className="mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
