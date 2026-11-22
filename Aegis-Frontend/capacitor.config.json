@@ -2,6 +2,9 @@
   "appId": "com.lifesaver.admin",
   "appName": "Life Saver Admin",
   "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
   "plugins": {
     "SystemBars": {
       "initialViewportFitValueHint": "cover",

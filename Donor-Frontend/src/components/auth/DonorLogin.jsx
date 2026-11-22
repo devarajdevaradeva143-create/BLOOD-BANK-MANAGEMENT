@@ -5,7 +5,6 @@ import {
   Droplet,
   Eye,
   EyeOff,
-  FlaskConical,
   HeartHandshake,
   Info,
   Loader2,
@@ -18,8 +17,7 @@ import s from "./DonorLogin.module.css";
 import ForgotPassword from "./ForgotPassword";
 import { useDonorAuth } from "../../context/DonorAuthContext";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { loginDonor, setAccessToken } from "../../lib/api";
-import { DEMO_DONOR, DEMO_LOGIN_ENABLED, DEMO_TOKEN } from "../../lib/demoLogin";
+import { loginDonor } from "../../lib/api";
 import { saveLocalDonor } from "../../services/authApi";
 import { isNativeApp } from "../../lib/platform";
 
@@ -87,23 +85,6 @@ export default function DonorLogin() {
       }
     } finally {
       setLoading(false);
-    }
-  };
-
-  // TEMP-DEMO-LOGIN: frontend-only demo session (no backend). Remove with demoLogin.js.
-  const handleDemoLogin = () => {
-    if (loading) return;
-    setError("");
-    setNote("");
-    try {
-      setAccessToken(DEMO_TOKEN);
-      saveLocalDonor(DEMO_DONOR);
-      login(DEMO_DONOR.email);
-      const from = location.state?.from?.pathname ?? "/";
-      // Native: push (back button walks down to the login page). Web: legacy replace.
-      navigate(from, isNativeApp() ? undefined : { replace: true });
-    } catch (err) {
-      setError(err?.message || t("login.error.invalid"));
     }
   };
 
@@ -295,28 +276,6 @@ export default function DonorLogin() {
               )}
             </button>
           </form>
-
-          {/* TEMP-DEMO-LOGIN: demo access box — remove before production */}
-          {DEMO_LOGIN_ENABLED ? (
-            <div className={s["demo-box"]}>
-              <div className={s["demo-head"]}>
-                <FlaskConical size={16} aria-hidden="true" />
-                <p>{t("login.demoTitle")}</p>
-                <span className={s["demo-badge"]}>Demo</span>
-              </div>
-              <p className={s["demo-hint"]}>{t("login.demoHint")}</p>
-              <p className={s["demo-hint"]}>{t("login.demoOffline")}</p>
-              <button
-                type="button"
-                className={s["demo-button"]}
-                onClick={handleDemoLogin}
-                disabled={loading}
-              >
-                <FlaskConical size={16} aria-hidden="true" />
-                {t("login.demoDonor")}
-              </button>
-            </div>
-          ) : null}
 
           <div className={s["or-divider"]}>
             <span></span>

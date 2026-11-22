@@ -189,14 +189,6 @@ export default {
     ta: "சேவையகத்தை அணுக முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.",
   },
   "login.or": { en: "OR", ta: "அல்லது" },
-  // TEMP-DEMO-LOGIN: demo access box labels (remove with demoLogin.js).
-  "login.demoTitle": { en: "Quick Demo Access", ta: "விரைவு டெமோ அணுகல்" },
-  "login.demoDonor": { en: "Try Demo Donor", ta: "டெமோ இரத்ததானரை முயற்சிக்கவும்" },
-  "login.demoHint": { en: "Demo account: demo.donor@demo.local", ta: "டெமோ கணக்கு: demo.donor@demo.local" },
-  "login.demoOffline": {
-    en: "Works without backend — sample screens only.",
-    ta: "Backend இல்லாமல் வேலை செய்யும் — மாதிரி திரைகள் மட்டும்.",
-  },
   "login.noAccount": {
     en: "Don't have an account?",
     ta: "கணக்கு இல்லையா?",

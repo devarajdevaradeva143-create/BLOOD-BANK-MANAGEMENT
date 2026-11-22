@@ -1,5 +1,3 @@
-import { DEMO_DONOR, isDemoSession } from "./demoLogin";
-
 export const API_BASE =
   import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -83,15 +81,6 @@ function tryRefresh() {
 }
 
 async function req(path, { method = "GET", body, auth = false, _retried = false } = {}) {
-  // TEMP-DEMO-LOGIN: demo session never talks to the server (remove with demoLogin.js).
-  if (auth && isDemoSession()) {
-    if (path.startsWith("/api/donors/me")) return { user: DEMO_DONOR };
-    if (path.startsWith("/api/notifications")) {
-      return path.includes("unread-count") ? { count: 0 } : { items: [], notifications: [], count: 0 };
-    }
-    return {};
-  }
-
   const token = getAccessToken();
 
   let res;

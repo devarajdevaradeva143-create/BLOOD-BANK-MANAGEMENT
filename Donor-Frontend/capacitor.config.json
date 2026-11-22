@@ -2,6 +2,9 @@
   "appId": "com.lifesaver.donor",
   "appName": "Life Saver Donor",
   "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
   "plugins": {
     "SystemBars": {
       "initialViewportFitValueHint": "cover",

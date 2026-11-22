@@ -2,6 +2,9 @@
   "appId": "com.lifesaver.request",
   "appName": "Life Saver Blood Request",
   "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  },
   "plugins": {
     "SystemBars": {
       "initialViewportFitValueHint": "cover",

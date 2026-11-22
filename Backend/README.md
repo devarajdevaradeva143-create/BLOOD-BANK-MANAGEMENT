@@ -62,3 +62,24 @@ npm run seed           # node src/seed.js (seed district admin/super admin users
 | `GET /api/admin/audit` | `DistrictAdmin, SuperAdmin` | Audit logs |
 
 Auth: `Authorization: Bearer <accessToken>` or `accessToken` cookie. Roles via `requireRole()`.
+
+## Mobile (Capacitor) connection
+
+The Android apps (`Aegis-Frontend`, `Donor-Frontend`, `Blood-Request-Frontend`) call this API over the LAN.
+
+1. Start the backend on the PC: `cd Backend && npm start` (or `npm run dev`).
+2. The phone must be on the same network (this setup uses the phone's hotspot; the PC joins it).
+   The API URL is baked into each app from `<app>/.env.local` → `VITE_API_URL`
+   (e.g. `http://10.190.168.204:5000`). Run `.\install-to-phone.ps1` from the repo root
+   to refresh the PC's current LAN IP, rebuild, and install all three apps.
+3. `androidScheme: "http"` in each `capacitor.config.json` is **required** for local HTTP:
+   Capacitor's default `https://localhost` WebView blocks `http://` API calls as mixed content.
+4. Dev CORS already allows `http://localhost` (the Android WebView origin) with credentials.
+
+Quick checks:
+
+```bash
+curl http://localhost:5000/healthz                 # PC
+curl http://<PC-LAN-IP>:5000/healthz               # same URL the phone uses
+adb logcat | grep -i "Mixed Content\|ERR_"          # phone runtime
+```

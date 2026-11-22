@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { clearAccessToken, fetchDonorProfile, logoutDonor } from "../lib/api";
-import { isDemoSession } from "../lib/demoLogin";
 import { saveLocalDonor } from "../services/authApi";
 
 const DonorAuthContext = createContext(null);
@@ -91,11 +90,6 @@ export function DonorAuthProvider({ children }) {
     }
     setIsAuthenticated(false);
     setDonorEmail("");
-    // TEMP-DEMO-LOGIN: demo session has no server session to revoke (remove with demoLogin.js).
-    if (isDemoSession()) {
-      clearAccessToken();
-      return;
-    }
     // Best-effort: revoke the refresh session server-side (Mongo logout authoritative).
     logoutDonor().catch(() => {
       clearAccessToken();
