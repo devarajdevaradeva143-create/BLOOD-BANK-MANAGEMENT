@@ -1,6 +1,6 @@
 import { config } from '../config/env.js';
 
-export const NVIDIA_URL = 'https://api.nvidia.com/v1/chat/completions';
+export const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 export const NVIDIA_FALLBACKS = [
   'nvidia/nemotron',
   'nvidia/llama-3.1-nemotron-8b',
@@ -15,9 +15,12 @@ export async function nvidiaChat(messages, { lang = 'en' } = {}) {
     return { reply: '', fallback: true, model: 'faq-fallback' };
   }
 
+  // NVIDIA (OpenAI-compatible) expects { role, content } messages, not the
+  // Gemini-style `parts` shape. Map our internal messages accordingly and
+  // translate 'assistant' -> 'assistant' (already OpenAI-compatible).
   const contents = messages.map((m) => ({
-    role: m.role,
-    parts: [{ text: m.content }],
+    role: m.role === 'assistant' ? 'assistant' : 'user',
+    content: m.content,
   }));
 
   const controller = new AbortController();

@@ -42,7 +42,19 @@ export async function sendEmail({ to, subject, text, html }) {
   const from =
     String(config.email?.from || '').trim() ||
     `Life Saver <${String(config.email?.user || '').trim()}>`;
-  await getTransporter().sendMail({ from, to: toAddr, subject, text, html });
+  try {
+    await getTransporter().sendMail({ from, to: toAddr, subject, text, html });
+  } catch (err) {
+    const msg = String(err?.message || err || '');
+    if (/535|BadCredentials|Invalid login|Username and Password not accepted/i.test(msg)) {
+      throw new Error(
+        'Gmail SMTP authentication failed (535 BadCredentials). ' +
+          'Regenerate the Gmail App Password (Google Account -> Security -> 2-Step -> App passwords) ' +
+          'and update EMAIL_PASS in Backend/.env, then restart the backend.'
+      );
+    }
+    throw err;
+  }
   if (config.env !== 'production') console.log(`[EMAIL] ${toAddr} -> ${subject}`);
   return { ok: true };
 }

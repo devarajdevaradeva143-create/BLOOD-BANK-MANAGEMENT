@@ -17,6 +17,15 @@ import type {
 export const API_BASE: string =
   import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 
+// Never let an unreachable API leave the app stuck on a loader forever.
+const REQUEST_TIMEOUT_MS = 15_000;
+
+function timeoutSignal(): AbortSignal | undefined {
+  return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+    ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    : undefined;
+}
+
 let accessToken: string | null = null;
 
 export function setAccessToken(token: string | null): void {
@@ -66,9 +75,16 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
       credentials: 'include',
+      signal: timeoutSignal(),
     });
   } catch (err) {
-    throw new Error(err instanceof Error ? err.message : 'Network error');
+    const msg =
+      err instanceof Error && err.message
+        ? err.message
+        : err instanceof Error && err.name === 'AbortError'
+          ? 'Request timed out. Please try again.'
+          : 'Network error';
+    throw new Error(msg);
   }
 
   if (res.status === 401 && auth && retry) {
@@ -86,9 +102,16 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
         headers: retryHeaders,
         body: body !== undefined ? JSON.stringify(body) : undefined,
         credentials: 'include',
+        signal: timeoutSignal(),
       });
     } catch (err) {
-      throw new Error(err instanceof Error ? err.message : 'Network error');
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : err instanceof Error && err.name === 'AbortError'
+            ? 'Request timed out. Please try again.'
+            : 'Network error';
+      throw new Error(msg);
     }
   }
 
@@ -153,6 +176,7 @@ export async function refreshAccessToken(): Promise<string> {
   const res = await fetch(`${API_BASE}/api/auth/refresh`, {
     method: 'POST',
     credentials: 'include',
+    signal: timeoutSignal(),
   });
   const data = await parseBody(res);
   if (!res.ok) throw errorFromBody(data, res);

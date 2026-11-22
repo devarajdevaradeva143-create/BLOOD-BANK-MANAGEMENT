@@ -7,6 +7,8 @@
 # Requires: Node 20+, JDK 21 (JAVA_HOME), Android SDK at %LOCALAPPDATA%\Android\Sdk
 # The API URL each app uses comes from <app>\.env.local  ->  VITE_API_URL
 # (phone reaches the PC over the hotspot LAN; `adb reverse` is broken on this device)
+# The script refreshes VITE_API_URL with the PC's current LAN IP before building,
+# so a DHCP/hotspot IP change cannot leave the apps pointing at a dead address.
 
 param(
   [ValidateSet('all','aegis','donor','request')]
@@ -33,6 +35,30 @@ if (-not (Test-Path $adb)) { throw "adb not found at $adb" }
 $devices = (& $adb devices | Select-Object -Skip 1 | Where-Object { $_.Trim() })
 if (-not $devices) { throw "No Android device connected over USB (enable USB debugging)." }
 Write-Host "Device: $devices" -ForegroundColor Cyan
+
+# --- refresh the LAN API URL in each app's .env.local -------------------
+$lanIp = (Get-NetIPConfiguration |
+  Where-Object { $_.NetAdapter.Status -eq 'Up' -and $_.IPv4DefaultGateway } |
+  Select-Object -First 1).IPv4Address.IPAddress
+if (-not $lanIp) { throw "Could not detect the PC's LAN IPv4 address." }
+$apiUrl = "http://${lanIp}:5000"
+Write-Host "API URL for the phone: $apiUrl" -ForegroundColor Cyan
+
+foreach ($a in $apps) {
+  $envFile = Join-Path (Join-Path $root $a.Dir) '.env.local'
+  if (Test-Path $envFile) {
+    $content = [System.IO.File]::ReadAllText($envFile)
+  } else {
+    $content = "# Local machine API for on-device (Capacitor) testing.`r`n"
+  }
+  if ($content -match '(?m)^VITE_API_URL=') {
+    $content = $content -replace '(?m)^VITE_API_URL=.*$', "VITE_API_URL=$apiUrl"
+  } else {
+    if ($content -and -not $content.EndsWith("`n")) { $content += "`r`n" }
+    $content += "VITE_API_URL=$apiUrl`r`n"
+  }
+  [System.IO.File]::WriteAllText($envFile, $content, (New-Object System.Text.UTF8Encoding($false)))
+}
 
 foreach ($a in $apps) {
   $dir = Join-Path $root $a.Dir
