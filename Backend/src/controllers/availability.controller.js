@@ -19,14 +19,15 @@ export const getAvailability = asyncHandler(async (req, res) => {
   const { districtId, district, bloodGroup } = req.query;
   const districtKey = districtId || district;
   const requiredRaw = req.query.units ?? req.query.required ?? 1;
+  const normalizedGroup = String(bloodGroup || '').trim().toUpperCase();
 
   if (!districtKey) {
     return res.status(400).json({ message: 'districtId is required' });
   }
-  if (!bloodGroup) {
+  if (!normalizedGroup) {
     return res.status(400).json({ message: 'bloodGroup is required' });
   }
-  if (!BLOOD_GROUPS.includes(bloodGroup)) {
+  if (!BLOOD_GROUPS.includes(normalizedGroup)) {
     return res.status(400).json({ message: 'Invalid bloodGroup' });
   }
 
@@ -44,7 +45,7 @@ export const getAvailability = asyncHandler(async (req, res) => {
       {
         $match: {
           district: String(districtKey).trim(),
-          bloodGroup,
+          bloodGroup: normalizedGroup,
           status: 'Available',
           testStatus: 'Passed',
           expiryDate: { $gte: today },

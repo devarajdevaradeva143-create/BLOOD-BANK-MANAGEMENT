@@ -43,7 +43,9 @@ async function shutdown(signal) {
   }
 }
 
-connectDB()
+const dbExtra = process.env.NODE_ENV === 'test' ? { dbName: 'bloodbank_qa_test' } : {};
+
+connectDB(undefined, dbExtra)
   .then(() => {
     // Suga / Render / Docker / ECS: must bind 0.0.0.0, not localhost, else healthcheck fails
     server = app.listen(config.port, '0.0.0.0', () =>

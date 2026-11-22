@@ -152,11 +152,11 @@ async function issueSession(hospital, res, req, auditAction) {
   const refreshToken = signRefresh({ _id: hospital._id, role: 'Hospital', districtId: hospital.districtId });
 
   pruneExpiredTokens(hospital);
-  hospital.refreshTokens.push({
-    tokenHash: hashValue(refreshToken),
-    expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS),
-  });
-  await hospital.save();
+  // Atomic $push avoids optimistic-concurrency (VersionError) on concurrent logins.
+  await Hospital.findOneAndUpdate(
+    { _id: hospital._id },
+    { $push: { refreshTokens: { tokenHash: hashValue(refreshToken), expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS) } } },
+  );
 
   setRefreshCookie(res, refreshToken);
   logAudit(String(hospital._id), auditAction, 'Hospital', String(hospital._id), req);

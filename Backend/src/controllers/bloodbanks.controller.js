@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import crypto from 'node:crypto';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import BloodBank from '../models/BloodBank.js';
@@ -147,7 +148,11 @@ export const createBloodBank = asyncHandler(async (req, res) => {
  * Body: { name?, district?, districtId?, contact?, address?, status? }
  */
 export const updateBloodBank = asyncHandler(async (req, res) => {
-  const bank = await BloodBank.findById(req.params.id);
+  const id = req.params.id;
+  const bank =
+    mongoose.Types.ObjectId.isValid(id)
+      ? await BloodBank.findById(id)
+      : await BloodBank.findOne({ bankId: id });
   if (!bank) {
     return res.status(404).json({ message: 'Blood bank not found' });
   }

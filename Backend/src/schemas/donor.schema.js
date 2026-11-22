@@ -16,7 +16,7 @@ export const donorCreateSchema = z.object({
   fullName: z.string().min(3, 'fullName must be at least 3 chars'),
   dob: z.string().min(1, 'dob is required'),
   age: z.number().min(18).max(65).optional(),
-  gender: genderSchema,
+  gender: genderSchema.optional(),
   bloodGroup: z.enum(BLOOD_GROUPS),
   mobile: z.string().regex(/^[6-9]\d{9}$/, 'Invalid Indian mobile number'),
   email: z.string().email('Invalid email').toLowerCase(),

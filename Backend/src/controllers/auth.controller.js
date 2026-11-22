@@ -93,7 +93,12 @@ export const login = asyncHandler(async (req, res) => {
     tokenHash,
     expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS),
   });
-  await user.save();
+  // Atomic $push avoids optimistic-concurrency (VersionError) when the same
+  // staff logs in concurrently across workers/requests.
+  await User.findOneAndUpdate(
+    { _id: user._id },
+    { $push: { refreshTokens: { tokenHash, expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS) } } },
+  );
 
   setRefreshCookie(res, refreshToken);
   logAudit(String(user._id), 'auth.login', 'User', String(user._id), req);
