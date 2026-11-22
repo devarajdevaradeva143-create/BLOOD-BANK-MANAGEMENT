@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authRequired as requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/roles.js';
 import { validate } from '../middleware/validate.js';
-import { authLimiter } from '../middleware/rateLimit.js';
+import { authLimiter, loginLimiter } from '../middleware/rateLimit.js';
 import {
   donorForgotPasswordSchema,
   donorResetPasswordSchema,
@@ -33,7 +33,7 @@ router.patch(
   updateHospitalStatus
 );
 router.post('/register', authLimiter, validate(hospitalRegisterSchema), registerHospital);
-router.post('/login', authLimiter, validate(hospitalLoginSchema), loginHospital);
+router.post('/login', loginLimiter, validate(hospitalLoginSchema), loginHospital);
 router.post('/refresh', refreshHospital);
 router.post('/logout', logoutHospital);
 router.get('/me', requireAuth, meHospital);

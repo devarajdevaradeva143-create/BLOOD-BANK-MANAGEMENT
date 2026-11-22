@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { authRequired as requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/roles.js';
 import { validate } from '../middleware/validate.js';
+import { requestCreateLimiter } from '../middleware/rateLimit.js';
 import {
   requestCreateSchema,
   bulkRequestSchema,
@@ -21,11 +22,12 @@ const requestCreateWithOtpSchema = requestCreateSchema.extend({
 
 const router = Router();
 
-router.post('/', validate(requestCreateWithOtpSchema), createRequest);
+router.post('/', requestCreateLimiter, validate(requestCreateWithOtpSchema), createRequest);
 router.post(
   '/bulk',
   requireAuth,
   requireRole('Hospital'),
+  requestCreateLimiter,
   validate(bulkRequestSchema),
   createBulkRequests
 );

@@ -55,11 +55,20 @@ const FILES = [
   // services
   'src/services/supabase-verify.service.js',
   'src/services/email.service.js',
-  // seed / deploy / env
+  // seed / deploy / env / loadtest
   'seed.js',
+  'seed-scale.js',
   'Dockerfile',
+  'docker-compose.yml',
   'render.yaml',
   '.env.example',
+  '.env.production.example',
+  'deploy/aws/task-definition.json',
+  'deploy/aws/README.md',
+  'loadtest/login-burst.js',
+  'loadtest/request-burst.js',
+  'loadtest/k6-burst.js',
+  'loadtest/README.md',
 ];
 
 let pass = 0;

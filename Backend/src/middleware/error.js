@@ -19,7 +19,13 @@ export function errorHandler(err, _req, res, _next) {
     const field = Object.keys(err.keyValue || {})[0] || 'record';
     return res.status(409).json({ message: `${field} already exists` });
   }
+  // Bounded-queue overload -> 503 with Retry-After so clients back off.
+  if (err?.name === 'QueueBusyError') {
+    res.setHeader('Retry-After', String(err.retryAfter));
+    return res.status(503).json({ message: err.message, retryAfter: err.retryAfter });
+  }
   const statusCode = err.statusCode || err.status || 500;
+  if (err.retryAfter) res.setHeader('Retry-After', String(err.retryAfter));
   const message = err.message || 'Internal server error';
   if (process.env.NODE_ENV !== 'production' && statusCode >= 500) {
     console.error(err);

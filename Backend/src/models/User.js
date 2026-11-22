@@ -32,4 +32,6 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+userSchema.index({ role: 1, districtId: 1 });
+
 export default mongoose.models.User || mongoose.model('User', userSchema);

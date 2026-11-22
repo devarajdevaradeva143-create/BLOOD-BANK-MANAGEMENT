@@ -22,6 +22,12 @@ export const config = {
   isProd: (process.env.NODE_ENV || 'development') === 'production',
   port: Number(process.env.PORT || 5000),
   mongoUri: process.env.MONGO_URI,
+  // Numeric trust-proxy hop (0 = off locally, 1 behind an ALB). express-rate-limit
+  // v7 requires a numeric hop, not `true`, or it throws ERR_ERL_PERMISSIVE_TRUST_PROXY.
+  trustProxy: Number(process.env.TRUST_PROXY || 0),
+  logLevel: process.env.LOG_LEVEL || 'info',
+  shutdownTimeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS || 30000),
+  bodyLimit: process.env.BODY_LIMIT || '50kb',
 
   jwt: {
     accessSecret: process.env.JWT_ACCESS_SECRET,
@@ -34,6 +40,31 @@ export const config = {
     process.env.CORS_ORIGINS ||
       'http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176,http://localhost:3000'
   ),
+
+  // Scale toggles. Local dev needs NONE of these — memory fallbacks are used.
+  // Production: set REDIS_URL to turn on shared rate limits, sessions and cache.
+  redis: {
+    url: String(process.env.REDIS_URL || '').trim(),
+  },
+  cache: {
+    ttlSeconds: Number(process.env.CACHE_TTL_SECONDS || 60),
+    maxKeys: Number(process.env.CACHE_MAX_KEYS || 1000),
+  },
+  queue: {
+    // Bounded concurrency: 1 lakh logins / 50k requests are smoothed, not dropped.
+    authConcurrency: Number(process.env.AUTH_QUEUE_CONCURRENCY || 8),
+    authMaxWaitMs: Number(process.env.AUTH_QUEUE_MAX_WAIT_MS || 15000),
+    requestConcurrency: Number(process.env.REQUEST_QUEUE_CONCURRENCY || 20),
+    requestMaxWaitMs: Number(process.env.REQUEST_QUEUE_MAX_WAIT_MS || 20000),
+  },
+  limits: {
+    globalMax: Number(process.env.RATE_LIMIT_GLOBAL_MAX || 100),
+    authMax: Number(process.env.RATE_LIMIT_AUTH_MAX || 5),
+    otpMax: Number(process.env.RATE_LIMIT_OTP_MAX || 10),
+    chatMax: Number(process.env.RATE_LIMIT_CHAT_MAX || 40),
+    loginMax: Number(process.env.RATE_LIMIT_LOGIN_MAX || 20),
+    requestMax: Number(process.env.RATE_LIMIT_REQUEST_MAX || 30),
+  },
 
   otp: {
     provider: process.env.OTP_PROVIDER || 'log',
@@ -82,6 +113,12 @@ export const config = {
     districtAdminPin: process.env.SEED_DISTRICT_ADMIN_PIN || '1234',
     superAdminId: process.env.SEED_SUPER_ADMIN_ID || 'SUPER001',
     superAdminPin: process.env.SEED_SUPER_ADMIN_PIN || 'Admin@123',
+    // Optional bulk admin seeding (seed.js / seed-scale.js): 50 DistrictAdmins +
+    // 4 SuperAdmins from a districts list, env-driven for agents-app parity.
+    bulkAdmins: process.env.SEED_BULK_ADMINS === 'true',
+    districts: parseCsv(process.env.SEED_DISTRICTS || ''),
+    districtAdminCount: Number(process.env.SEED_DISTRICT_ADMIN_COUNT || 50),
+    superAdminCount: Number(process.env.SEED_SUPER_ADMIN_COUNT || 4),
   },
 };
 

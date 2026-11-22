@@ -6,6 +6,7 @@ import Otp from '../models/Otp.js';
 import { config } from '../config/env.js';
 import { logAudit } from '../middleware/audit.js';
 import { comparePassword, hashPassword } from '../utils/passwords.js';
+import { createQueue } from '../lib/queue.js';
 import {
   signAccess,
   signRefresh,
@@ -27,6 +28,14 @@ function hospitalResetTarget(email) {
 const GENERIC_HOSPITAL_FORGOT = 'If an account exists, an OTP has been sent';
 const MAX_RESET_ATTEMPTS = 5;
 const REFRESH_EXPIRES_MS = 7 * 24 * 60 * 60 * 1000;
+
+// Hospital password login is bcrypt(12) CPU-bound; smooth bursts through the
+// shared bounded auth queue (503 on extreme overload).
+const hospitalAuthQueue = createQueue({
+  name: 'Hospital Login',
+  concurrency: config.queue.authConcurrency,
+  maxWaitMs: config.queue.authMaxWaitMs,
+});
 
 function toSafeHospital(h) {
   if (!h) return null;
@@ -208,7 +217,9 @@ export const loginHospital = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid email or password' });
   }
 
-  const ok = await comparePassword(password, hospital.passwordHash);
+  const ok = await hospitalAuthQueue.enqueue(() =>
+    comparePassword(password, hospital.passwordHash)
+  );
   if (!ok) {
     return res.status(401).json({ message: 'Invalid email or password' });
   }

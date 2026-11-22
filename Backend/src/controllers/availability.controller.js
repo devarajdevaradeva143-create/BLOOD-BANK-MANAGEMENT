@@ -1,12 +1,19 @@
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import BloodUnit from '../models/BloodUnit.js';
+import { config } from '../config/env.js';
+import { cacheGetOrSet } from '../lib/cache.js';
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+function availabilityCacheKey(districtKey, bloodGroup) {
+  return `availability:${String(districtKey).trim().toLowerCase()}:${bloodGroup}`;
+}
 
 /**
  * GET /api/availability (public)
  * Query: ?districtId=&bloodGroup=&units= (alias: required)
  * Sums `quantity` for units that are Available + Passed + not expired.
+ * Cached per (district, bloodGroup) for TTL to avoid repeating aggregations.
  */
 export const getAvailability = asyncHandler(async (req, res) => {
   const { districtId, district, bloodGroup } = req.query;
@@ -31,18 +38,21 @@ export const getAvailability = asyncHandler(async (req, res) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const rows = await BloodUnit.aggregate([
-    {
-      $match: {
-        district: String(districtKey).trim(),
-        bloodGroup,
-        status: 'Available',
-        testStatus: 'Passed',
-        expiryDate: { $gte: today },
+  const cacheKey = availabilityCacheKey(districtKey, bloodGroup);
+  const rows = await cacheGetOrSet(cacheKey, config.cache.ttlSeconds, async () => {
+    return BloodUnit.aggregate([
+      {
+        $match: {
+          district: String(districtKey).trim(),
+          bloodGroup,
+          status: 'Available',
+          testStatus: 'Passed',
+          expiryDate: { $gte: today },
+        },
       },
-    },
-    { $group: { _id: null, total: { $sum: '$quantity' } } },
-  ]);
+      { $group: { _id: null, total: { $sum: '$quantity' } } },
+    ]);
+  });
 
   const available = rows[0]?.total || 0;
   const isAvailable = required > 0 ? available >= required : available > 0;

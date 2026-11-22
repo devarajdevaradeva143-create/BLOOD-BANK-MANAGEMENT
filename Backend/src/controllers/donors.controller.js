@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { Types } from 'mongoose';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import Donor from '../models/Donor.js';
 import Hospital from '../models/Hospital.js';
@@ -27,6 +28,8 @@ import {
   otpExpiryDate,
 } from '../utils/otp.js';
 import { sendDonorOtpEmail, sendRegisterOtpEmail } from '../services/email.service.js';
+import { createQueue } from '../lib/queue.js';
+import { cacheGetOrSet, cacheDelete } from '../lib/cache.js';
 
 function donorResetTarget(email) {
   return `donor-email:${String(email || '').trim().toLowerCase()}`;
@@ -39,6 +42,14 @@ function donorRegisterTarget(email) {
 const GENERIC_DONOR_FORGOT = 'If an account exists, an OTP has been sent';
 const MAX_RESET_ATTEMPTS = 5;
 const REFRESH_EXPIRES_MS = 7 * 24 * 60 * 60 * 1000;
+
+// bcrypt is CPU-bound. A burst of 1 lakh logins is fed through a bounded
+// queue so the event loop and CPU stay responsive (503 on extreme overload).
+const authQueue = createQueue({
+  name: 'Login',
+  concurrency: config.queue.authConcurrency,
+  maxWaitMs: config.queue.authMaxWaitMs,
+});
 
 /** Public-safe donor shape — never exposes passwordHash / refreshTokens. */
 function toSafeDonor(d) {
@@ -194,6 +205,7 @@ export const createDonor = asyncHandler(async (req, res) => {
     throw err;
   });
 
+  cacheDelete('donors:map:').catch(() => {}); // keep cached map pins fresh
   logAudit(null, 'donor.create', 'Donor', donor.donorId, req, {
     mobile: donor.mobile,
   });
@@ -255,14 +267,31 @@ export const listDonors = asyncHandler(async (req, res) => {
     ];
   }
 
-  const [data, total] = await Promise.all([
-    Donor.find(filter)
+  // Cursor mode (?cursor=<last _id>) avoids the deep-page .skip() scan on a
+  // 50-lakh donor collection. Legacy ?page= behaviour is unchanged.
+  const cursor = String(req.query.cursor || '').trim();
+  let total = 0;
+  let nextCursor = null;
+  let data;
+
+  if (cursor && Types.ObjectId.isValid(cursor)) {
+    filter._id = { $lt: new Types.ObjectId(cursor) };
+    data = await Donor.find(filter)
       .select('-passwordHash -refreshTokens')
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit),
-    Donor.countDocuments(filter),
-  ]);
+      .sort({ _id: -1 })
+      .limit(limit)
+      .lean();
+    nextCursor = data.length === limit ? String(data[data.length - 1]._id) : null;
+  } else {
+    [data, total] = await Promise.all([
+      Donor.find(filter)
+        .select('-passwordHash -refreshTokens')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit),
+      Donor.countDocuments(filter),
+    ]);
+  }
 
   return res.status(200).json({
     data,
@@ -270,6 +299,7 @@ export const listDonors = asyncHandler(async (req, res) => {
     limit,
     total,
     totalPages: Math.max(1, Math.ceil(total / limit)),
+    nextCursor,
   });
 });
 
@@ -480,7 +510,9 @@ export const loginDonor = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid email or password' });
   }
 
-  const ok = await comparePassword(password, donor.passwordHash);
+  const ok = await authQueue.enqueue(() =>
+    comparePassword(password, donor.passwordHash)
+  );
   if (!ok) {
     return res.status(401).json({ message: 'Invalid email or password' });
   }
@@ -653,11 +685,14 @@ export const listDonorMap = asyncHandler(async (req, res) => {
     ];
   }
 
-  const docs = await Donor.find(filter)
-    .select('donorId fullName bloodGroup mobile district districtId city pincode address status location')
-    .sort({ createdAt: -1 })
-    .limit(limit)
-    .lean();
+  const cacheKey = `donors:map:${req.user?.role || 'public'}:${adminDistrict}:${bloodGroup || ''}:${district || ''}:${districtId || ''}:${limit}`;
+  const docs = await cacheGetOrSet(cacheKey, config.cache.ttlSeconds, () =>
+    Donor.find(filter)
+      .select('donorId fullName bloodGroup mobile district districtId city pincode address status location')
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean()
+  );
 
   const data = docs.map((d) => {
     const coords = Array.isArray(d.location?.coordinates) ? d.location.coordinates : null;

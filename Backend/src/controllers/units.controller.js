@@ -3,6 +3,7 @@ import BloodUnit from '../models/BloodUnit.js';
 import User from '../models/User.js';
 import { genUnitCode } from '../utils/ids.js';
 import { logAudit } from '../middleware/audit.js';
+import { cacheDelete } from '../lib/cache.js';
 
 function parsePagination(query) {
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
@@ -221,6 +222,7 @@ export const createUnit = asyncHandler(async (req, res) => {
     ],
   });
 
+  cacheDelete('availability:').catch(() => {});
   logAudit(actor(req), 'unit.create', 'BloodUnit', unit.unitCode, req, {
     bloodGroup: unit.bloodGroup,
     component: unit.component,
@@ -253,6 +255,7 @@ export const updateUnitStatus = asyncHandler(async (req, res) => {
   });
   await unit.save();
 
+  cacheDelete('availability:').catch(() => {});
   logAudit(actor(req), 'unit.status', 'BloodUnit', unit.unitCode, req, {
     from,
     to: status,
@@ -296,6 +299,7 @@ export const recordTestResult = asyncHandler(async (req, res) => {
   });
   await unit.save();
 
+  cacheDelete('availability:').catch(() => {});
   logAudit(actor(req), 'unit.test', 'BloodUnit', unit.unitCode, req, {
     testStatus,
     status: unit.status,

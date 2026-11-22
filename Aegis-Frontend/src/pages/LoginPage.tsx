@@ -5,7 +5,6 @@ import {
   Droplet,
   Eye,
   EyeOff,
-  FlaskConical,
   HeartHandshake,
   LockKeyhole,
   MapPin,
@@ -16,8 +15,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n/I18nContext';
-// TEMP-DEMO-LOGIN: frontend-only demo login (no backend).
-import { DEMO_LOGIN_ENABLED } from '../lib/demo';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import AuthSidePanel from '../components/layout/AuthSidePanel';
@@ -27,7 +24,7 @@ import { DISTRICTS } from '../data/constants';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
-  const { user, login, demoLogin } = useAuth();
+  const { user, login } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
 
@@ -118,20 +115,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  // TEMP-DEMO-LOGIN: frontend-only demo sign-in (no backend).
-  const handleDemoLogin = (role: 'DistrictAdmin' | 'SuperAdmin') => {
-    if (loading) return;
-    setError('');
-    const account = demoLogin(role);
-    if (!account) {
-      setError(t('login.errorInvalid'));
-      return;
-    }
-    toast.success(t('login.title'));
-    if (account.role === 'SuperAdmin') navigate('/superadmin/dashboard', { replace: true });
-    else navigate('/dashboard', { replace: true });
   };
 
   const handleCapsLock = (e: React.KeyboardEvent) => {
@@ -362,41 +345,6 @@ export default function LoginPage() {
                   {loading ? t('login.signingIn') : t('login.submit')}
                 </Button>
               </form>
-
-              {/* TEMP-DEMO-LOGIN: frontend-only demo access — remove box + handler + i18n keys for production */}
-              {DEMO_LOGIN_ENABLED ? (
-                <div className="mt-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3 sm:mt-6 sm:p-4 dark:border-amber-800 dark:bg-amber-950/40">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-800 sm:text-xs dark:text-amber-200">
-                    <FlaskConical className="h-4 w-4" />
-                    {t('login.demoTitle')}
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-3">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      fullWidth
-                      disabled={loading}
-                      onClick={() => handleDemoLogin('DistrictAdmin')}
-                      className="h-9 whitespace-nowrap border-amber-300 bg-white px-1.5 text-[10px] text-amber-800 hover:bg-amber-100 sm:h-10 sm:px-2 sm:text-sm dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
-                    >
-                      {t('login.demoDistrict')}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      fullWidth
-                      disabled={loading}
-                      onClick={() => handleDemoLogin('SuperAdmin')}
-                      className="h-9 whitespace-nowrap border-amber-300 bg-white px-1.5 text-[10px] text-amber-800 hover:bg-amber-100 sm:h-10 sm:px-2 sm:text-sm dark:border-amber-700 dark:bg-transparent dark:text-amber-200 dark:hover:bg-amber-900/40"
-                    >
-                      {t('login.demoSuper')}
-                    </Button>
-                  </div>
-                  <p className="mt-2 text-[10px] leading-relaxed text-amber-700 sm:text-[11px] dark:text-amber-300">
-                    {t('login.demoOffline')}
-                  </p>
-                </div>
-              ) : null}
 
               <div className="mt-5 flex items-center justify-center gap-2 text-[11px] font-medium text-slate-400 sm:mt-8 sm:text-xs dark:text-slate-500">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-500" />

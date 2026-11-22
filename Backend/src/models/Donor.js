@@ -58,5 +58,9 @@ const donorSchema = new mongoose.Schema(
   donorSchema.index({ bloodGroup: 1, district: 1 });
   donorSchema.index({ districtId: 1 });
   donorSchema.index({ location: '2dsphere' }, { sparse: true });
+  // Scale indexes for 50-lakh donor lookups / district feeds / cursor paging.
+  donorSchema.index({ email: 1 }, { sparse: true });
+  donorSchema.index({ districtId: 1, bloodGroup: 1, status: 1 });
+  donorSchema.index({ createdAt: -1 });
 
 export default mongoose.models.Donor || mongoose.model('Donor', donorSchema);

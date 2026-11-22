@@ -1,0 +1,75 @@
+{
+  "family": "blood-bank-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT>:role/blood-bank-api-task-role",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "<ACCOUNT>.dkr.ecr.<REGION>.amazonaws.com/blood-bank-api:<TAG>",
+      "portMappings": [
+        { "containerPort": 5000, "hostPort": 5000, "protocol": "tcp" }
+      ],
+      "essential": true,
+      "ulimits": [
+        { "name": "nofile", "softLimit": 65535, "hardLimit": 65535 },
+        { "name": "nproc", "softLimit": 65535, "hardLimit": 65535 }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -qO- http://localhost:5000/healthz || exit 1"],
+        "interval": 30,
+        "timeout": 3,
+        "retries": 3,
+        "startPeriod": 10
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/blood-bank-api",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "api"
+        }
+      },
+      "secrets": [
+        { "name": "MONGO_URI", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/mongo-uri" },
+        { "name": "JWT_ACCESS_SECRET", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/jwt-access-secret" },
+        { "name": "JWT_REFRESH_SECRET", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/jwt-refresh-secret" },
+        { "name": "REDIS_URL", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/redis-url" },
+        { "name": "PIN_PEPPER", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/pin-pepper" },
+        { "name": "SEED_DISTRICT_ADMIN_PIN", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/seed-district-admin-pin" },
+        { "name": "SEED_SUPER_ADMIN_PIN", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/seed-super-admin-pin" },
+        { "name": "CORS_ORIGINS", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT>:parameter/bloodbank/cors-origins" }
+      ],
+      "environment": [
+        { "name": "NODE_ENV", "value": "production" },
+        { "name": "PORT", "value": "5000" },
+        { "name": "TRUST_PROXY", "value": "1" },
+        { "name": "LOG_LEVEL", "value": "info" },
+        { "name": "SHUTDOWN_TIMEOUT_MS", "value": "30000" },
+        { "name": "BODY_LIMIT", "value": "50kb" },
+        { "name": "MONGO_MAX_POOL_SIZE", "value": "10" },
+        { "name": "MONGO_SERVER_SELECTION_TIMEOUT_MS", "value": "5000" },
+        { "name": "MONGO_SOCKET_TIMEOUT_MS", "value": "20000" },
+        { "name": "CACHE_TTL_SECONDS", "value": "60" },
+        { "name": "CACHE_MAX_KEYS", "value": "1000" },
+        { "name": "AUTH_QUEUE_CONCURRENCY", "value": "8" },
+        { "name": "AUTH_QUEUE_MAX_WAIT_MS", "value": "15000" },
+        { "name": "REQUEST_QUEUE_CONCURRENCY", "value": "20" },
+        { "name": "REQUEST_QUEUE_MAX_WAIT_MS", "value": "20000" },
+        { "name": "RATE_LIMIT_GLOBAL_MAX", "value": "100" },
+        { "name": "RATE_LIMIT_AUTH_MAX", "value": "5" },
+        { "name": "RATE_LIMIT_OTP_MAX", "value": "10" },
+        { "name": "RATE_LIMIT_CHAT_MAX", "value": "40" },
+        { "name": "RATE_LIMIT_LOGIN_MAX", "value": "20" },
+        { "name": "RATE_LIMIT_REQUEST_MAX", "value": "30" },
+        { "name": "OTP_PROVIDER", "value": "log" },
+        { "name": "SEED_BULK_ADMINS", "value": "true" },
+        { "name": "SEED_DISTRICT_ADMIN_COUNT", "value": "50" },
+        { "name": "SEED_SUPER_ADMIN_COUNT", "value": "4" }
+      ]
+    }
+  ]
+}

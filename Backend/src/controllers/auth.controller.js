@@ -19,6 +19,15 @@ import {
 import { config } from '../config/env.js';
 import { logAudit } from '../middleware/audit.js';
 import { isStrongPassword, strongPasswordMessage } from '../schemas/auth.schema.js';
+import { createQueue } from '../lib/queue.js';
+
+// Staff PIN login is bcrypt(10) CPU-bound; smooth 1-lakh-login bursts through a
+// bounded queue so the event loop stays responsive (503 on extreme overload).
+const authQueue = createQueue({
+  name: 'Auth Login',
+  concurrency: config.queue.authConcurrency,
+  maxWaitMs: config.queue.authMaxWaitMs,
+});
 
 // Namespaced OTP target so staff reset codes never collide with
 // donor/request mobile OTPs that share the Otp collection.
@@ -70,7 +79,7 @@ export const login = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid staff ID or PIN' });
   }
 
-  const ok = await comparePin(pin, user.pinHash);
+  const ok = await authQueue.enqueue(() => comparePin(pin, user.pinHash));
   if (!ok) {
     return res.status(401).json({ message: 'Invalid staff ID or PIN' });
   }

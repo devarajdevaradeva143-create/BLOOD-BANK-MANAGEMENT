@@ -10,6 +10,7 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import { connectDB } from './src/config/db.js';
+import { config } from './src/config/env.js';
 import { hashPin, hashPassword } from './src/utils/passwords.js'; // TEMP-DEMO-LOGIN
 import { genUnitCode } from './src/utils/ids.js';
 import User from './src/models/User.js';
@@ -22,6 +23,9 @@ const districtAdminDistrict = (process.env.SEED_DISTRICT_ADMIN_DISTRICT || '').t
 const superAdminId = process.env.SEED_SUPER_ADMIN_ID || 'SUPER001';
 const superAdminPin = process.env.SEED_SUPER_ADMIN_PIN || 'Admin@123';
 const superAdminDistrict = (process.env.SEED_SUPER_ADMIN_DISTRICT || '').trim().toLowerCase();
+
+// Default 50 district slugs when SEED_DISTRICTS is not provided (agents-app parity).
+const DEFAULT_DISTRICTS = Array.from({ length: 50 }, (_, i) => `district-${String(i + 1).padStart(3, '0')}`);
 
 function requireSeedEnv() {
   const missing = [];
@@ -113,6 +117,25 @@ async function main() {
   await upsertUser({ staffId: districtAdminId, name: 'Seed District Admin', role: 'DistrictAdmin', pin: districtAdminPin, districtId: districtAdminDistrict });
   await upsertUser({ staffId: superAdminId, name: 'Seed Super Admin', role: 'SuperAdmin', pin: superAdminPin, districtId: superAdminDistrict });
   console.log('seed done: DistrictAdmin + SuperAdmin upserted');
+
+  // Optional bulk admin seeding: 50 DistrictAdmins + 4 SuperAdmins from a districts
+  // list (env-driven via SEED_BULK_ADMINS=true + SEED_DISTRICTS), for agents-app parity.
+  if (config.seed.bulkAdmins) {
+    const districts = config.seed.districts.length > 0 ? config.seed.districts : DEFAULT_DISTRICTS;
+    const districtAdminPinBulk = process.env.SEED_DISTRICT_ADMIN_PIN || 'Dist@1234';
+    const superAdminPinBulk = process.env.SEED_SUPER_ADMIN_PIN || 'Admin@123';
+    for (let i = 0; i < config.seed.districtAdminCount; i++) {
+      const sid = `DIST-${String(i + 1).padStart(3, '0')}`;
+      const district = districts[i % districts.length];
+      await upsertUser({ staffId: sid, name: `District Admin ${sid}`, role: 'DistrictAdmin', pin: districtAdminPinBulk, districtId: district });
+    }
+    for (let i = 0; i < config.seed.superAdminCount; i++) {
+      const sid = `SUPER${String(i + 1).padStart(3, '0')}`;
+      await upsertUser({ staffId: sid, name: `Super Admin ${sid}`, role: 'SuperAdmin', pin: superAdminPinBulk, districtId: '' });
+    }
+    console.log(`seed done: bulk admins (${config.seed.districtAdminCount} DistrictAdmins + ${config.seed.superAdminCount} SuperAdmins)`);
+  }
+
   await seedDemoHospital(); // TEMP-DEMO-LOGIN
   console.log('seed done: demo hospital upserted'); // TEMP-DEMO-LOGIN
   await seedBloodUnits();

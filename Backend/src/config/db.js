@@ -13,7 +13,13 @@ export async function connectDB(uri = config.mongoUri) {
     });
     return mongoose.connection;
   }
-  const conn = await mongoose.connect(uri);
+  const conn = await mongoose.connect(uri, {
+    // AWS Fargate tasks share a pool; raise MONGO_MAX_POOL_SIZE per task size.
+    maxPoolSize: Number(process.env.MONGO_MAX_POOL_SIZE || 10),
+    serverSelectionTimeoutMS: Number(process.env.MONGO_SERVER_SELECTION_TIMEOUT_MS || 5000),
+    socketTimeoutMS: Number(process.env.MONGO_SOCKET_TIMEOUT_MS || 20000),
+    family: 4,
+  });
   console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
   return conn;
 }

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { authRequired as requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { authLimiter } from '../middleware/rateLimit.js';
+import { authLimiter, loginLimiter } from '../middleware/rateLimit.js';
 import { donorCreateSchema } from '../schemas/donor.schema.js';
 import {
   donorForgotPasswordSchema,
@@ -57,7 +57,7 @@ router.post(
 router.get('/map', requireAuth, listDonorMap);
 router.get('/', requireAuth, listDonors);
 // Donor session (real account: email + password -> JWT + refresh cookie).
-router.post('/login', authLimiter, validate(donorLoginSchema), loginDonor);
+router.post('/login', loginLimiter, validate(donorLoginSchema), loginDonor);
 router.post('/refresh', refreshDonor);
 router.post('/logout', logoutDonor);
 router.get('/me', requireAuth, meDonor);

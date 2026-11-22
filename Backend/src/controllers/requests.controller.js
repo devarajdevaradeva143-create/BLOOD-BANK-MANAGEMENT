@@ -6,6 +6,17 @@ import { genGroupId, genRequestId } from '../utils/ids.js';
 import { notify } from '../services/notifications.service.js';
 import { logAudit } from '../middleware/audit.js';
 import { verifyOtpInternal } from './otp.controller.js';
+import { config } from '../config/env.js';
+import { createQueue } from '../lib/queue.js';
+import { cacheGetOrSet, cacheDelete } from '../lib/cache.js';
+
+// 50,000 hospitals can submit at once — DB writes are fed through a bounded
+// queue so the connection pool is never overwhelmed.
+const requestQueue = createQueue({
+  name: 'Request',
+  concurrency: config.queue.requestConcurrency,
+  maxWaitMs: config.queue.requestMaxWaitMs,
+});
 
 const TRANSITIONS = {
   submitted: ['approved', 'cancelled'],
@@ -13,6 +24,10 @@ const TRANSITIONS = {
   fulfilled: [],
   cancelled: [],
 };
+
+// Per-patient bulk doc guard: keep every patient document well under the 16MB
+// BSON limit so one oversized patient cannot fail the whole bulk insert.
+const MAX_PATIENT_BYTES = 1024 * 1024;
 
 function parsePagination(query) {
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
@@ -87,15 +102,18 @@ export const createRequest = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: 'OTP code is required' });
   }
 
-  await verifyOtpInternal(String(contact).trim(), String(plainCode).trim(), 'request');
-
-  const doc = await BloodRequest.create({
-    ...requestData,
-    districtId: String(requestData.districtId || '').trim().toLowerCase(),
-    contact: String(contact).trim(),
-    requestId: genRequestId(),
-    contactVerified: true,
+  const doc = await requestQueue.enqueue(async () => {
+    await verifyOtpInternal(String(contact).trim(), String(plainCode).trim(), 'request');
+    return BloodRequest.create({
+      ...requestData,
+      districtId: String(requestData.districtId || '').trim().toLowerCase(),
+      contact: String(contact).trim(),
+      requestId: genRequestId(),
+      contactVerified: true,
+    });
   });
+  cacheDelete('stats:').catch(() => {});
+  cacheDelete('requests:').catch(() => {});
 
   logAudit(null, 'request.create', 'BloodRequest', doc.requestId, req, {
     bloodGroup: doc.bloodGroup,
@@ -185,7 +203,19 @@ export const createBulkRequests = asyncHandler(async (req, res) => {
     status: 'submitted',
   }));
 
-  const created = await BloodRequest.insertMany(docs);
+  // Bound per-patient BSON size so a single oversized patient can't blow the
+  // 16MB document cap or exhaust the queue/connections.
+  for (const p of docs) {
+    const bytes = Buffer.byteLength(JSON.stringify(p), 'utf8');
+    if (bytes > MAX_PATIENT_BYTES) {
+      return res.status(400).json({ message: `Patient record too large (${bytes} bytes)` });
+    }
+  }
+
+  // ordered:false keeps inserting valid patients even if one doc is rejected.
+  const created = await requestQueue.enqueue(() => BloodRequest.insertMany(docs, { ordered: false }));
+  cacheDelete('stats:').catch(() => {});
+  cacheDelete('requests:').catch(() => {});
 
   logAudit(hospitalId || null, 'request.bulk_create', 'BloodRequest', groupId, req, {
     patients: created.length,
@@ -249,19 +279,26 @@ export const listRequests = asyncHandler(async (req, res) => {
       { contact: new RegExp(q, 'i') },
     ];
   }
+  const districtScope = (req.user?.role === 'Hospital' && req.user?.id)
+    ? `hospital:${req.user.id}`
+    : adminDistrict || (String(districtId || district || '').trim().toLowerCase() || 'public');
+  const cacheKey = `requests:${districtScope}:${bloodGroup || ''}:${requestType || ''}:${status || ''}:${search || ''}:${groupId || ''}:${page}:${limit}`;
 
-  const [data, total] = await Promise.all([
-    BloodRequest.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
-    BloodRequest.countDocuments(filter),
-  ]);
-
-  return res.status(200).json({
-    data,
-    page,
-    limit,
-    total,
-    totalPages: Math.max(1, Math.ceil(total / limit)),
+  const result = await cacheGetOrSet(cacheKey, config.cache.ttlSeconds, async () => {
+    const [data, total] = await Promise.all([
+      BloodRequest.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+      BloodRequest.countDocuments(filter),
+    ]);
+    return {
+      data,
+      page,
+      limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    };
   });
+
+  return res.status(200).json(result);
 });
 
 /**
@@ -331,6 +368,9 @@ export const updateRequestStatus = asyncHandler(async (req, res) => {
 
   doc.status = status;
   await doc.save();
+
+  cacheDelete('stats:').catch(() => {});
+  cacheDelete('requests:').catch(() => {});
 
   logAudit(req.user?.id || null, 'request.status', 'BloodRequest', doc.requestId, req, {
     from,
