@@ -34,7 +34,7 @@ services:
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: echo 'db.runCommand({ ping: 1 }).ok' | mongosh --quiet --eval 'db.runCommand({ping:1}).ok'
+      test: ["CMD-SHELL", "echo 'db.runCommand({ ping: 1 }).ok' | mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"]
       interval: 10s
       timeout: 5s
       retries: 5
