@@ -1,13 +1,12 @@
 import mongoose from 'mongoose';
-
-const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+import { BLOOD_GROUPS, GENDERS } from '../constants/enums.js';
 
 const bloodRequestSchema = new mongoose.Schema(
   {
     requestId: { type: String, required: true, unique: true, trim: true },
     patientName: { type: String, required: true, trim: true },
     patientAge: { type: Number, min: 0, max: 120 },
-    gender: { type: String, enum: ['Male', 'Female', 'Other', 'Transgender'] },
+    gender: { type: String, enum: GENDERS },
     bloodGroup: { type: String, required: true, enum: BLOOD_GROUPS },
     units: { type: Number, required: true, min: 1, max: 50 },
     requiredDate: { type: Date },

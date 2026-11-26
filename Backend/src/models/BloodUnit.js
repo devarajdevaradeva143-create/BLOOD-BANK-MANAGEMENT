@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
-
-const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+import { BLOOD_GROUPS, UNIT_COMPONENTS, UNIT_STATUSES, UNIT_TEST_STATUSES } from '../constants/enums.js';
 
 const historySchema = new mongoose.Schema(
   {
@@ -24,9 +23,10 @@ const bloodUnitSchema = new mongoose.Schema(
     component: {
       type: String,
       required: true,
-      enum: ['wholeBlood', 'prbc', 'ffp', 'platelets', 'cryo'],
+      enum: UNIT_COMPONENTS,
     },
     district: { type: String, trim: true },
+    districtId: { type: String, trim: true, lowercase: true, default: '', index: true },
     collectionDate: { type: Date },
     expiryDate: { type: Date },
     storageLocation: { type: String, trim: true },
@@ -34,19 +34,12 @@ const bloodUnitSchema = new mongoose.Schema(
     collectionStaff: { type: String, trim: true },
     testStatus: {
       type: String,
-      enum: ['Pending', 'Passed', 'Failed'],
+      enum: UNIT_TEST_STATUSES,
       default: 'Pending',
     },
     status: {
       type: String,
-      enum: [
-        'Available',
-        'UnderTesting',
-        'Reserved',
-        'Used',
-        'Expired',
-        'Discarded',
-      ],
+      enum: UNIT_STATUSES,
       default: 'UnderTesting',
     },
     screeningResult: { type: String },
@@ -58,6 +51,7 @@ const bloodUnitSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+bloodUnitSchema.index({ districtId: 1, bloodGroup: 1, status: 1, expiryDate: 1 });
 bloodUnitSchema.index({ bloodGroup: 1, district: 1, status: 1 });
 bloodUnitSchema.index({ expiryDate: 1 });
 

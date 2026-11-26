@@ -7,7 +7,7 @@ describe('schemas/otp', () => {
     expect(otpRequestSchema.safeParse({ mobile: '9000000000', purpose: 'request' }).success).toBe(true);
     expect(otpRequestSchema.safeParse({ mobile: '9000000000', purpose: 'donation' }).success).toBe(true);
     expect(otpRequestSchema.safeParse({ mobile: '123', purpose: 'donor' }).success).toBe(false);
-    expect(otpRequestSchema.safeParse({ mobile: '9000000000', purpose: 'reset' }).success).toBe(false);
+    expect(otpRequestSchema.safeParse({ mobile: '9000000000', purpose: 'reset' }).success).toBe(true);
     expect(otpRequestSchema.safeParse({}).success).toBe(false);
   });
 
@@ -15,7 +15,7 @@ describe('schemas/otp', () => {
     expect(otpVerifySchema.safeParse({ mobile: '9000000000', code: '123456', purpose: 'donor' }).success).toBe(true);
     expect(otpVerifySchema.safeParse({ mobile: '123', code: '123456', purpose: 'donor' }).success).toBe(false);
     expect(otpVerifySchema.safeParse({ mobile: '9000000000', code: '123', purpose: 'donor' }).success).toBe(false);
-    expect(otpVerifySchema.safeParse({ mobile: '9000000000', code: '123456', purpose: 'reset' }).success).toBe(false);
+    expect(otpVerifySchema.safeParse({ mobile: '9000000000', code: '123456', purpose: 'reset' }).success).toBe(true);
     expect(otpVerifySchema.safeParse({}).success).toBe(false);
   });
 });

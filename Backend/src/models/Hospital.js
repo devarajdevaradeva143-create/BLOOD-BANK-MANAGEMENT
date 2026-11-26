@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { HOSPITAL_TYPES, HOSPITAL_STATUSES } from '../constants/enums.js';
 
 const refreshTokenSchema = new mongoose.Schema(
   {
@@ -20,7 +21,7 @@ const hospitalSchema = new mongoose.Schema(
     hospitalId: { type: String, trim: true },
     hospitalType: {
       type: String,
-      enum: ['Government', 'Private', 'Trust', 'Other'],
+      enum: HOSPITAL_TYPES,
       default: 'Private',
     },
     email: {
@@ -52,6 +53,8 @@ const hospitalSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     refreshTokens: { type: [refreshTokenSchema], default: [] },
     active: { type: Boolean, default: true },
+  deletedAt: { type: Date },
+  deletedBy: { type: String, trim: true },
   },
   { timestamps: true }
 );

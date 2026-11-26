@@ -44,7 +44,7 @@ export const getAvailability = asyncHandler(async (req, res) => {
     return BloodUnit.aggregate([
       {
         $match: {
-          district: String(districtKey).trim(),
+          districtId: String(districtKey).trim().toLowerCase(),
           bloodGroup: normalizedGroup,
           status: 'Available',
           testStatus: 'Passed',

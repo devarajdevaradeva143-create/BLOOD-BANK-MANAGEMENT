@@ -133,21 +133,26 @@ export const refresh = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid refresh token' });
   }
 
-  // Rotate: drop the used token, prune expired, push replacement.
-  user.refreshTokens = (user.refreshTokens || []).filter(
-    (t) => t.tokenHash !== tokenHash && new Date(t.expiresAt) > new Date()
-  );
-
+  // Rotate atomically to avoid concurrent-refresh races.
   const accessToken = signAccess(user);
   const nextRefresh = signRefresh(user);
-  user.refreshTokens.push({
-    tokenHash: hashValue(nextRefresh),
-    expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS),
-  });
-  await user.save();
+  const nextHash = hashValue(nextRefresh);
+  const now = new Date();
+  const updated = await User.findOneAndUpdate(
+    { _id: payload.id, 'refreshTokens.tokenHash': tokenHash },
+    {
+      $pull: { refreshTokens: { $or: [{ tokenHash }, { expiresAt: { $lte: now } }] } },
+      $push: { refreshTokens: { tokenHash: nextHash, expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS) } },
+    },
+    { new: true }
+  );
+  if (!updated) {
+    clearRefreshCookie(res);
+    return res.status(401).json({ message: 'Invalid refresh token' });
+  }
 
   setRefreshCookie(res, nextRefresh);
-  return res.status(200).json({ user: toSafeUser(user), accessToken });
+  return res.status(200).json({ user: toSafeUser(updated), accessToken });
 });
 
 /**

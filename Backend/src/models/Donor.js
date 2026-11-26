@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
-
-const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+import { BLOOD_GROUPS, GENDERS } from '../constants/enums.js';
 
 const donorSchema = new mongoose.Schema(
   {
@@ -10,7 +9,7 @@ const donorSchema = new mongoose.Schema(
     age: { type: Number, min: 0, max: 120 },
     gender: {
       type: String,
-      enum: ['Male', 'Female', 'Other', 'Transgender'],
+      enum: GENDERS,
     },
     bloodGroup: { type: String, enum: BLOOD_GROUPS },
     mobile: {
@@ -21,7 +20,7 @@ const donorSchema = new mongoose.Schema(
       match: [/^[6-9]\d{9}$/, 'Invalid Indian mobile number'],
     },
     mobileVerified: { type: Boolean, default: false },
-    email: { type: String, lowercase: true, trim: true },
+    email: { type: String, lowercase: true, trim: true, unique: true, sparse: true },
     // bcrypt(password + pepper). Absent for legacy donors created before auth.
     passwordHash: { type: String, select: false },
     // Rotating refresh sessions (hashed) — same scheme as Hospital/User.
@@ -51,6 +50,8 @@ const donorSchema = new mongoose.Schema(
       enum: ['Registered', 'Deferred', 'Donated'],
       default: 'Registered',
     },
+  deletedAt: { type: Date },
+  deletedBy: { type: String, trim: true },
   },
   { timestamps: true }
 );

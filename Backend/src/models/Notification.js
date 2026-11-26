@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { NOTIFICATION_AUDIENCES, NOTIFICATION_TYPES } from '../constants/enums.js';
 
 // Multi-audience notifications: district admins (audience 'district' + districtId),
 // donors (audience 'donor' + recipientId = Donor._id), hospitals (audience
@@ -9,7 +10,7 @@ const notificationSchema = new mongoose.Schema(
     notificationId: { type: String, required: true, unique: true, trim: true },
     audience: {
       type: String,
-      enum: ['district', 'donor', 'hospital'],
+      enum: NOTIFICATION_AUDIENCES,
       default: 'district',
       index: true,
     },
@@ -18,7 +19,7 @@ const notificationSchema = new mongoose.Schema(
     type: {
       type: String,
       required: true,
-      enum: ['request', 'donation', 'stock', 'testing', 'expiry', 'message', 'system'],
+      enum: NOTIFICATION_TYPES,
       default: 'system',
     },
     title: { type: String, required: true, trim: true },

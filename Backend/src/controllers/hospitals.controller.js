@@ -257,8 +257,10 @@ export const refreshHospital = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid refresh token' });
   }
 
-  hospital.refreshTokens = (hospital.refreshTokens || []).filter(
-    (t) => t.tokenHash !== tokenHash && new Date(t.expiresAt) > new Date()
+  // Drop the used token before issuing a new session.
+  await Hospital.updateOne(
+    { _id: payload.id },
+    { $pull: { refreshTokens: { $or: [{ tokenHash }, { expiresAt: { $lte: new Date() } }] } } }
   );
 
   const session = await issueSession(hospital, res, req, 'hospital.refresh');

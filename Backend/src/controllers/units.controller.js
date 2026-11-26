@@ -82,10 +82,10 @@ export const listUnits = asyncHandler(async (req, res) => {
   const filter = {};
   if (bloodGroup) filter.bloodGroup = bloodGroup;
   if (req.user?.role === 'DistrictAdmin') {
-    filter.district = exactCaseInsensitive(adminDistrict);
+    filter.districtId = adminDistrict;
   } else {
     const d = districtId || district;
-    if (d) filter.district = exactCaseInsensitive(d);
+    if (d) filter.districtId = String(d).trim().toLowerCase();
   }
   if (status) filter.status = status;
   if (component) filter.component = component;
@@ -148,7 +148,7 @@ export const unitsSummary = asyncHandler(async (req, res) => {
     district = String(q || '').trim().toLowerCase();
   }
 
-  const baseMatch = district ? { district: exactCaseInsensitive(district) } : {};
+  const baseMatch = district ? { districtId: String(district).trim().toLowerCase() } : {};
   const now = new Date();
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
@@ -208,6 +208,7 @@ export const unitsSummary = asyncHandler(async (req, res) => {
 export const createUnit = asyncHandler(async (req, res) => {
   const unit = await BloodUnit.create({
     ...req.body,
+    districtId: String(req.body.districtId || req.body.district || '').trim().toLowerCase(),
     unitCode: req.body.unitCode || genUnitCode(),
     status: req.body.status || 'UnderTesting',
     testStatus: req.body.testStatus || 'Pending',
@@ -223,6 +224,7 @@ export const createUnit = asyncHandler(async (req, res) => {
   });
 
   cacheDelete('availability:').catch(() => {});
+  cacheDelete('stats:').catch(() => {});
   logAudit(actor(req), 'unit.create', 'BloodUnit', unit.unitCode, req, {
     bloodGroup: unit.bloodGroup,
     component: unit.component,
@@ -256,6 +258,7 @@ export const updateUnitStatus = asyncHandler(async (req, res) => {
   await unit.save();
 
   cacheDelete('availability:').catch(() => {});
+  cacheDelete('stats:').catch(() => {});
   logAudit(actor(req), 'unit.status', 'BloodUnit', unit.unitCode, req, {
     from,
     to: status,
@@ -300,6 +303,7 @@ export const recordTestResult = asyncHandler(async (req, res) => {
   await unit.save();
 
   cacheDelete('availability:').catch(() => {});
+  cacheDelete('stats:').catch(() => {});
   logAudit(actor(req), 'unit.test', 'BloodUnit', unit.unitCode, req, {
     testStatus,
     status: unit.status,

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { BLOOD_BANK_STATUSES } from '../constants/enums.js';
 
 const bloodBankSchema = new mongoose.Schema(
   {
@@ -16,9 +17,11 @@ const bloodBankSchema = new mongoose.Schema(
     address: { type: String, trim: true },
     status: {
       type: String,
-      enum: ['Active', 'Inactive'],
+      enum: BLOOD_BANK_STATUSES,
       default: 'Active',
     },
+  deletedAt: { type: Date },
+  deletedBy: { type: String, trim: true },
   },
   { timestamps: true }
 );

@@ -4,7 +4,7 @@ import Donor from '../models/Donor.js';
 import User from '../models/User.js';
 import { genDonationId } from '../utils/ids.js';
 import { notify } from '../services/notifications.service.js';
-import { logAudit } from '../middleware/audit.js';
+import { cacheDelete } from '../lib/cache.js';
 import { verifyOtpInternal } from './otp.controller.js';
 import {
   verifySupabaseEmail,
@@ -87,6 +87,7 @@ export const createDonation = asyncHandler(async (req, res) => {
     bloodGroup: doc.bloodGroup,
     districtId: doc.districtId,
   });
+  cacheDelete('stats:').catch(() => {});
 
   try {
     await notify({
@@ -217,6 +218,7 @@ export const updateDonationStatus = asyncHandler(async (req, res) => {
     from,
     to: status,
   });
+  cacheDelete('stats:').catch(() => {});
 
   try {
     let donor = null;

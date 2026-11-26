@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
-
-const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+import { BLOOD_GROUPS, DONATION_STATUSES } from '../constants/enums.js';
 
 const donationSchema = new mongoose.Schema(
   {
@@ -23,10 +22,11 @@ const donationSchema = new mongoose.Schema(
     preferredTime: { type: String, trim: true },
     hospitalId: { type: String, trim: true },
     campId: { type: String, trim: true },
+  donor: { type: mongoose.Schema.Types.ObjectId, ref: 'Donor' },
     notes: { type: String, trim: true },
     status: {
       type: String,
-      enum: ['pending', 'approved', 'completed', 'cancelled'],
+      enum: DONATION_STATUSES,
       default: 'pending',
     },
   },

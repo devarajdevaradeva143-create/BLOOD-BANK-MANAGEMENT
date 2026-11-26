@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
+import { OTP_PURPOSES } from '../constants/enums.js';
 
 const otpSchema = new mongoose.Schema(
   {
-    purpose: { type: String, required: true, enum: ['donor', 'request', 'reset', 'donation'] },
+    purpose: { type: String, required: true, enum: OTP_PURPOSES },
     targetHash: { type: String, required: true },
     codeHash: { type: String, required: true },
     attempts: { type: Number, default: 0 },

@@ -160,7 +160,7 @@ export const getDistrictStats = asyncHandler(async (req, res) => {
     testStatus: 'Passed',
     expiryDate: { $gte: today },
     ...(district
-      ? { district: new RegExp(`^${escapeRegExp(district)}$`, 'i') }
+      ? { districtId: district }
       : {}),
   };
 
@@ -305,7 +305,7 @@ export const getReports = asyncHandler(async (req, res) => {
   // BloodUnit stores district display text (no districtId) — exact,
   // case-insensitive match like the units controller.
   const unitScope = district
-    ? { district: new RegExp(`^${escapeRegExp(district)}$`, 'i') }
+    ? { districtId: district }
     : {};
 
   const today = new Date();
@@ -332,7 +332,7 @@ export const getReports = asyncHandler(async (req, res) => {
     BloodRequest.countDocuments(idFilter),
     Donor.countDocuments(idFilter),
     BloodUnit.aggregate([
-      { $match: { ...unitScope, status: 'Available' } },
+      { $match: { ...unitScope, status: 'Available', testStatus: 'Passed', expiryDate: { $gte: today } } },
       {
         $group: {
           _id: '$bloodGroup',

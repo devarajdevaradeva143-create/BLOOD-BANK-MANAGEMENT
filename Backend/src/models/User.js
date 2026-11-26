@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { USER_ROLES } from '../constants/enums.js';
 
 const refreshTokenSchema = new mongoose.Schema(
   {
@@ -18,7 +19,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     name: { type: String, required: true, trim: true },
-    role: { type: String, required: true, enum: ['DistrictAdmin', 'SuperAdmin'] },
+    role: { type: String, required: true, enum: USER_ROLES },
     designation: { type: String, trim: true },
     email: { type: String, lowercase: true, trim: true, default: '' },
     phone: { type: String, trim: true, default: '' },
@@ -28,6 +29,8 @@ const userSchema = new mongoose.Schema(
     pinHash: { type: String, required: true },
     refreshTokens: { type: [refreshTokenSchema], default: [] },
     active: { type: Boolean, default: true },
+  deletedAt: { type: Date },
+  deletedBy: { type: String, trim: true },
   },
   { timestamps: true }
 );

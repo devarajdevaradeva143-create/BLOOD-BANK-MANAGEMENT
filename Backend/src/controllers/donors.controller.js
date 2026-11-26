@@ -206,6 +206,7 @@ export const createDonor = asyncHandler(async (req, res) => {
   });
 
   cacheDelete('donors:map:').catch(() => {}); // keep cached map pins fresh
+cacheDelete('stats:').catch(() => {});
   logAudit(null, 'donor.create', 'Donor', donor.donorId, req, {
     mobile: donor.mobile,
   });
@@ -254,9 +255,9 @@ export const listDonors = asyncHandler(async (req, res) => {
     return res.status(403).json({ message: 'Forbidden: district not assigned' });
   }
   if ((req.user?.role === 'DistrictAdmin' || req.user?.role === 'Hospital') && adminDistrict) {
-    filter.district = new RegExp(`^${escapeRegex(adminDistrict)}$`, 'i');
+    filter.districtId = adminDistrict;
   } else if (districtId || district) {
-    filter.district = new RegExp(`^${escapeRegex(String(districtId || district).trim())}$`, 'i');
+    filter.districtId = String(districtId || district).trim().toLowerCase();
   }
   if (search) {
     const q = escapeRegex(String(search).trim());
@@ -278,7 +279,7 @@ export const listDonors = asyncHandler(async (req, res) => {
     filter._id = { $lt: new Types.ObjectId(cursor) };
     data = await Donor.find(filter)
       .select('-passwordHash -refreshTokens')
-      .sort({ _id: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .limit(limit)
       .lean();
     nextCursor = data.length === limit ? String(data[data.length - 1]._id) : null;
@@ -562,21 +563,25 @@ export const refreshDonor = asyncHandler(async (req, res) => {
     return res.status(401).json({ message: 'Invalid refresh token' });
   }
 
-  donor.refreshTokens = (donor.refreshTokens || []).filter(
-    (t) => t.tokenHash !== tokenHash && new Date(t.expiresAt) > new Date()
-  );
-
   const accessToken = signAccess({ _id: donor._id, role: 'Donor' });
   const refreshToken = signRefresh({ _id: donor._id, role: 'Donor' });
-  pruneExpiredTokens(donor);
-  donor.refreshTokens.push({
-    tokenHash: hashValue(refreshToken),
-    expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS),
-  });
-  await donor.save();
+  const nextHash = hashValue(refreshToken);
+  const now = new Date();
+  const updated = await Donor.findOneAndUpdate(
+    { _id: payload.id, 'refreshTokens.tokenHash': tokenHash },
+    {
+      $pull: { refreshTokens: { $or: [{ tokenHash }, { expiresAt: { $lte: now } }] } },
+      $push: { refreshTokens: { tokenHash: nextHash, expiresAt: new Date(Date.now() + REFRESH_EXPIRES_MS) } },
+    },
+    { new: true }
+  );
+  if (!updated) {
+    clearRefreshCookie(res);
+    return res.status(401).json({ message: 'Invalid refresh token' });
+  }
 
   setRefreshCookie(res, refreshToken);
-  return res.status(200).json({ user: toSafeDonor(donor), accessToken });
+  return res.status(200).json({ user: toSafeDonor(updated), accessToken });
 });
 
 /**
@@ -667,22 +672,9 @@ export const listDonorMap = asyncHandler(async (req, res) => {
     return res.status(403).json({ message: 'Forbidden: district not assigned' });
   }
   if ((req.user?.role === 'DistrictAdmin' || req.user?.role === 'Hospital') && adminDistrict) {
-    filter.$or = [
-      { districtId: new RegExp(`^${escapeRegex(adminDistrict)}$`, 'i') },
-      {
-        districtId: { $in: [null, ''] },
-        district: new RegExp(`^${escapeRegex(adminDistrict)}$`, 'i'),
-      },
-    ];
+    filter.districtId = adminDistrict;
   } else if (districtId || district) {
-    const slug = String(districtId || district).trim();
-    filter.$or = [
-      { districtId: new RegExp(`^${escapeRegex(slug)}$`, 'i') },
-      {
-        districtId: { $in: [null, ''] },
-        district: new RegExp(`^${escapeRegex(slug)}$`, 'i'),
-      },
-    ];
+    filter.districtId = String(districtId || district).trim().toLowerCase();
   }
 
   const cacheKey = `donors:map:${req.user?.role || 'public'}:${adminDistrict}:${bloodGroup || ''}:${district || ''}:${districtId || ''}:${limit}`;
