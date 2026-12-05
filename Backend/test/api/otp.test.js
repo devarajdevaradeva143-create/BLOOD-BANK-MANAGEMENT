@@ -21,7 +21,8 @@ describe('POST /api/otp/request', () => {
   });
 
   it('rejects invalid purpose', async () => {
-    const res = await request().post('/api/otp/request').send({ mobile: requestMobile, purpose: 'reset' });
+    // 'reset' is a VALID purpose (password-reset flows) — use a bogus value.
+    const res = await request().post('/api/otp/request').send({ mobile: requestMobile, purpose: 'bogus-purpose' });
     expect(res.status).toBe(400);
   });
 });

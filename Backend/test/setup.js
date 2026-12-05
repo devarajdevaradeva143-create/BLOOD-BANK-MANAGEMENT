@@ -11,6 +11,13 @@ import { beforeAll, afterAll } from 'vitest';
 dotenv.config();
 dotenv.config({ path: '.env.test' });
 
+// dotenv never overwrites vars already set by .env, so the empty GEMINI/NVIDIA
+// keys in .env.test are silently ignored. Force them off explicitly — tests
+// must use the local FAQ fallback and never call live provider APIs (the chat
+// test asserts model === 'faq-fallback').
+process.env.GEMINI_API_KEY = '';
+process.env.NVIDIA_API_KEY = '';
+
 // --- Test-mode toggles (set before src/config/env.js is imported by tests) ---
 process.env.NODE_ENV = 'test';
 process.env.PORT = process.env.PORT || '5001';
