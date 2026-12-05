@@ -1,0 +1,62 @@
+# GitLab CI/CD — Blood Bank Backend → Azure App Service
+# -------------------------------------------------------
+# Required GitLab CI/CD variables (Settings → CI/CD → Variables):
+#   AZURE_CLIENT_ID       (Service Principal app/client id)
+#   AZURE_CLIENT_SECRET   (Service Principal password — Masked)
+#   AZURE_TENANT_ID       (Azure AD tenant id)
+#   AZURE_SUBSCRIPTION_ID (Azure subscription id)
+#
+# Azure resource names (must match the App Service created in Azure):
+#   RG: rg-bloodbank   App: bloodbank-api-devaraj
+
+stages:
+  - build
+  - deploy
+
+variables:
+  AZURE_WEBAPP_NAME: "bloodbank-api-devaraj"
+  AZURE_RESOURCE_GROUP: "rg-bloodbank"
+  BACKEND_DIR: "Backend"
+
+# ---- Build: package backend source (server builds node_modules via Oryx) ----
+build-backend:
+  stage: build
+  image: node:20-alpine
+  script:
+    - apk add --no-cache zip
+    - cd "$BACKEND_DIR"
+    # Source only — node_modules, .env and test junk stay out of the zip.
+    - >
+      zip -r ../backend-deploy.zip .
+      -x ".env" ".env.*" "node_modules/*"
+      -x "test-results/*" "loadtest/*" "*.log"
+  artifacts:
+    paths:
+      - backend-deploy.zip
+    expire_in: 1 day
+
+# ---- Deploy: upload zip to Azure App Service (runs on main only) ----
+deploy-backend:
+  stage: deploy
+  image: mcr.microsoft.com/azure-cli:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  environment:
+    name: production
+  script:
+    - >
+      az login --service-principal
+      -u "$AZURE_CLIENT_ID"
+      -p "$AZURE_CLIENT_SECRET"
+      --tenant "$AZURE_TENANT_ID"
+      --output none
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+    - >
+      az webapp deploy
+      --resource-group "$AZURE_RESOURCE_GROUP"
+      --name "$AZURE_WEBAPP_NAME"
+      --src-path backend-deploy.zip
+      --type zip
+      --clean true
+      --restart true
+      --output table
